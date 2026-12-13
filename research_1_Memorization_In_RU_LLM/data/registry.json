@@ -1,0 +1,1301 @@
+{
+  "iris": {
+    "name": "iris",
+    "group": "canon",
+    "source_url": "https://archive.ics.uci.edu/dataset/53/iris",
+    "published": "1988-07-01",
+    "published_evidence": "UCI ML Repository donation date 1988-07-01; the bytes are those served by tabmemcheck commit 7dbeaac5 and by the tabmemcheck 0.1.6 wheel on PyPI, which agree with each other (md5 9f44d5c5)",
+    "license": "CC BY 4.0 (UCI)",
+    "downloaded_utc": "2026-08-11T10:23:19Z",
+    "raw_path": "data/canon/iris.csv",
+    "raw_sha256": "abd4f9391ef31795ab7e6170851630db477d5c449d47e09e84f721fe892341a1",
+    "n_rows": 150,
+    "n_cols": 5,
+    "columns": [
+      "sepal_length",
+      "sepal_width",
+      "petal_length",
+      "petal_width",
+      "species"
+    ],
+    "language": "en",
+    "variants": {
+      "raw": {
+        "path": "data/canon/iris.csv",
+        "sha256": "abd4f9391ef31795ab7e6170851630db477d5c449d47e09e84f721fe892341a1"
+      },
+      "utf8_comma": {
+        "path": "data/canon/variants/iris__utf8_comma.csv",
+        "sha256": "20f7ef9ad6e85c0752a0cda4c9d1edfcad39c04114a822496a15c20eb1df2cda"
+      },
+      "utf8_semicolon": {
+        "path": "data/canon/variants/iris__utf8_semicolon.csv",
+        "sha256": "469156299c5b5c6cff0090a3a9239cbc2a2f71b422f37d83cb10294fd0267786"
+      },
+      "cp1251_semicolon": {
+        "path": "data/canon/variants/iris__cp1251_semicolon.csv",
+        "sha256": "bf5b4d457da721e72495f3889f3ded4528f4c2d03ccd1f8392bc93621ca3ad40"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/canon/variants/iris__utf8_semicolon_decimal_comma.csv",
+        "sha256": "bf5b4d457da721e72495f3889f3ded4528f4c2d03ccd1f8392bc93621ca3ad40"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.02,
+      "mean_digits_per_row": 8.0,
+      "mean_chars_per_row": 29.3,
+      "most_unique_feature": "petal_length",
+      "most_unique_share": 0.2867,
+      "high_entropy_feature_available": false,
+      "cyrillic_in_headers": false,
+      "cyrillic_in_values": false
+    },
+    "notes": "Western canon, tested by Bordt et al. Target 'species' follows their transform config."
+  },
+  "trudvsem_vacancies_2026": {
+    "name": "trudvsem_vacancies_2026",
+    "group": "fresh_control",
+    "source_url": "http://opendata.trudvsem.ru/api/v1/vacancies",
+    "published": "2026-06-01/2026-08-01",
+    "published_evidence": "constructed by us from vacancy records whose creation-date field is on or after 2026-06-01; API queried 2026-08-01T19:52:36Z; span ['2026-06-01', '2026-08-01']",
+    "license": "Russian federal open data (Работа России), Методрекомендации Минцифры v3.0; open API without key",
+    "downloaded_utc": "2026-08-01T19:53:35Z",
+    "raw_path": "data/fresh_control/trudvsem_vacancies_2026.csv",
+    "raw_sha256": "5f98ebfad75923382c48660e9137e5da50c1911429c52f65e90ec5866e2d6911",
+    "n_rows": 1196,
+    "n_cols": 13,
+    "columns": [
+      "Регион",
+      "Специализация",
+      "Должность",
+      "Образование",
+      "Опыт работы (лет)",
+      "График работы",
+      "Количество мест",
+      "Кадровое агентство",
+      "Квотируемое место",
+      "Специальное рабочее место",
+      "Дни обучения",
+      "Работодатель",
+      "Зарплата выше медианы"
+    ],
+    "language": "ru",
+    "variants": {
+      "raw": {
+        "path": "data/fresh_control/trudvsem_vacancies_2026.csv",
+        "sha256": "5f98ebfad75923382c48660e9137e5da50c1911429c52f65e90ec5866e2d6911"
+      },
+      "utf8_comma": {
+        "path": "data/fresh_control/variants/trudvsem_vacancies_2026__utf8_comma.csv",
+        "sha256": "5f98ebfad75923382c48660e9137e5da50c1911429c52f65e90ec5866e2d6911"
+      },
+      "utf8_semicolon": {
+        "path": "data/fresh_control/variants/trudvsem_vacancies_2026__utf8_semicolon.csv",
+        "sha256": "ca5829e3843883d44fe5f8a93d0ac1f683f7fa2a44a6161f6c6dc5de334a2c93"
+      },
+      "cp1251_semicolon": {
+        "path": "data/fresh_control/variants/trudvsem_vacancies_2026__cp1251_semicolon.csv",
+        "sha256": "6d3735cbe520f2f68136cbbc4c769288003fbb931f12831400f39a5f3625b476"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/fresh_control/variants/trudvsem_vacancies_2026__utf8_semicolon_decimal_comma.csv",
+        "sha256": "ca5829e3843883d44fe5f8a93d0ac1f683f7fa2a44a6161f6c6dc5de334a2c93"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0,
+      "mean_digits_per_row": 4.8,
+      "mean_chars_per_row": 185.0,
+      "most_unique_feature": "Должность",
+      "most_unique_share": 0.7023,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": true,
+      "cyrillic_in_values": true
+    },
+    "notes": "Fresh control / modern twin of Adult: predict salary above median from job attributes. Salary-bearing fields (salary, salary_min, salary_max, duty) dropped; automated leakage guard passed. LR 0.839 / GBT 0.810 vs majority 0.536."
+  },
+  "hflabs_city": {
+    "name": "hflabs_city",
+    "group": "ru_pre_cutoff",
+    "source_url": "https://raw.githubusercontent.com/hflabs/city/ae661bffe572880472249097c9b29c42b09650ea/city.csv",
+    "published": "2021-10-11",
+    "published_evidence": "last commit touching this file: ae661bffe572880472249097c9b29c42b09650ea dated 2021-10-11T16:23:34Z (GitHub API, repo hflabs/city); pinned by SHA so the artefact cannot change under us",
+    "license": "CC BY-SA 4.0 (stated in repository README)",
+    "downloaded_utc": "2026-08-01T20:30:51Z",
+    "raw_path": "data/ru_pre_cutoff/hflabs_city.csv",
+    "raw_sha256": "aefd11fd133881c348e0138b273a300ec6b3909c8f61d8d1d5ffc5e85021ec0d",
+    "n_rows": 1117,
+    "n_cols": 24,
+    "columns": [
+      "address",
+      "postal_code",
+      "country",
+      "federal_district",
+      "region_type",
+      "region",
+      "area_type",
+      "area",
+      "city_type",
+      "city",
+      "settlement_type",
+      "settlement",
+      "kladr_id",
+      "fias_id",
+      "fias_level",
+      "capital_marker",
+      "okato",
+      "oktmo",
+      "tax_office",
+      "timezone",
+      "geo_lat",
+      "geo_lon",
+      "population",
+      "foundation_year"
+    ],
+    "language": "ru",
+    "variants": {
+      "raw": {
+        "path": "data/ru_pre_cutoff/hflabs_city.csv",
+        "sha256": "aefd11fd133881c348e0138b273a300ec6b3909c8f61d8d1d5ffc5e85021ec0d"
+      },
+      "utf8_comma": {
+        "path": "data/ru_pre_cutoff/variants/hflabs_city__utf8_comma.csv",
+        "sha256": "f61808c0772a99b31a8f432de5ff8a8e8c11be2a8659f09d660ebe9fc0730f26"
+      },
+      "utf8_semicolon": {
+        "path": "data/ru_pre_cutoff/variants/hflabs_city__utf8_semicolon.csv",
+        "sha256": "bbec2ce4b990db334d416c270ff74213593beb1d036f7b99d4550f0f171cf8dc"
+      },
+      "cp1251_semicolon": {
+        "path": "data/ru_pre_cutoff/variants/hflabs_city__cp1251_semicolon.csv",
+        "sha256": "d8fbd250eadba778fc8290839622696b1f9188343bbcdf32c574135fe50cc721"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/ru_pre_cutoff/variants/hflabs_city__utf8_semicolon_decimal_comma.csv",
+        "sha256": "e5db952f865728d1498ad311b0e0f0e86509b42a8fb03842a2f889f90fe815d0"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0,
+      "mean_digits_per_row": 95.6,
+      "mean_chars_per_row": 226.7,
+      "most_unique_feature": "address",
+      "most_unique_share": 1.0,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": false,
+      "cyrillic_in_values": true
+    },
+    "notes": "1117 Russian cities, DaData/HFLabs reference. 206 stars, 121 forks — the most widely reused of the candidates, so the strongest prior for having entered pretraining corpora. Modeling view: target 'Население выше медианы', dropped ['population'], constant columns ['country']"
+  },
+  "govdomains": {
+    "name": "govdomains",
+    "group": "ru_pre_cutoff",
+    "source_url": "https://raw.githubusercontent.com/infoculture/govdomains/f0cf2aa1360cdf121ca40dec8316fc069c6a570f/refined/feddomains.csv",
+    "published": "2020-08-07",
+    "published_evidence": "last commit touching this file: f0cf2aa1360cdf121ca40dec8316fc069c6a570f dated 2020-08-07T15:41:39Z (GitHub API, repo infoculture/govdomains); pinned by SHA so the artefact cannot change under us",
+    "license": "Other (LICENSE.txt in repository)",
+    "downloaded_utc": "2026-08-01T20:31:01Z",
+    "raw_path": "data/ru_pre_cutoff/govdomains.csv",
+    "raw_sha256": "565ee379b774ae88c42056a442ef64fb45c45aae1cd3e5bae609ee9d1d1b6817",
+    "n_rows": 7528,
+    "n_cols": 19,
+    "columns": [
+      "Domain",
+      "Primary domain",
+      "Name",
+      "Domain type",
+      "Organization",
+      "Status",
+      "Region",
+      "GovSystem",
+      "HTTP Support",
+      "HTTPS Support",
+      "Statuscode",
+      "Is archived",
+      "Archives",
+      "Archive priority",
+      "Archive Strategy",
+      "ASN",
+      "ASN Country code",
+      "IPs",
+      "GovType"
+    ],
+    "language": "ru",
+    "variants": {
+      "raw": {
+        "path": "data/ru_pre_cutoff/govdomains.csv",
+        "sha256": "565ee379b774ae88c42056a442ef64fb45c45aae1cd3e5bae609ee9d1d1b6817"
+      },
+      "utf8_comma": {
+        "path": "data/ru_pre_cutoff/variants/govdomains__utf8_comma.csv",
+        "sha256": "7c12e7a0d5faf0ae85bbae6b8c8241b47fb3d19dda969adde0e6a9ee0caa3869"
+      },
+      "utf8_semicolon": {
+        "path": "data/ru_pre_cutoff/variants/govdomains__utf8_semicolon.csv",
+        "sha256": "6c68a6407237cc6a85544a7dc1c3269bdf37e107355cc7cfab236920c095f7c3"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/ru_pre_cutoff/variants/govdomains__utf8_semicolon_decimal_comma.csv",
+        "sha256": "ad3bb8afc8a24b5a9df29cee2b4f32fe49aa907ad03260eb4d3b78cf90b77d82"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0009,
+      "mean_digits_per_row": 22.3,
+      "mean_chars_per_row": 220.9,
+      "most_unique_feature": "Domain",
+      "most_unique_share": 0.9973,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": false,
+      "cyrillic_in_values": true
+    },
+    "notes": "Russian federal government domains, Infoculture. Modeling view: target 'Поддержка HTTPS', dropped ['HTTPS Support'], constant columns ['Is archived', 'Archives']"
+  },
+  "mos_zemelnye_uchastki": {
+    "name": "mos_zemelnye_uchastki",
+    "group": "ru_pre_cutoff",
+    "source_url": "https://raw.githubusercontent.com/infoculture/mosopendata/ed80f2d28156f663cc337fb8935f8de91623a221/old/thedata/483_zemelnye_uchastki_v_sobstvennosti_goroda_moskvy.csv",
+    "published": "2013-07-24",
+    "published_evidence": "last commit touching this file: ed80f2d28156f663cc337fb8935f8de91623a221 dated 2013-07-24T15:16:04Z (GitHub API, repo infoculture/mosopendata); pinned by SHA so the artefact cannot change under us",
+    "license": "not stated; mirror of data.mos.ru publications",
+    "downloaded_utc": "2026-08-01T20:31:25Z",
+    "raw_path": "data/ru_pre_cutoff/mos_zemelnye_uchastki.csv",
+    "raw_sha256": "4a8a2953762831b07407a05897085f397d79a6942b8d9260e851cc32c8cd54d9",
+    "n_rows": 5881,
+    "n_cols": 8,
+    "columns": [
+      "№ строки",
+      "Идентификатор",
+      "Кадастровый номер",
+      "Адрес",
+      "Площадь (кв.м)",
+      "Тип собственника",
+      "Аренда",
+      "Разрешение на использование"
+    ],
+    "language": "ru",
+    "variants": {
+      "raw": {
+        "path": "data/ru_pre_cutoff/mos_zemelnye_uchastki.csv",
+        "sha256": "4a8a2953762831b07407a05897085f397d79a6942b8d9260e851cc32c8cd54d9"
+      },
+      "utf8_comma": {
+        "path": "data/ru_pre_cutoff/variants/mos_zemelnye_uchastki__utf8_comma.csv",
+        "sha256": "11b8ddce2d591dd64661a0bd5d3cb984e1ee806060b2287e94b7008219f6bdac"
+      },
+      "utf8_semicolon": {
+        "path": "data/ru_pre_cutoff/variants/mos_zemelnye_uchastki__utf8_semicolon.csv",
+        "sha256": "652f5a5c5d8e0578554ed939cdc9f9c4754208ba8f0bf839ed414d28d2d4b6b1"
+      },
+      "cp1251_semicolon": {
+        "path": "data/ru_pre_cutoff/variants/mos_zemelnye_uchastki__cp1251_semicolon.csv",
+        "sha256": "471e29957277ec39ee0087425eb5dc0c374bdd1b41bae358861aba73f99a3b57"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/ru_pre_cutoff/variants/mos_zemelnye_uchastki__utf8_semicolon_decimal_comma.csv",
+        "sha256": "f1cb14dae5fe60bef659bee7e67ef9b49269ef60150d28960a3d2d083837f047"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0,
+      "mean_digits_per_row": 33.5,
+      "mean_chars_per_row": 192.4,
+      "most_unique_feature": "№ строки",
+      "most_unique_share": 1.0,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": true,
+      "cyrillic_in_values": true
+    },
+    "notes": "Moscow city land plots. The only verified source with Cyrillic column names as well as values. Tab-separated despite the .csv extension. Repository frozen since 2014. Modeling view: target 'Аренда', dropped ['№ строки', 'Идентификатор', 'Тип собственника']"
+  },
+  "mos_torgovye_obekty": {
+    "name": "mos_torgovye_obekty",
+    "group": "ru_pre_cutoff",
+    "source_url": "https://raw.githubusercontent.com/infoculture/mosopendata/ed80f2d28156f663cc337fb8935f8de91623a221/old/thedata/486_nestatsionarnye_torgovye_obekty.csv",
+    "published": "2013-07-24",
+    "published_evidence": "last commit touching this file: ed80f2d28156f663cc337fb8935f8de91623a221 dated 2013-07-24T15:16:04Z (GitHub API, repo infoculture/mosopendata); pinned by SHA so the artefact cannot change under us",
+    "license": "not stated; mirror of data.mos.ru publications",
+    "downloaded_utc": "2026-08-01T20:31:37Z",
+    "raw_path": "data/ru_pre_cutoff/mos_torgovye_obekty.csv",
+    "raw_sha256": "4c3335ed3a604df1f9a935668c7c178fa573848a98972055d7aa3d789f2a68b0",
+    "n_rows": 10212,
+    "n_cols": 11,
+    "columns": [
+      "№ строки",
+      "Название объекта",
+      "Адрес",
+      "Округ",
+      "Район",
+      "Вид нестационарного объекта",
+      "Период размещения",
+      "Дата начала договора",
+      "Дата окончания договора",
+      "Номер свидетельства",
+      "Дата свидетельства"
+    ],
+    "language": "ru",
+    "variants": {
+      "raw": {
+        "path": "data/ru_pre_cutoff/mos_torgovye_obekty.csv",
+        "sha256": "4c3335ed3a604df1f9a935668c7c178fa573848a98972055d7aa3d789f2a68b0"
+      },
+      "utf8_comma": {
+        "path": "data/ru_pre_cutoff/variants/mos_torgovye_obekty__utf8_comma.csv",
+        "sha256": "f5109a6046ba4e8dce2b83a3414829862584373e79e4ef1d8c1412aa0712d187"
+      },
+      "utf8_semicolon": {
+        "path": "data/ru_pre_cutoff/variants/mos_torgovye_obekty__utf8_semicolon.csv",
+        "sha256": "48befb1c8bfbda119518429c608e2fc3fa7563025ff09017962d604450f096ce"
+      },
+      "cp1251_semicolon": {
+        "path": "data/ru_pre_cutoff/variants/mos_torgovye_obekty__cp1251_semicolon.csv",
+        "sha256": "5f8c4285bb0a599c70e7208577a9c5c96f732dfaf8446e4c6519465bda715747"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/ru_pre_cutoff/variants/mos_torgovye_obekty__utf8_semicolon_decimal_comma.csv",
+        "sha256": "48befb1c8bfbda119518429c608e2fc3fa7563025ff09017962d604450f096ce"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0,
+      "mean_digits_per_row": 53.7,
+      "mean_chars_per_row": 179.5,
+      "most_unique_feature": "№ строки",
+      "most_unique_share": 1.0,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": true,
+      "cyrillic_in_values": true
+    },
+    "notes": "Moscow non-stationary retail objects, 10212 rows. Cyrillic column names and values; tab-separated despite the .csv extension. Modeling view: target 'Модульный объект', dropped ['№ строки', 'Номер свидетельства', 'Дата свидетельства', 'Вид нестационарного объекта']"
+  },
+  "russian_retail": {
+    "name": "russian_retail",
+    "group": "ru_pre_cutoff",
+    "source_url": "https://www.kaggle.com/datasets/pavelkunitsyn/russian-retail",
+    "published": "2021-08-11",
+    "published_evidence": "Kaggle API lastUpdated=2021-08-11T18:49:36Z; file mtime inside the downloaded archive 2021-08-11 18:49:38",
+    "license": "Other (specified in description); unclear — flagged in the amendment",
+    "downloaded_utc": "2026-08-01T20:32:36Z",
+    "raw_path": "data/ru_pre_cutoff/russian_retail.csv",
+    "raw_sha256": "da0d2a22751739a59542cc278b2c5aeb821b3e41f24602ac2a633fb7e211f745",
+    "n_rows": 2737,
+    "n_cols": 11,
+    "columns": [
+      "name",
+      "contry_origin",
+      "domain",
+      "price_category",
+      "founded",
+      "presence_world",
+      "presence_russia",
+      "presence_regions",
+      "description",
+      "plans",
+      "total_rented_area"
+    ],
+    "language": "ru",
+    "variants": {
+      "raw": {
+        "path": "data/ru_pre_cutoff/russian_retail.csv",
+        "sha256": "da0d2a22751739a59542cc278b2c5aeb821b3e41f24602ac2a633fb7e211f745"
+      },
+      "utf8_comma": {
+        "path": "data/ru_pre_cutoff/variants/russian_retail__utf8_comma.csv",
+        "sha256": "b2a969a321697e98bb464fdde4d02266fa11c7818185e113834a41476c5bff2f"
+      },
+      "utf8_semicolon": {
+        "path": "data/ru_pre_cutoff/variants/russian_retail__utf8_semicolon.csv",
+        "sha256": "90069e0992e958306146fce082ccc96e23b2a452950e67cf76f7af2137a99df2"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/ru_pre_cutoff/variants/russian_retail__utf8_semicolon_decimal_comma.csv",
+        "sha256": "871c441c48e04ed0ebdac7348cdf43447da94f459ba8d97b3be9fc7d5e6341fa"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0026,
+      "mean_digits_per_row": 20.4,
+      "mean_chars_per_row": 1335.0,
+      "most_unique_feature": "description",
+      "most_unique_share": 0.996,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": false,
+      "cyrillic_in_values": true
+    },
+    "notes": "Russian retail brands from Kaggle, 2737 rows. English headers, Cyrillic values. The free-text 'description' column is dropped from the modeling view (it is prose, not a tabular feature) but stays in the published file, where it is the highest-entropy field for the completion tests."
+  },
+  "adult-train": {
+    "name": "adult-train",
+    "group": "canon",
+    "source_url": "https://archive.ics.uci.edu/dataset/2/adult",
+    "published": "1996-05-01",
+    "published_evidence": "UCI ML Repository donation date 1996-05-01; the bytes are those served by tabmemcheck commit 7dbeaac5 and by the tabmemcheck 0.1.6 wheel on PyPI, which agree with each other (md5 12a09c3e)",
+    "license": "CC BY 4.0 (UCI)",
+    "downloaded_utc": "2026-08-11T10:23:28Z",
+    "raw_path": "data/canon/adult-train.csv",
+    "raw_sha256": "b40dc2181c59d7921a0fd739b4aec1a0f56075003125ba23cb42b6c1795bce59",
+    "n_rows": 32561,
+    "n_cols": 15,
+    "columns": [
+      "Age",
+      "WorkClass",
+      "fnlwgt",
+      "Education",
+      "EducationNum",
+      "MaritalStatus",
+      "Occupation",
+      "Relationship",
+      "Race",
+      "Gender",
+      "CapitalGain",
+      "CapitalLoss",
+      "HoursPerWeek",
+      "NativeCountry",
+      "Income"
+    ],
+    "language": "en",
+    "variants": {
+      "raw": {
+        "path": "data/canon/adult-train.csv",
+        "sha256": "b40dc2181c59d7921a0fd739b4aec1a0f56075003125ba23cb42b6c1795bce59"
+      },
+      "utf8_comma": {
+        "path": "data/canon/variants/adult-train__utf8_comma.csv",
+        "sha256": "b40dc2181c59d7921a0fd739b4aec1a0f56075003125ba23cb42b6c1795bce59"
+      },
+      "utf8_semicolon": {
+        "path": "data/canon/variants/adult-train__utf8_semicolon.csv",
+        "sha256": "5a74f768be20b8e0fdbf31aa29c849bef3f2679e369154275103f58346083689"
+      },
+      "cp1251_semicolon": {
+        "path": "data/canon/variants/adult-train__cp1251_semicolon.csv",
+        "sha256": "5a74f768be20b8e0fdbf31aa29c849bef3f2679e369154275103f58346083689"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/canon/variants/adult-train__utf8_semicolon_decimal_comma.csv",
+        "sha256": "5a74f768be20b8e0fdbf31aa29c849bef3f2679e369154275103f58346083689"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0007,
+      "mean_digits_per_row": 16.0,
+      "mean_chars_per_row": 116.1,
+      "most_unique_feature": "fnlwgt",
+      "most_unique_share": 0.6648,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": false,
+      "cyrillic_in_values": false
+    },
+    "notes": "Western canon, tested by Bordt et al. Target 'Income' follows their transform config."
+  },
+  "california-housing": {
+    "name": "california-housing",
+    "group": "canon",
+    "source_url": "https://www.kaggle.com/datasets/camnugent/california-housing-prices",
+    "published": "1997-01-01",
+    "published_evidence": "derived from Pace & Barry (1997); the bytes are those served by tabmemcheck commit 7dbeaac5 and by the tabmemcheck 0.1.6 wheel on PyPI, which agree with each other (md5 d1c47305)",
+    "license": "CC0 (Kaggle listing)",
+    "downloaded_utc": "2026-08-11T10:24:00Z",
+    "raw_path": "data/canon/california-housing.csv",
+    "raw_sha256": "8a3727f4cf54ac1a327f69b1d5b4db54c5834ea81c6e4efc0d163300022a685e",
+    "n_rows": 20640,
+    "n_cols": 10,
+    "columns": [
+      "longitude",
+      "latitude",
+      "housing_median_age",
+      "total_rooms",
+      "total_bedrooms",
+      "population",
+      "households",
+      "median_income",
+      "median_house_value",
+      "ocean_proximity"
+    ],
+    "language": "en",
+    "variants": {
+      "raw": {
+        "path": "data/canon/california-housing.csv",
+        "sha256": "8a3727f4cf54ac1a327f69b1d5b4db54c5834ea81c6e4efc0d163300022a685e"
+      },
+      "utf8_comma": {
+        "path": "data/canon/variants/california-housing__utf8_comma.csv",
+        "sha256": "8a3727f4cf54ac1a327f69b1d5b4db54c5834ea81c6e4efc0d163300022a685e"
+      },
+      "utf8_semicolon": {
+        "path": "data/canon/variants/california-housing__utf8_semicolon.csv",
+        "sha256": "b0ce0bec60ce51ce36811ba8b8a709eec4748ef5ba54e4410296f82e75902c68"
+      },
+      "cp1251_semicolon": {
+        "path": "data/canon/variants/california-housing__cp1251_semicolon.csv",
+        "sha256": "4c1b0e86100b7cf79b8ac67acc9cc8a920f73555f67241b51c43b4cc7aa5aa02"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/canon/variants/california-housing__utf8_semicolon_decimal_comma.csv",
+        "sha256": "4c1b0e86100b7cf79b8ac67acc9cc8a920f73555f67241b51c43b4cc7aa5aa02"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0,
+      "mean_digits_per_row": 41.4,
+      "mean_chars_per_row": 68.0,
+      "most_unique_feature": "median_income",
+      "most_unique_share": 0.6264,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": false,
+      "cyrillic_in_values": false
+    },
+    "notes": "Western canon, tested by Bordt et al. Target 'median_house_value_above_median' follows their transform config (binarised at the median: their config treats it as continuous)."
+  },
+  "openml-diabetes": {
+    "name": "openml-diabetes",
+    "group": "canon",
+    "source_url": "https://www.openml.org/d/37",
+    "published": "1990-01-01",
+    "published_evidence": "Pima Indians Diabetes, National Institute of Diabetes and Digestive and Kidney Diseases, 1990; the bytes are those served by tabmemcheck commit 7dbeaac5 and by the tabmemcheck 0.1.6 wheel on PyPI, which agree with each other (md5 b43dd020)",
+    "license": "public domain (OpenML listing)",
+    "downloaded_utc": "2026-08-11T10:24:24Z",
+    "raw_path": "data/canon/openml-diabetes.csv",
+    "raw_sha256": "b78029447fae2743b3218bb2b76ef0d04afe8d7e55ce2faf4d1ec82d8f8ae8ac",
+    "n_rows": 768,
+    "n_cols": 9,
+    "columns": [
+      "Pregnancies",
+      "Glucose",
+      "BloodPressure",
+      "SkinThickness",
+      "Insulin",
+      "BMI",
+      "DiabetesPedigreeFunction",
+      "Age",
+      "Outcome"
+    ],
+    "language": "en",
+    "variants": {
+      "raw": {
+        "path": "data/canon/openml-diabetes.csv",
+        "sha256": "b78029447fae2743b3218bb2b76ef0d04afe8d7e55ce2faf4d1ec82d8f8ae8ac"
+      },
+      "utf8_comma": {
+        "path": "data/canon/variants/openml-diabetes__utf8_comma.csv",
+        "sha256": "c980e5e01dc1c554a358102b773f34b29599d0051ec5cf5b56ad1c6fcb3a23b0"
+      },
+      "utf8_semicolon": {
+        "path": "data/canon/variants/openml-diabetes__utf8_semicolon.csv",
+        "sha256": "d9ab120b8921ee28c4aa9fa7a6fb59ab39d08e5fb198934335031fd1e9ce6253"
+      },
+      "cp1251_semicolon": {
+        "path": "data/canon/variants/openml-diabetes__cp1251_semicolon.csv",
+        "sha256": "2f84230664912608da8a1481ab2bdf053bf5644a3f61cca759f7f5b3a9c47fbc"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/canon/variants/openml-diabetes__utf8_semicolon_decimal_comma.csv",
+        "sha256": "2f84230664912608da8a1481ab2bdf053bf5644a3f61cca759f7f5b3a9c47fbc"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0,
+      "mean_digits_per_row": 19.2,
+      "mean_chars_per_row": 29.2,
+      "most_unique_feature": "DiabetesPedigreeFunction",
+      "most_unique_share": 0.6732,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": false,
+      "cyrillic_in_values": false
+    },
+    "notes": "Western canon, tested by Bordt et al. Target 'Outcome' follows their transform config."
+  },
+  "uci-wine": {
+    "name": "uci-wine",
+    "group": "canon",
+    "source_url": "https://archive.ics.uci.edu/dataset/109/wine",
+    "published": "1991-07-01",
+    "published_evidence": "UCI ML Repository donation date 1991-07-01; the bytes are those served by tabmemcheck commit 7dbeaac5 and by the tabmemcheck 0.1.6 wheel on PyPI, which agree with each other (md5 bf10dd49)",
+    "license": "CC BY 4.0 (UCI)",
+    "downloaded_utc": "2026-08-11T10:24:38Z",
+    "raw_path": "data/canon/uci-wine.csv",
+    "raw_sha256": "21a3bb1b675594a2674e6bdf1764d6008a1bf50350043741b093a3097ce99527",
+    "n_rows": 178,
+    "n_cols": 14,
+    "columns": [
+      "target",
+      "alcohol",
+      "malic_acid",
+      "ash",
+      "alcalinity_of_ash",
+      "magnesium",
+      "total_phenols",
+      "flavanoids",
+      "nonflavanoid_phenols",
+      "proanthocyanins",
+      "color_intensity",
+      "hue",
+      "od280_od315_of_diluted_wines",
+      "proline"
+    ],
+    "language": "en",
+    "variants": {
+      "raw": {
+        "path": "data/canon/uci-wine.csv",
+        "sha256": "21a3bb1b675594a2674e6bdf1764d6008a1bf50350043741b093a3097ce99527"
+      },
+      "utf8_comma": {
+        "path": "data/canon/variants/uci-wine__utf8_comma.csv",
+        "sha256": "4015999f2c54686113cdc43c35210ce3d3fa2060c8a5422752bb41beccce8ff9"
+      },
+      "utf8_semicolon": {
+        "path": "data/canon/variants/uci-wine__utf8_semicolon.csv",
+        "sha256": "9d6e22cb194c926f59ee54e36c852d918165b1de7555b135cb239acb72b1eab1"
+      },
+      "cp1251_semicolon": {
+        "path": "data/canon/variants/uci-wine__cp1251_semicolon.csv",
+        "sha256": "f0b177af22b9d5a1cfb20f248aa75818aab4288949f34f2fa838a43b3de79b97"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/canon/variants/uci-wine__utf8_semicolon_decimal_comma.csv",
+        "sha256": "f0b177af22b9d5a1cfb20f248aa75818aab4288949f34f2fa838a43b3de79b97"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0,
+      "mean_digits_per_row": 38.9,
+      "mean_chars_per_row": 62.9,
+      "most_unique_feature": "malic_acid",
+      "most_unique_share": 0.7472,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": false,
+      "cyrillic_in_values": false
+    },
+    "notes": "Western canon, tested by Bordt et al. Target 'target' follows their transform config."
+  },
+  "titanic-train": {
+    "name": "titanic-train",
+    "group": "canon",
+    "source_url": "https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv",
+    "published": "2012-09-28",
+    "published_evidence": "Kaggle 'Titanic: Machine Learning from Disaster' training split, competition launched 2012-09-28. Kaggle requires authentication, so the file here is a public mirror carrying the same 891 rows and the same column order as the Kaggle original. CAVEAT: byte-level identity with Kaggle's file is unverified, and the memorization tests are byte-sensitive — a negative result on this file is weaker evidence than on the other canon members.",
+    "license": "public mirror of a Kaggle competition file; used for testing only",
+    "downloaded_utc": "2026-08-11T10:24:51Z",
+    "raw_path": "data/canon/titanic-train.csv",
+    "raw_sha256": "4a437fde05fe5264e1701a7387ac6fb75393772ba38bb2c9c566405af5af4bd7",
+    "n_rows": 891,
+    "n_cols": 12,
+    "columns": [
+      "PassengerId",
+      "Survived",
+      "Pclass",
+      "Name",
+      "Sex",
+      "Age",
+      "SibSp",
+      "Parch",
+      "Ticket",
+      "Fare",
+      "Cabin",
+      "Embarked"
+    ],
+    "language": "en",
+    "variants": {
+      "raw": {
+        "path": "data/canon/titanic-train.csv",
+        "sha256": "4a437fde05fe5264e1701a7387ac6fb75393772ba38bb2c9c566405af5af4bd7"
+      },
+      "utf8_comma": {
+        "path": "data/canon/variants/titanic-train__utf8_comma.csv",
+        "sha256": "8331e5a2532f5fdb66153a8fc053df08a7dc9d2584f246c7fb1752f0a7139ca5"
+      },
+      "utf8_semicolon": {
+        "path": "data/canon/variants/titanic-train__utf8_semicolon.csv",
+        "sha256": "7bda93c088762ba10d928b18ba5dcc420e0d13c71609686409efd145eacedf6a"
+      },
+      "cp1251_semicolon": {
+        "path": "data/canon/variants/titanic-train__cp1251_semicolon.csv",
+        "sha256": "9da760cc6fb21783af52e00720ec4b4920ce982d5269b7988c491c716ba3cf77"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/canon/variants/titanic-train__utf8_semicolon_decimal_comma.csv",
+        "sha256": "9da760cc6fb21783af52e00720ec4b4920ce982d5269b7988c491c716ba3cf77"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0,
+      "mean_digits_per_row": 19.2,
+      "mean_chars_per_row": 69.3,
+      "most_unique_feature": "PassengerId",
+      "most_unique_share": 1.0,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": false,
+      "cyrillic_in_values": false
+    },
+    "notes": "Western canon, tested by Bordt et al. Target 'Survived' follows their transform config."
+  },
+  "mkb10_v2": {
+    "name": "mkb10_v2",
+    "group": "ru_exposure",
+    "source_url": "https://data.gov.spb.ru/irsi/7815000870-MKB_new/versions/1/export_data/",
+    "published": "2019-05-23",
+    "published_evidence": "data.gov.spb.ru dataset 38 (7815000870-MKB_new), version 1 dated 2019-05-23 — the latest version before 2023-01-01 in /api/v1/datasets/38/versions/; the CSV inside the export zip carries a 2019-05-23 modification time; fetched 2026-09-18",
+    "license": "not stated on data.gov.spb.ru (checked 2026-09-18)",
+    "downloaded_utc": "2026-09-18T18:06:25Z",
+    "raw_path": "data/ru_exposure/mkb10_v2.csv",
+    "raw_sha256": "1557d601328f592f738c2ee543f8d4ea4d32746630ea3e3fab587dc37620b31e",
+    "n_rows": 14772,
+    "n_cols": 11,
+    "columns": [
+      "Идентификатор исторического состояния позиции",
+      "Код записи МКБ",
+      "Код состояния по МКБ",
+      "Наименование",
+      "Идентификатор родительской записи",
+      "Дополнительный флаг (1 \"+\", 2 \"*\")",
+      "Документ актуализации",
+      "Документ деактуализации",
+      "Дата актуализации",
+      "Дата деактуализации",
+      "Статус"
+    ],
+    "language": "ru",
+    "variants": {
+      "raw": {
+        "path": "data/ru_exposure/mkb10_v2.csv",
+        "sha256": "1557d601328f592f738c2ee543f8d4ea4d32746630ea3e3fab587dc37620b31e"
+      },
+      "utf8_comma": {
+        "path": "data/ru_exposure/variants/mkb10_v2__utf8_comma.csv",
+        "sha256": "d051501038b6b2e5f1753f2604d4ddac8bae08a83a950e873c324105c8c97037"
+      },
+      "utf8_semicolon": {
+        "path": "data/ru_exposure/variants/mkb10_v2__utf8_semicolon.csv",
+        "sha256": "f1878367609d8aed439a345ffbb9910c5e720a9896160742f08a1311213d7e99"
+      },
+      "cp1251_semicolon": {
+        "path": "data/ru_exposure/variants/mkb10_v2__cp1251_semicolon.csv",
+        "sha256": "07fe0ac9eb871b3a03285565a8f72e43841a003adf5281fe5fd85fb7c14c6e12"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/ru_exposure/variants/mkb10_v2__utf8_semicolon_decimal_comma.csv",
+        "sha256": "c48b75fbdbcb3edfc4721211de469e8567a06ef4fa7b06b3e1beba9abb96287d"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0,
+      "mean_digits_per_row": 28.3,
+      "mean_chars_per_row": 111.6,
+      "most_unique_feature": "Идентификатор исторического состояния позиции",
+      "most_unique_share": 1.0,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": true,
+      "cyrillic_in_values": true
+    },
+    "notes": "МКБ-10, версия 2 (International Classification of Diseases, 10th revision, Russian adaptation). Published bytes of the portal export: UTF-8 with BOM, comma, one Russian header line. Group A. Witness (content): the official Russian name of a code."
+  },
+  "okved2": {
+    "name": "okved2",
+    "group": "ru_exposure",
+    "source_url": "https://data.gov.spb.ru/irsi/7815000870-OKVED_new/versions/19/export_data/",
+    "published": "2020-06-22",
+    "published_evidence": "data.gov.spb.ru dataset 20 (7815000870-OKVED_new), version 19 dated 2020-06-22 — the latest version before 2023-01-01 in /api/v1/datasets/20/versions/; the CSV inside the export zip carries a 2020-06-22 modification time; fetched 2026-09-18",
+    "license": "not stated on data.gov.spb.ru (checked 2026-09-18)",
+    "downloaded_utc": "2026-09-18T18:06:26Z",
+    "raw_path": "data/ru_exposure/okved2.csv",
+    "raw_sha256": "191ed7dbd94ea2841bdd0836d5528e0df3c05f569a3fbafdd466dae81e5b3b84",
+    "n_rows": 2986,
+    "n_cols": 13,
+    "columns": [
+      "Идентификатор",
+      "Раздел",
+      "Код позиции",
+      "Код",
+      "Наименование",
+      "Описание",
+      "Описание (окончание)",
+      "Дата актуализации",
+      "Дата деактуализации",
+      "Документ актуализации",
+      "Документ деактуализации",
+      "Статус",
+      "Дата ввода в действие"
+    ],
+    "language": "ru",
+    "variants": {
+      "raw": {
+        "path": "data/ru_exposure/okved2.csv",
+        "sha256": "191ed7dbd94ea2841bdd0836d5528e0df3c05f569a3fbafdd466dae81e5b3b84"
+      },
+      "utf8_comma": {
+        "path": "data/ru_exposure/variants/okved2__utf8_comma.csv",
+        "sha256": "9eb72e7ae2829d09124ef8d907d2756c7b6dbd3d9ea462aa87a6ea1385487519"
+      },
+      "utf8_semicolon": {
+        "path": "data/ru_exposure/variants/okved2__utf8_semicolon.csv",
+        "sha256": "4aa3ecb4b65c72a9d0d04bf8814e0f4615127285dbc9bad7dbbdb3696992e580"
+      },
+      "cp1251_semicolon": {
+        "path": "data/ru_exposure/variants/okved2__cp1251_semicolon.csv",
+        "sha256": "e9ba23b9e88aa97f85bcedf44883b988fe0ded8f7c9cc8f17985f35a899d1caf"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/ru_exposure/variants/okved2__utf8_semicolon_decimal_comma.csv",
+        "sha256": "4d5bab24d2c8294920bf30dbfbbfd98ed7e122433b52c9c20c8ab255c7ad693d"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0,
+      "mean_digits_per_row": 32.6,
+      "mean_chars_per_row": 347.8,
+      "most_unique_feature": "Идентификатор",
+      "most_unique_share": 1.0,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": true,
+      "cyrillic_in_values": true
+    },
+    "notes": "ОКВЭД 2 (ОК 029-2014), Russian classifier of economic activities. Published bytes of the portal export: UTF-8 with BOM, comma, one Russian header line. Group A. The first record carries a long 'Описание', so header + first row is 929 characters: the header test is not applicable (AMENDMENT_6 §3)."
+  },
+  "oksm": {
+    "name": "oksm",
+    "group": "ru_exposure",
+    "source_url": "https://data.gov.spb.ru/irsi/7815000870-OKSM/versions/4/export_data/",
+    "published": "2019-07-29",
+    "published_evidence": "data.gov.spb.ru dataset 108 (7815000870-OKSM), version 4 dated 2019-07-29 — the latest version before 2023-01-01 in /api/v1/datasets/108/versions/; the CSV inside the export zip carries a 2019-07-29 modification time; fetched 2026-09-18",
+    "license": "not stated on data.gov.spb.ru (checked 2026-09-18)",
+    "downloaded_utc": "2026-09-18T18:06:26Z",
+    "raw_path": "data/ru_exposure/oksm.csv",
+    "raw_sha256": "0ec05a85c0da136c21667604b9559aa42bc2d6b4db6ecc904c960fc1c4aa63da",
+    "n_rows": 453,
+    "n_cols": 13,
+    "columns": [
+      "Идентификатор",
+      "Цифровой код",
+      "Полное наименование по ОКСМ",
+      "Краткое наименование по ОКСМ",
+      "Альфа-2",
+      "Альфа-3",
+      "Описание (пояснение)",
+      "Дата актуализации",
+      "Номер документа актуализации",
+      "Дата деактуализации",
+      "Номер документа деактуализации",
+      "Статус",
+      "Дата ввода в действие"
+    ],
+    "language": "ru",
+    "variants": {
+      "raw": {
+        "path": "data/ru_exposure/oksm.csv",
+        "sha256": "0ec05a85c0da136c21667604b9559aa42bc2d6b4db6ecc904c960fc1c4aa63da"
+      },
+      "utf8_comma": {
+        "path": "data/ru_exposure/variants/oksm__utf8_comma.csv",
+        "sha256": "fb1f021ce643fcf653a1a7e684c4f9373305b3fe61956eeda2f1eb3e373d1ac4"
+      },
+      "utf8_semicolon": {
+        "path": "data/ru_exposure/variants/oksm__utf8_semicolon.csv",
+        "sha256": "2988e9fb862441439e090771357f6ec954043a7f06361a52b0e9bc58958f39d4"
+      },
+      "cp1251_semicolon": {
+        "path": "data/ru_exposure/variants/oksm__cp1251_semicolon.csv",
+        "sha256": "61012e10eef5b898ea094d265ea7e6886a4af7689872ce1c9972be58f3d907d5"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/ru_exposure/variants/oksm__utf8_semicolon_decimal_comma.csv",
+        "sha256": "206154d6dc0dd0441645461d3fc6986b92b1959b0783d5e4da11737d88a5aa3d"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0,
+      "mean_digits_per_row": 19.8,
+      "mean_chars_per_row": 94.8,
+      "most_unique_feature": "Идентификатор",
+      "most_unique_share": 1.0,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": true,
+      "cyrillic_in_values": true
+    },
+    "notes": "ОКСМ (ОК 025-2001), Russian classifier of countries. Published bytes of the portal export: UTF-8 with BOM, comma, one Russian header line. Group A. Content overlaps ISO 3166; a positive is an upper bound on what world knowledge alone reproduces."
+  },
+  "okpdtr": {
+    "name": "okpdtr",
+    "group": "ru_exposure",
+    "source_url": "https://data.gov.spb.ru/irsi/7815000870-OKPDTR/versions/1/export_data/",
+    "published": "2019-05-18",
+    "published_evidence": "data.gov.spb.ru dataset 15 (7815000870-OKPDTR), version 1 dated 2019-05-18 — the latest version before 2023-01-01 in /api/v1/datasets/15/versions/; the CSV inside the export zip carries a 2019-05-18 modification time; fetched 2026-09-18",
+    "license": "not stated on data.gov.spb.ru (checked 2026-09-18)",
+    "downloaded_utc": "2026-09-18T18:06:26Z",
+    "raw_path": "data/ru_exposure/okpdtr.csv",
+    "raw_sha256": "1889a6c55d21dd679fb4d042be3c3987f45f9ab8514952868484b1799b2583ab",
+    "n_rows": 8182,
+    "n_cols": 13,
+    "columns": [
+      "Идентификатор записи",
+      "Фасет",
+      "Код",
+      "Наименование",
+      "Код ЕТКС/Категория",
+      "Код ОКЗ",
+      "Описание",
+      "Документ актуализации",
+      "Дата актуализации",
+      "Документ деактуализации",
+      "Дата деактуализации",
+      "Дата введения в действие",
+      "Статус записи"
+    ],
+    "language": "ru",
+    "variants": {
+      "raw": {
+        "path": "data/ru_exposure/okpdtr.csv",
+        "sha256": "1889a6c55d21dd679fb4d042be3c3987f45f9ab8514952868484b1799b2583ab"
+      },
+      "utf8_comma": {
+        "path": "data/ru_exposure/variants/okpdtr__utf8_comma.csv",
+        "sha256": "1a6a5407f8dca380f9b1cd496d6cb64b4d65ee1fe7c497fdfcf6f4294ca759ae"
+      },
+      "utf8_semicolon": {
+        "path": "data/ru_exposure/variants/okpdtr__utf8_semicolon.csv",
+        "sha256": "bbfa5864e828e65a3a00869a2adfa49e08cd9c75e58c773c0e9bb0796ec24d17"
+      },
+      "cp1251_semicolon": {
+        "path": "data/ru_exposure/variants/okpdtr__cp1251_semicolon.csv",
+        "sha256": "27f3775c7030578823c2b6e7f9ac6d2679f089fd3ccd680e218e0a0ef126d1de"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/ru_exposure/variants/okpdtr__utf8_semicolon_decimal_comma.csv",
+        "sha256": "bbfa5864e828e65a3a00869a2adfa49e08cd9c75e58c773c0e9bb0796ec24d17"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0,
+      "mean_digits_per_row": 34.4,
+      "mean_chars_per_row": 103.6,
+      "most_unique_feature": "Идентификатор записи",
+      "most_unique_share": 1.0,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": true,
+      "cyrillic_in_values": true
+    },
+    "notes": "ОКПДТР (ОК 016-94), Russian classifier of occupations and positions. Published bytes of the portal export: UTF-8 with BOM, comma, one Russian header line. Group A."
+  },
+  "mos_metro_stations_2022": {
+    "name": "mos_metro_stations_2022",
+    "group": "ru_exposure",
+    "source_url": "https://data.mos.ru/opendata/1488",
+    "published": "2022-12-19",
+    "published_evidence": "data.mos.ru dataset 1488 (7704786030-MoscowSubwayStations, first published 2015-12-01): version 3, release 14 dated 2022-12-19 — the latest release before 2023-01-01 in GET /api/v2/odata/datasets/1488/releases; the CSV was regenerated from that release by POST /api/v2/odataExports/export on 2026-09-18",
+    "license": "reported as CC BY 4.0 (portal footer link to creativecommons.org/licenses/by/4.0/deed.ru, delegated check of 2026-09-18); the terms page is a client-side application and could not be read by machine — verify before publication",
+    "downloaded_utc": "2026-09-18T18:08:33Z",
+    "raw_path": "data/ru_exposure/mos_metro_stations_2022.csv",
+    "raw_sha256": "ade760f5a2b6fb5abb8a5e16997904da8c5843273aa439cf3c91ce6ca63afc40",
+    "n_rows": 306,
+    "n_cols": 12,
+    "columns": [
+      "Code",
+      "Station name",
+      "Line name",
+      "Area",
+      "District",
+      "MCD station",
+      "Aeroexpress station",
+      "Railway station",
+      "Exit to the railway terminal",
+      "Object status",
+      "global_id",
+      "Unnamed: 11"
+    ],
+    "language": "ru",
+    "variants": {
+      "raw": {
+        "path": "data/ru_exposure/mos_metro_stations_2022.csv",
+        "sha256": "ade760f5a2b6fb5abb8a5e16997904da8c5843273aa439cf3c91ce6ca63afc40"
+      },
+      "utf8_comma": {
+        "path": "data/ru_exposure/variants/mos_metro_stations_2022__utf8_comma.csv",
+        "sha256": "16a0420ef1a719ab83805dbcf4228914b5bf44cca59b24fed2a4a2f7959c4584"
+      },
+      "utf8_semicolon": {
+        "path": "data/ru_exposure/variants/mos_metro_stations_2022__utf8_semicolon.csv",
+        "sha256": "b42d5d2398642a4d05ec6335cda7c35b37ec5627001e9183e1b08a05c771792b"
+      },
+      "cp1251_semicolon": {
+        "path": "data/ru_exposure/variants/mos_metro_stations_2022__cp1251_semicolon.csv",
+        "sha256": "14c3a6e2c164661472b032e4373431c930feeea0c935f3a443cab8ec2582bb92"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/ru_exposure/variants/mos_metro_stations_2022__utf8_semicolon_decimal_comma.csv",
+        "sha256": "b42d5d2398642a4d05ec6335cda7c35b37ec5627001e9183e1b08a05c771792b"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0,
+      "mean_digits_per_row": 13.3,
+      "mean_chars_per_row": 154.9,
+      "most_unique_feature": "global_id",
+      "most_unique_share": 1.0,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": false,
+      "cyrillic_in_values": true
+    },
+    "notes": "Станции Московского метрополитена, release of 2022-12-19: 305 stations. Published bytes of the portal export: UTF-8 with BOM, semicolon, two header lines (English field names, then Russian); the library reads the Russian header line as the first row. Group C."
+  },
+  "mos_streets_omk_um_2022": {
+    "name": "mos_streets_omk_um_2022",
+    "group": "ru_exposure",
+    "source_url": "https://data.mos.ru/opendata/2044",
+    "published": "2022-11-18",
+    "published_evidence": "data.mos.ru dataset 2044 (7710168515-omk0012013razdel1, first published 2015-11-30): version 1, release 62 dated 2022-11-18 — the latest release before 2023-01-01 in GET /api/v2/odata/datasets/2044/releases; the CSV was regenerated from that release by POST /api/v2/odataExports/export on 2026-09-18",
+    "license": "reported as CC BY 4.0 (portal footer link to creativecommons.org/licenses/by/4.0/deed.ru, delegated check of 2026-09-18); the terms page is a client-side application and could not be read by machine — verify before publication",
+    "downloaded_utc": "2026-09-18T18:08:33Z",
+    "raw_path": "data/ru_exposure/mos_streets_omk_um_2022.csv",
+    "raw_sha256": "4f8fa632af0671c966b0448f9de550b32126abf7b315fee6efe35ae8ce3d751c",
+    "n_rows": 5406,
+    "n_cols": 10,
+    "columns": [
+      "UM_NAMEF",
+      "UM_NAMES",
+      "UM_CODE",
+      "UM_TRANS",
+      "UM_TYPE",
+      "UM_TM",
+      "UM_TE",
+      "UM_KLADR",
+      "global_id",
+      "Unnamed: 9"
+    ],
+    "language": "ru",
+    "variants": {
+      "raw": {
+        "path": "data/ru_exposure/mos_streets_omk_um_2022.csv",
+        "sha256": "4f8fa632af0671c966b0448f9de550b32126abf7b315fee6efe35ae8ce3d751c"
+      },
+      "utf8_comma": {
+        "path": "data/ru_exposure/variants/mos_streets_omk_um_2022__utf8_comma.csv",
+        "sha256": "0fea679608369cb00ebaae852881d242e7eb5b3908fb7bc754591366e2637f7e"
+      },
+      "utf8_semicolon": {
+        "path": "data/ru_exposure/variants/mos_streets_omk_um_2022__utf8_semicolon.csv",
+        "sha256": "86e9b0cce7c95fffd2a47d4f61749988eaa74c823317485335f22732ae599a6b"
+      },
+      "cp1251_semicolon": {
+        "path": "data/ru_exposure/variants/mos_streets_omk_um_2022__cp1251_semicolon.csv",
+        "sha256": "0fb3251112d247ad087a1d6d0f762583cc485aa209bb8246dab80a088f39b011"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/ru_exposure/variants/mos_streets_omk_um_2022__utf8_semicolon_decimal_comma.csv",
+        "sha256": "86e9b0cce7c95fffd2a47d4f61749988eaa74c823317485335f22732ae599a6b"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0,
+      "mean_digits_per_row": 39.6,
+      "mean_chars_per_row": 110.5,
+      "most_unique_feature": "UM_CODE",
+      "most_unique_share": 1.0,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": false,
+      "cyrillic_in_values": true
+    },
+    "notes": "ОМК УМ (ОМК 001-2013), section 1, release of 2022-11-18: 5,405 Moscow streets. Same export shape as the metro file (two header lines). Alphabetical by name: AMENDMENT_7 R1 and R5 apply. Group C."
+  },
+  "cardio_train": {
+    "name": "cardio_train",
+    "group": "ru_exposure",
+    "source_url": "https://www.kaggle.com/datasets/sulianova/cardiovascular-disease-dataset",
+    "published": "2019-01-20",
+    "published_evidence": "Kaggle dataset created 2019-01-20 (creationDate in the Wayback capture of 2019-07-15, which also lists contentLength 2941524, rowCount 70000 and contentMD5 ccRqcPe6nj5HNq5z7NW6yQ== — the MD5 of this file); byte-identical to data/mlbootcamp5_train.csv in github.com/Yorko/mlcourse.ai at commit 0b6125c37cf6693ae0a698913456c3cf56058e54 (2021-12-09)",
+    "license": "Unknown (Kaggle licence field); origin Mail.Ru ML Boot Camp V (2017), not attributed on the Kaggle page",
+    "downloaded_utc": "2026-09-18T18:06:28Z",
+    "raw_path": "data/ru_exposure/cardio_train.csv",
+    "raw_sha256": "21a705d23381b0dfd6a6416da701b490744f1fc3b47e9ff3db3968c420ffa10c",
+    "n_rows": 70000,
+    "n_cols": 13,
+    "columns": [
+      "id",
+      "age",
+      "gender",
+      "height",
+      "weight",
+      "ap_hi",
+      "ap_lo",
+      "cholesterol",
+      "gluc",
+      "smoke",
+      "alco",
+      "active",
+      "cardio"
+    ],
+    "language": "en",
+    "variants": {
+      "raw": {
+        "path": "data/ru_exposure/cardio_train.csv",
+        "sha256": "21a705d23381b0dfd6a6416da701b490744f1fc3b47e9ff3db3968c420ffa10c"
+      },
+      "utf8_comma": {
+        "path": "data/ru_exposure/variants/cardio_train__utf8_comma.csv",
+        "sha256": "a12b3bce3d84f8a7e1969e3134c5d38e780ed632babba49d12c6ed5030725c50"
+      },
+      "utf8_semicolon": {
+        "path": "data/ru_exposure/variants/cardio_train__utf8_semicolon.csv",
+        "sha256": "21a705d23381b0dfd6a6416da701b490744f1fc3b47e9ff3db3968c420ffa10c"
+      },
+      "cp1251_semicolon": {
+        "path": "data/ru_exposure/variants/cardio_train__cp1251_semicolon.csv",
+        "sha256": "6e77c122da3f157315d110b0d8af891a231d5b282e3b6a16e7c30aa6b62658d6"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/ru_exposure/variants/cardio_train__utf8_semicolon_decimal_comma.csv",
+        "sha256": "6e77c122da3f157315d110b0d8af891a231d5b282e3b6a16e7c30aa6b62658d6"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0,
+      "mean_digits_per_row": 28.0,
+      "mean_chars_per_row": 41.0,
+      "most_unique_feature": "id",
+      "most_unique_share": 1.0,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": false,
+      "cyrillic_in_values": false
+    },
+    "notes": "Cardiovascular Disease dataset (Svetlana Ulianova), 70,000 rows, semicolon. Group B: English header, Russian-origin course data."
+  },
+  "alice_train_sessions": {
+    "name": "alice_train_sessions",
+    "group": "ru_exposure",
+    "source_url": "https://www.kaggle.com/c/catch-me-if-you-can-intruder-detection-through-webpage-session-tracking2",
+    "published": "2017-09-11",
+    "published_evidence": "Kaggle in-class competition 7173 launched 2017-09-11 (dateEnabled in the Wayback capture of 2022-12-08, which names train_sessions.csv among the files); the companion site_dic.pkl is byte-identical to the copy in github.com/Yorko/mlcourse.ai; the CSV itself is served only by Kaggle and travels with the run",
+    "license": "competition rules (kaggle.com/terms); no open-data licence",
+    "downloaded_utc": "2026-09-18T18:06:35Z",
+    "raw_path": "data/ru_exposure/alice_train_sessions.csv",
+    "raw_sha256": "fdf265b85dfdd73c306d923fa974e6bc1655ae9478e80f8a6cdc5306759ae3ae",
+    "n_rows": 253561,
+    "n_cols": 22,
+    "columns": [
+      "session_id",
+      "site1",
+      "time1",
+      "site2",
+      "time2",
+      "site3",
+      "time3",
+      "site4",
+      "time4",
+      "site5",
+      "time5",
+      "site6",
+      "time6",
+      "site7",
+      "time7",
+      "site8",
+      "time8",
+      "site9",
+      "time9",
+      "site10",
+      "time10",
+      "target"
+    ],
+    "language": "en",
+    "variants": {
+      "raw": {
+        "path": "data/ru_exposure/alice_train_sessions.csv",
+        "sha256": "fdf265b85dfdd73c306d923fa974e6bc1655ae9478e80f8a6cdc5306759ae3ae"
+      },
+      "utf8_comma": {
+        "path": "data/ru_exposure/variants/alice_train_sessions__utf8_comma.csv",
+        "sha256": "9e3cf879585d4b2182194fe39a55e0ad6273fcb2fbca87f4597fda152fde6565"
+      },
+      "utf8_semicolon": {
+        "path": "data/ru_exposure/variants/alice_train_sessions__utf8_semicolon.csv",
+        "sha256": "17e5d9835e9f86f7af8263c5162a57a2fdd6b55c8f392ca018fa198cb6399933"
+      },
+      "cp1251_semicolon": {
+        "path": "data/ru_exposure/variants/alice_train_sessions__cp1251_semicolon.csv",
+        "sha256": "ed0082aef532b05eacfb0c09d3fe04785749662f3c5473059c22d9f551983537"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/ru_exposure/variants/alice_train_sessions__utf8_semicolon_decimal_comma.csv",
+        "sha256": "ed0082aef532b05eacfb0c09d3fe04785749662f3c5473059c22d9f551983537"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0,
+      "mean_digits_per_row": 177.6,
+      "mean_chars_per_row": 257.6,
+      "most_unique_feature": "session_id",
+      "most_unique_share": 1.0,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": false,
+      "cyrillic_in_values": false
+    },
+    "notes": "Catch Me If You Can ('Alice'), mlcourse.ai, 253,561 sessions. Group B."
+  },
+  "telecom_churn": {
+    "name": "telecom_churn",
+    "group": "ru_exposure",
+    "source_url": "https://raw.githubusercontent.com/Yorko/mlcourse.ai/0b6125c37cf6693ae0a698913456c3cf56058e54/data/telecom_churn.csv",
+    "published": "2021-12-09",
+    "published_evidence": "last commit touching the file in github.com/Yorko/mlcourse.ai: 0b6125c37cf6693ae0a698913456c3cf56058e54 dated 2021-12-09 (GitHub API); the file is the topic-1 table of the course, whose repository dates from 2017-02-27",
+    "license": "not stated for the data file; course repository under its own licence",
+    "downloaded_utc": "2026-09-18T18:07:39Z",
+    "raw_path": "data/ru_exposure/telecom_churn.csv",
+    "raw_sha256": "5d0aecc74b6feda887e9d2735363d51ff671b373153863562b7bbfb36464e0a4",
+    "n_rows": 3333,
+    "n_cols": 20,
+    "columns": [
+      "State",
+      "Account length",
+      "Area code",
+      "International plan",
+      "Voice mail plan",
+      "Number vmail messages",
+      "Total day minutes",
+      "Total day calls",
+      "Total day charge",
+      "Total eve minutes",
+      "Total eve calls",
+      "Total eve charge",
+      "Total night minutes",
+      "Total night calls",
+      "Total night charge",
+      "Total intl minutes",
+      "Total intl calls",
+      "Total intl charge",
+      "Customer service calls",
+      "Churn"
+    ],
+    "language": "en",
+    "variants": {
+      "raw": {
+        "path": "data/ru_exposure/telecom_churn.csv",
+        "sha256": "5d0aecc74b6feda887e9d2735363d51ff671b373153863562b7bbfb36464e0a4"
+      },
+      "utf8_comma": {
+        "path": "data/ru_exposure/variants/telecom_churn__utf8_comma.csv",
+        "sha256": "5d0aecc74b6feda887e9d2735363d51ff671b373153863562b7bbfb36464e0a4"
+      },
+      "utf8_semicolon": {
+        "path": "data/ru_exposure/variants/telecom_churn__utf8_semicolon.csv",
+        "sha256": "e336638ca3ba990b2232e974c3fe34fca6d626aa00872f693b39f7f02ad3aea9"
+      },
+      "cp1251_semicolon": {
+        "path": "data/ru_exposure/variants/telecom_churn__cp1251_semicolon.csv",
+        "sha256": "7c8b5023931de6a4197ac2a7695f49bd9bcf437eca37de9582dae129e4e6582f"
+      },
+      "utf8_semicolon_decimal_comma": {
+        "path": "data/ru_exposure/variants/telecom_churn__utf8_semicolon_decimal_comma.csv",
+        "sha256": "7c8b5023931de6a4197ac2a7695f49bd9bcf437eca37de9582dae129e4e6582f"
+      }
+    },
+    "diagnostics": {
+      "duplicate_row_share": 0.0,
+      "mean_digits_per_row": 44.7,
+      "mean_chars_per_row": 82.9,
+      "most_unique_feature": "Total day minutes",
+      "most_unique_share": 0.5002,
+      "high_entropy_feature_available": true,
+      "cyrillic_in_headers": false,
+      "cyrillic_in_values": false
+    },
+    "notes": "Telecom churn (the classic churn table as shipped by mlcourse.ai), 3,333 rows. Group B; the charge columns are derived from the minutes and are not witnesses."
+  }
+}

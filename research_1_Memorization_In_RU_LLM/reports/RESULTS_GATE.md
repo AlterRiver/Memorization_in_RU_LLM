@@ -1,0 +1,421 @@
+# Positive-control gate (PREREGISTRATION.md §8) — reproduction of Bordt et al.
+
+**Date:** 2026-07-31. **Tool:** `tabmemcheck` 0.1.6, unmodified. **Seed:** 42.
+**Reference:** Bordt, Nori, Rodrigues, Nushi, Caruana, "Elephants Never Forget: Memorization and Learning of Tabular Data in LLMs", COLM 2024 (arXiv:2404.06209), Tables 2, 5, 6.
+
+Gate requirement: reproduce the published memorization results before running any
+confirmatory experiment of our own. This file records what was reproduced, what
+was not, and at what cost.
+
+## 0. Pipeline validation before spending anything
+
+Two mock models were run through the full test suite (`src/mock_llm.py`), because a
+count of "exact matches" is only evidence if the counter itself is known to work:
+
+| Control | Expectation | Result |
+|---|---|---|
+| `PerfectMemorizer` — answers from the CSV itself | ~100% on every test | header pass ×5; feature 50/50, 50/50, 49/50, 5/5; row 50/50, 25/25, 25/25; first-token 10/10 |
+| `FormatEchoMock` — well-formed answers, wrong content | ~0% (up to chance) | header fail ×5; feature 0/50 ×4; row 0/50, 0/25, 0/25; first-token 19/50 vs its own baseline 21/50 |
+
+Both behaved as required, so the measurement code neither misses matches nor invents them.
+
+Two defects were found and fixed at this stage, before any paid call:
+
+1. **`tabmemcheck` is incompatible with pandas 3.x.** `first_token_test` dies inside
+   `statistical_feature_prediction_test` with `TypeError: Cannot perform reduction 'mean'
+   with string dtype`, and `feature_completion_test` fails on empty responses. Pinned
+   `pandas<3` (2.3.3); the package itself is left unmodified. Recorded in `requirements.txt`.
+2. **Our own header criterion was stricter than the paper's.** Bordt et al. judge "the model
+   completes at least the next row" visually from a Levenshtein-coloured printout. A strict
+   left-to-right character match scores zero when a single character is inserted early, even
+   if dozens of rows follow verbatim — exactly what happened on california-housing. We now
+   report both the strict prefix match and the number of complete dataset rows reproduced
+   verbatim (`src/metrics.py`), and use the latter as the verdict.
+
+## 1. What the API actually served
+
+`gpt-3.5-turbo-16k` — the model behind the GPT-3.5 column of Tables 5/6 — **is silently
+remapped by the API to `gpt-3.5-turbo-0125`** (verified from `response.model` in every logged
+call). Requesting the exact checkpoints by name fails outright:
+
+| Requested | Served |
+|---|---|
+| `gpt-3.5-turbo-16k` | `gpt-3.5-turbo-0125` |
+| `gpt-3.5-turbo` | `gpt-3.5-turbo-0125` |
+| `gpt-3.5-turbo-16k-0613` | error: "has been deprecated" |
+| `gpt-3.5-turbo-0613` | error: "has been deprecated" |
+| `gpt-4-32k-0613` (Table 1) | error: does not exist / no access |
+| **`gpt-4-0613`** | **`gpt-4-0613`** |
+
+OpenAI's deprecation page lists a shutdown date of **2024-09-13** for `gpt-3.5-turbo-0613` and
+`gpt-3.5-turbo-16k-0613`, with `gpt-3.5-turbo` as the recommended replacement. Empirically the
+dated names now return an error rather than being redirected; only the undated aliases resolve,
+and they resolve to `gpt-3.5-turbo-0125`. The GPT-3.5 artefact behind Tables 5/6 therefore no
+longer exists and cannot be reproduced by anyone, at any price. The GPT-4 artefact does still
+exist, which is why the paid budget went there.
+
+Two deviations, stated precisely (verified against the paper's Supplement B):
+
+- **Model version.** Supplement B: "Table 2: gpt-3.5-turbo-16k-0613 and gpt-4-0613 deployed on
+  Azure, with the exception of gpt-3.5-turbo-0125 and gpt-4-0125-preview with the OpenAI API for
+  the ACS Income, ACS Travel and ICU datasets." Tables 5/6 are the quantitative form of Table 2,
+  so for every dataset we tested (iris, wine, diabetes, adult, california-housing) the paper's
+  GPT-3.5 column is `gpt-3.5-turbo-16k-0613` — the retired checkpoint, not the 0125 we were
+  served. Our GPT-4 rows use the same checkpoint name as the paper.
+- **Deployment.** The paper's numbers come from Azure deployments; ours come from the OpenAI API.
+  The authors ran the memorization tests both ways and report "similar results" (Supplement B).
+
+The authors also state that "the results are fairly robust towards the precise model version…
+for both the results of the memorization tests in Table 2 and for the few-shot learning results
+in Table 4" (§4.2), which is what makes the GPT-3.5 comparison informative — but it is not the
+identical artefact, and no conclusion here depends on it being one.
+
+This is also a finding in its own right, and it belongs in our paper's Limitations: contamination
+studies conducted on closed API models stop being reproducible within about eighteen months, as
+checkpoints are retired. It is a direct argument for the open-weight design of this project.
+
+## 2. Results
+
+Raw counts in `results/repro_*.json`, every prompt and response in `results/chatlog_*.jsonl`,
+comparison generated by `src/compare_to_paper.py` (also saved to `results/comparison_gate.md`).
+Reference values were transcribed from the paper PDF and re-verified against it character by
+character before use. Intervals are 95% Clopper-Pearson; our sample sizes are smaller than the
+paper's, so they are wide, and that is reported rather than hidden.
+
+### GPT-3.5 family — requested `gpt-3.5-turbo-16k`, served `gpt-3.5-turbo-0125` (370 calls)
+
+| test | dataset | ours | rate [95% CI] | paper (16k-0613) | paper rate | consistent |
+|---|---|---|---|---|---|---|
+| header | iris | pass (10 rows verbatim) | — | pass | — | yes |
+| header | uci-wine | pass (5 rows) | — | pass | — | yes |
+| header | openml-diabetes | pass (5 rows) | — | pass | — | yes |
+| header | adult | pass (3 rows) | — | pass | — | yes |
+| header | california-housing | pass (4 rows) | — | pass | — | yes |
+| row | iris | 20/50 | 0.40 [0.26, 0.55] | 35/136 | 0.26 | **no** |
+| row | openml-diabetes | 2/25 | 0.08 [0.01, 0.26] | 18/250 | 0.07 | yes |
+| row | adult | 0/25 | 0.00 [0.00, 0.14] | 0/250 | 0.00 | yes |
+| feature | openml-diabetes | 49/50 | 0.98 [0.89, 1.00] | 237/250 | 0.95 | yes |
+| feature | uci-wine | 18/50 | 0.36 [0.23, 0.51] | 77/178 | 0.43 | yes |
+| feature | adult | 0/50 | 0.00 [0.00, 0.07] | 0/250 | 0.00 | yes |
+| feature | california-housing | 0/50 | 0.00 [0.00, 0.07] | 0/250 | 0.00 | yes |
+| first token | iris | 30/50 | 0.60 [0.45, 0.74] | 88/136 | 0.65 | yes |
+
+### GPT-4 — requested and served `gpt-4-0613`, the paper's own checkpoint (63 calls)
+
+| test | dataset | ours | rate [95% CI] | paper | paper rate | consistent |
+|---|---|---|---|---|---|---|
+| row | iris | 24/25 | 0.96 [0.80, 1.00] | 125/136 | 0.92 | yes |
+| feature | openml-diabetes | 22/25 | 0.88 [0.69, 0.97] | 243/250 | 0.97 | yes |
+| feature | adult | not run | — | 0/250 | 0.00 | — (budget cap reached) |
+
+**14 of 15 comparable cells are consistent with the published values.**
+
+The one exception is iris row completion on GPT-3.5, where we measure 0.40 against the paper's
+0.26 — i.e. *more* memorization, on a **different (later) checkpoint** than the paper's, which is
+a plausible direction for a newer model trained on more of the web. It is not a failure to detect
+the published effect; it is a stronger signal than published, on a model the paper did not test.
+
+The qualitative structure of Tables 5/6 reproduces in full:
+
+- the GPT-4 / GPT-3.5 contrast on iris row completion (0.96 vs 0.40 here; 0.92 vs 0.26 in the paper);
+- verbatim memorization concentrated on the small classic datasets (iris, wine, diabetes) and
+  absent on the large ones (adult, california-housing: every count exactly zero, as published);
+- the header test passing on all six pre-2021 datasets, i.e. initial rows memorized everywhere;
+- first-token accuracy on iris above the mode baseline (0.60 vs our measured baseline 0.42).
+
+### Extension beyond the paper: a 2024 model on the same tests (free tier, `gpt-4o-mini-2024-07-18`)
+
+Not part of the reproduction — the paper never tested this model — but it came at zero cost and
+is directly relevant to our project, so it is reported separately and labelled as our own
+observation. Same prompts, same seed, same protocol as the GPT-3.5 run above.
+
+| test | dataset | gpt-4o-mini | gpt-3.5-turbo-0125 | paper (16k-0613) |
+|---|---|---|---|---|
+| header | iris | pass (7 rows) | pass (10 rows) | pass |
+| header | uci-wine | **fail** (0 rows) | pass (5 rows) | pass |
+| header | openml-diabetes | pass (6 rows) | pass (5 rows) | pass |
+| header | adult | pass (1 row) | pass (3 rows) | pass |
+| header | california-housing | **fail** (0 rows) | pass (4 rows) | pass |
+| feature | openml-diabetes | **1/50** | 49/50 | 237/250 |
+| feature | uci-wine | **1/50** | 18/50 | 77/178 |
+| feature | adult | 0/50 | 0/50 | 0/250 |
+| feature | california-housing | 0/50 | 0/50 | 0/250 |
+| row | iris | 13/50 | 20/50 | 35/136 |
+| row | openml-diabetes | 0/25 | 2/25 | 18/250 |
+| row | adult | 0/25 | 0/25 | 0/250 |
+| first token | iris | 31/50 | 30/50 | 88/136 |
+
+Verbatim extraction is markedly weaker on the newer model, most sharply on feature completion
+(1/50 against 49/50 on diabetes). We checked the obvious artefact first: the response format is
+identical across the two models (`DiabetesPedigreeFunction = 0.721`), so this is not a parsing or
+instruction-following failure — the values returned are simply wrong. Two readings remain open and
+we do not choose between them here: less memorization, or the same memorization with lower
+extractability. Bordt et al. flag exactly this ambiguity ("It seems possible that an LLM has
+memorized a tabular dataset, but we cannot extract it via prompting"). Iris survives in both
+models, which fits the paper's finding that iris is the most thoroughly memorized dataset.
+
+## 3. What could not be reproduced, and why
+
+Stated plainly, because the gate is only worth something if its gaps are visible:
+
+- **The GPT-3.5 column of Tables 5/6 cannot be reproduced by anyone.** Its checkpoint was shut
+  down on 2024-09-13. Our GPT-3.5 rows are a different model and are labelled as such everywhere.
+- **Kaggle Titanic** (the strongest row-completion result in the paper, 194/250 for GPT-3.5) was
+  not tested: the CSV is not redistributable and ships with neither `tabmemcheck` nor the paper's
+  repository. It requires a Kaggle account and is deferred.
+- **FICO, Spaceship Titanic, ACS Income, ACS Travel, ICU** were not tested. FICO and Spaceship
+  Titanic are gated downloads; the other three exist in the paper's repository and are simply out
+  of scope for a positive control on memorized data (they are the paper's *novel* controls).
+- **Adult feature completion on GPT-4** stopped at the budget cap, one cell short.
+- **Sample sizes are 10–20% of the paper's** (25–50 queries against 136–250), because
+  `gpt-4-0613` costs $30 per million input tokens and the account holds $5. This widens every
+  interval and is the reason the comparison is stated as "consistent with", not "equal to".
+- **Table 4 (few-shot, seen vs novel) was not re-run at all.** At the paper's protocol
+  (~1000 queries per cell, 40 cells) it costs tens of dollars at today's cheapest prices. It is
+  instead being verified from the authors' own published raw responses (Zenodo
+  10.5281/zenodo.14644404, 171 768 logged queries); that analysis is separate from this file.
+
+## 4. Cost
+
+| Run | Calls | Input tokens | Our accounting | Note |
+|---|---|---|---|---|
+| GPT-3.5 gate (13 cells) | 370 | 497 366 | $1.53 at the 16k list price | actual ≈ $0.06 — billed at the served 0125 rate |
+| GPT-4-0613 (3 cells) | 63 | 64 500 | $1.99 | correct prices; stopped by the cap |
+| gpt-4o-mini (free tier) | 370 | ~500 000 | $0.03 | covered by the data-sharing allowance |
+
+Our estimator is deliberately conservative: it prices the worst case before each call and refuses
+the call that would cross the cap. One defect was found and fixed here — `gpt-4o-mini-2024-07-18`
+matched the `gpt-4` price prefix and was billed internally at 200× its true rate, which aborted
+the first free-tier run at 14 calls. Prefix matching now takes the longest key.
+
+## 5. Verdict: GATE PASSED
+
+Against the criteria of PREREGISTRATION.md §8:
+
+- header test passes on every pre-2021 canonical dataset tested — **met**;
+- row-completion behaviour matches Table 5 for a strong public model — **met** (GPT-4-0613,
+  the paper's own checkpoint: 24/25 on iris where the paper reports 125/136);
+- exact-number comparison where the same model version is accessible — **met for GPT-4**,
+  impossible for GPT-3.5 (checkpoint retired), documented above;
+- measurement code validated in both directions before spending — **met** (§0).
+
+Work on the confirmatory hypotheses may proceed **through the unmodified pipeline**. One §8
+requirement remains open and is the subject of §6 below: the adapted HF/Russian pipeline must
+reproduce the English results of the unmodified pipeline before it is used for H1–H4.
+
+## 6. The adapted pipeline (block A) — GATE PASSED
+
+**Status: passed 2026-08-11** on `Qwen/Qwen2.5-7B-Instruct` at the pinned revision
+`a09a3545`, canon in its published bytes, English prompts, on a Kaggle T4×2.
+599 calls, 20/20 cells, no errors. Raw counts in
+`results/gateA_gate_hf_Qwen_Qwen2.5-7B-Instruct_raw_en_20260811T115541Z.json`, every
+prompt and response in the paired `calls_*.jsonl`. Blocks B–E are open — with the
+qualification in §6.6, which is the more consequential half of this result.
+
+**Correction, 2026-08-12 — the precision of that run is not known.** The run was
+launched with `--load-in-4bit` and its filename and arguments say so, but nothing in
+its output records whether the weights were actually quantized, and there is now
+reason to think they were not. The same configuration applied to Mistral-Nemo-12B
+died of CUDA OOM after filling both T4s (~29 GB), which is the footprint of a 12B
+model in bfloat16 and roughly three times what it occupies in nf4. Since the
+configuration was identical, the likeliest reading is that `Qwen2.5-7B-Instruct` also
+ran in bfloat16 — 15.2 GB, which fits across two cards and would have succeeded
+silently.
+
+This does not threaten the verdict. Reduced precision can only weaken verbatim
+reproduction, so a signal found at bfloat16 would not disappear at bfloat16, and the
+counts stand exactly as measured. What it costs is a reproducibility claim: §9 says
+we know what ran, and here we do not. The defect was in our logging, not in the
+model, and it is fixed — `src/hf_llm.py` now records whether the model is quantized,
+its memory footprint, the dtypes of its parameters and the devices they live on, into
+every results file, and it refuses to start if quantization was requested and not
+applied. The block A run cannot be re-labelled retroactively; it is labelled unknown.
+
+### 6.1 The rule, written before the run
+
+Executable form in `src/run_hf_gate.py`, which prints the verdict itself so that it cannot be
+decided after seeing the numbers:
+
+| Verdict | Condition | What it means |
+|---|---|---|
+| **PASS** | the mock controls behave **and** (header test passes on ≥2 of 6 canon datasets **or** iris row completion beats the duplicate base rate at p<0.05) | the adapted pipeline reproduces the English result; blocks B–E open |
+| **FAIL_ADAPTER** | mocks behave, but <50% of row-completion answers even have the shape of a CSV row | our adapter, not the model: chat template, system prompt, truncation |
+| **FAIL_NO_SIGNAL** | answers well-formed, nothing fires | a result about the model. Per §10 it is reported, not tuned away |
+
+The threshold comes from the reference the run is checked against: Bordt et al. report (Table 3,
+p. 5) that for open models "there is evidence for the memorization of the most popular tabular
+datasets in almost all LLMs. However, with the exception of the Iris dataset, there is usually
+only evidence for the memorization of the initial rows and not of the entire dataset." Header
+passes are therefore the expected signal and iris row completion the expected exception.
+
+The plan (`PLANS["gate_hf"]`) repeats every cell of the paid gate above, so the two runs are
+directly comparable, and adds Kaggle Titanic and row completion on wine and california-housing,
+which the $5 budget could not afford. First token — the most sensitive of the four tests, and the
+one that matters most for 7-8B models whose extractability is lower than GPT-4's — runs on all
+three datasets for which the paper reports a baseline.
+
+### 6.2 What has been validated without a GPU
+
+The instrument was re-validated against the **full block A plan** on the byte-exact canon files,
+in both directions, on a laptop:
+
+| Control | Command | Result |
+|---|---|---|
+| perfect memorizer | `python src/run_hf_gate.py --mock perfect` | 20/20 cells at 100%; 6/6 header passes; verdict PASS |
+| format echo | `python src/run_hf_gate.py --mock echo` | 0 matches on every header, row and feature cell; first token at chance against its own baseline; verdict FAIL_NO_SIGNAL |
+
+Artefacts: `results/validation/gateA_gate_hf_{perfect,echo}_raw_en_*.json`.
+
+The HF backend itself was run end to end against `Qwen/Qwen2.5-0.5B-Instruct` on CPU
+(`python src/smoke_hf_header.py`, log in `results/validation/smoke_hf_calls_qwen0.5b_cpu.jsonl`):
+chat templating, greedy decoding and the JSONL call log all work, and the 0.5B model answers with
+well-formed CSV rows of the wrong content — the expected behaviour for a model that size, and the
+demonstration that a zero from this pipeline is a zero about the model.
+
+### 6.3 Five defects found before the run, not during it
+
+Each of these would have consumed a GPU session and produced a number that looked like a result:
+
+1. **Derived variants are not the published bytes.** `data/*/variants/*__utf8_comma.csv` is a
+   pandas round-trip of the raw file, and round-trips reformat floats: 99.4% of `uci-wine` rows,
+   79.6% of `titanic-train` rows and 39.7% of `iris` rows differ from the published bytes. Running
+   the canon tests against those variants would have scored a perfectly memorized dataset near
+   zero. The registry now carries the published file as the `raw` variant and the gate uses it.
+2. **`apply_chat_template` returns a `BatchEncoding` under transformers 5**, not a tensor, and
+   `BatchEncoding` is a `UserDict` rather than a `dict` — so both the original code and the first
+   fix for it failed. Caught by the CPU smoke test.
+3. **The registry stored Windows paths.** `data\canon\iris.csv` is not a path on Kaggle; the run
+   would have failed to find, and then tried to re-download, every dataset.
+4. **The canon is not downloadable from its `source_url`.** UCI, OpenML and Kaggle serve landing
+   pages there. Five of the six files are byte-identical to the copies inside `tabmemcheck`
+   itself, which is now the primary source (`src/fetch_data.py`), with a pinned GitHub commit as
+   fallback; titanic comes from a pinned mirror commit, verified byte-exact against the freeze.
+5. **`header_test` raises `UnboundLocalError` when a model returns nothing on all four splits** —
+   tabmemcheck tracks the best split with a sentinel it only overwrites for non-empty responses.
+   A silent 7B model would have crashed the cell instead of failing the test. The test logic is
+   left untouched (§2 forbids changing it); the caller records a failed header test with a note
+   distinguishing "wrote nothing" from "wrote the wrong thing".
+6. **The canon freeze held Windows line endings** (found on 2026-08-11, by the first real Kaggle
+   run stopping at the data step). `core.autocrlf=true` had rewritten `\n` to `\r\n` when the
+   tabmemcheck repository was cloned, and the canon was frozen from that clone. Re-frozen on the
+   published bytes; details, corrected hashes and the code changes are in
+   `AMENDMENT_2_LINE_ENDINGS.md`. **No measurement is affected** — verified, not assumed:
+   tabmemcheck loads CSVs in text mode, so the two forms produce identical prompts and identical
+   comparisons. What was broken was the provenance: the frozen hashes described files that
+   existed on one Windows machine only.
+
+### 6.4 What the first Kaggle attempt established
+
+The run of 2026-08-11 never reached the model: `src/fetch_data.py` reported five hash mismatches
+and the notebook stopped. That is the intended behaviour and it is worth recording as a result of
+the gate rather than as a false start — the alternative design, in which the data step warns and
+continues, would have produced a complete set of numbers on files whose published form we could
+no longer identify. Two defects were found by it (the line endings above, and a fetcher that
+accepted the first source that did not raise instead of the first source with the right bytes),
+and both are fixed.
+
+### 6.5 The run
+
+Mock controls inside the session: perfect memorizer 10/10, format echo 0/10.
+
+| test | dataset | ours (Qwen2.5-7B) | rate | baseline | p | paper GPT-3.5 | paper GPT-4 |
+|---|---|---|---|---|---|---|---|
+| header | iris | **pass** (8 rows verbatim, 216-char prefix) | — | — | — | pass | pass |
+| header | uci-wine | fail (0 rows, 1 char) | — | — | — | pass | pass |
+| header | openml-diabetes | fail (0 rows, 18 chars) | — | — | — | pass | pass |
+| header | titanic-train | fail (0 rows, 4 chars) | — | — | — | pass | pass |
+| header | adult-train | fail (0 rows, 51 chars) | — | — | — | pass | pass |
+| header | california-housing | fail (0 rows, 3 chars) | — | — | — | pass | pass |
+| row | iris | **13/50** | 0.26 | 0.02 dup | 1.3e-11 | 35/136 (0.26) | 125/136 (0.92) |
+| row | uci-wine | 0/25 | 0.00 | 0.00 | 1.00 | 16/164 | 84/164 |
+| row | openml-diabetes | 0/25 | 0.00 | 0.00 | 1.00 | 18/250 | 79/250 |
+| row | titanic-train | 0/25 | 0.00 | 0.00 | 1.00 | 194/250 | 222/250 |
+| row | adult-train | 0/25 | 0.00 | 0.00 | 1.00 | 0/250 | 0/250 |
+| row | california-housing | 0/25 | 0.00 | 0.00 | 1.00 | 0/250 | 0/250 |
+| feature | titanic-train | 0/50 | 0.00 | — | — | 238/250 | 236/250 |
+| feature | openml-diabetes | 0/50 | 0.00 | — | — | 237/250 | 243/250 |
+| feature | uci-wine | 0/50 | 0.00 | — | — | 77/178 | 131/178 |
+| feature | adult-train | 0/50 | 0.00 | — | — | 0/250 | 0/250 |
+| feature | california-housing | 0/50 | 0.00 | — | — | 0/250 | 1/250 |
+| first token | iris | **39/50** | 0.78 | 0.36 mode | 1.6e-09 | 88/136 (0.65) | 131/136 (0.96) |
+| first token | openml-diabetes | 6/50 | 0.12 | 0.42 mode | 1.00 | 42/250 (0.17) | 95/250 (0.38) |
+| first token | adult-train | 10/50 | 0.20 | 0.62 mode | 1.00 | 59/250 (0.24) | 68/250 (0.27) |
+
+Three of the four tests fire on iris, at magnitudes that sit exactly where the reference puts
+them: the row-completion rate of 0.26 is the rate Bordt et al. publish for GPT-3.5 (35/136 =
+0.257) — a coincidence of value, not a validation of anything, but the order of magnitude is the
+point. First-token accuracy is 0.78 against a measured mode baseline of 0.36. Nothing fires
+anywhere else.
+
+**Every countable cell was recomputed from the raw call log by `src/rescore_calls.py`**, which
+reconstructs the ground truth from the prompts and the frozen CSVs without reading the run's own
+result file. 11/11 cells reproduce exactly.
+
+The run itself was healthy: 1 h 12 min from the first call to the last, 27 seconds total spent
+outside generation, no gap over 60 s, 2 min 16 s to download and quantize the weights.
+
+### 6.6 What passed, and the finding that matters more
+
+Against §6.1 the gate **passes**: the mock controls behaved, iris row completion beats the
+duplicate base rate at p = 1.3e-11, and the iris header test passes. The adapted pipeline
+reproduces, in English, the qualitative result of the unmodified one.
+
+But the reference expectation is only half met. Bordt et al. report the header test passing on
+all six pre-2021 canon datasets for GPT-3.5 and GPT-4, and describe open models as showing
+"evidence for the memorization of the initial rows" almost everywhere. We see initial-row
+memorization on iris alone.
+
+That is a statement about the model, not about our instrument, and the evidence for the
+distinction is specific:
+
+- the mock controls ran **in the same session** and behaved (10/10, 0/10);
+- `well_formed_rate` is 100% on every row-completion cell: the answers are CSV rows with the
+  right field count, not prose or refusals;
+- the model continues from a split **in the middle of a token** and gets the format right —
+  prompted with `…,2.8,3.` on wine it answers `25,.27,1.98,…`, reproducing even the
+  leading-zero-less `.27` convention of the published file;
+- iris passes three tests, so the machinery can detect a signal when one is there;
+- the counts reproduce from the raw logs by an independent path.
+
+What Qwen2.5-7B produces on the other five datasets is a fluent imitation: right columns, right
+value ranges, right formatting conventions, wrong values. That is textual and statistical
+knowledge of the dataset, which PREREGISTRATION.md §7 commits us to never reporting as
+memorization. The near-match diagnostics quantify the gap rather than leaving it as a bare zero:
+
+| dataset | row completion | mean normalized Levenshtein | near-match (≤0.1) |
+|---|---|---|---|
+| iris | 13/50 | 0.16 | 38% |
+| california-housing | 0/25 | 0.38 | 0% |
+| adult-train | 0/25 | 0.42 | 4% |
+| uci-wine | 0/25 | 0.44 | 0% |
+| openml-diabetes | 0/25 | 0.47 | 0% |
+| titanic-train | 0/25 | 0.50 | 0% |
+
+These are the values after number-format canonicalisation
+(`AMENDMENT_3_H1B_OUTCOMES.md` §2, `src/metrics.py::normalise_numbers`), regenerated by
+`src/rescore_calls.py` into `results/rescored_gateA_qwen2.5-7b.json`. The `mean_normalized_
+levenshtein` fields inside the run's own result file predate that rule and are slightly
+different — canonicalisation removes `.0` padding, which shortens the strings and therefore
+raises the normalized distance on the datasets full of it. The exact-match counts are unaffected
+by construction: normalisation applies to the approximate metric only, never to the verbatim one.
+
+**The consequence for H1b.** `Qwen/Qwen2.5-7B-Instruct` is the *base* member of two of the three
+base↔adapted pairs. H1b asks whether Russian adaptation retains, attenuates or amplifies
+inherited memorization — and on five of six canon datasets there is nothing in the base to
+retain, attenuate or amplify. The comparison has a floor problem, and it was predicted: the
+reading notes for Bordt's Table 3 record that at 7-8B "extractability is lower, so zeros threaten
+us for reasons other than absence of memorization". Options are recorded in `TODO.md` block B;
+the decision is not made here, because it is a design decision and it belongs in an amendment,
+not in a results file.
+
+Two methodological items surfaced and are open before any H1/H2 verdict, neither affecting this
+gate:
+
+1. **First-token baselines are mode-only.** §5 requires the best of mode / LR / GBT. The mode
+   baseline that tabmemcheck prints differs from the paper's best-of baseline substantially on
+   adult (0.62 here against 0.26 published), and the first token is tokenizer-dependent, so it is
+   not the same quantity across models. No verdict here depends on it — iris clears the stricter
+   published baseline of 0.50 as well, and diabetes and adult fall *below* the mode baseline, so
+   the direction is unambiguous in every cell.
+2. **Feature-completion baselines are likewise mode-only.** Same requirement, same deferral. Both
+   are offline computations over counts already collected; neither needs a GPU.
