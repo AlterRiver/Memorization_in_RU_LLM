@@ -1,0 +1,38 @@
+# local working materials (not part of the public record)
+papers/
+external/
+notes/
+scratch/
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# secrets & local config
+.env
+*.key
+api-secretkey-openai.txt
+
+# notes
+a_notes.md
+
+# experiment outputs (committed selectively via results/)
+outputs/
+wandb/
+# what the hosted session writes beside the results: its own file listing, and
+# per-run console logs that repeat the results files (kept only for a failed run)
+results/__huggingface_repos__.json
+results/run*_gpu*.log
+
+# dataset payloads: registry.json carries provenance and hashes, files are refetched by scripts
+data/*/variants/
+data/*/*.csv
+# archives of those payloads, made to attach a session's files to a hosted run
+data/*.zip
+data/*/*.zip
+
+# AI working notes (not part of the research record)
+AI/

@@ -37,7 +37,7 @@ Runtime: roughly 25 minutes per completion-mode run and 70 per chat-mode run for
 # header completion length of 350. See `AMENDMENT_4_PROTOCOL_ALIGNMENT.md`.
 
 # %% configuration
-REPO_URL = "https://github.com/Lake3L/research_1_Memorization_In_RU_LLM.git"
+REPO_URL = "https://github.com/AlterRiver/Memorization_in_RU_LLM.git"
 
 # %% [markdown]
 # ## Install
@@ -84,17 +84,18 @@ sh(f"{sys.executable} -m pip install -q 'pandas<3' 'tabmemcheck==0.1.6' "
 #
 # The working directory persists between sessions, so the checkout is fetched and
 # hard-reset rather than cloned conditionally: the code that runs is always the
-# code at `origin/master`, and its commit is printed.
+# code at `origin/main`, and its commit is printed.
 #
 # The session definition is then read from that checkout, and the cell verifies
 # that the code understands the flags and plans the session asks for before any
 # weights are downloaded.
 
 # %% repository
-if not os.path.exists("research_1_Memorization_In_RU_LLM"):
-    sh(f"git clone -q {REPO_URL}")
-os.chdir("research_1_Memorization_In_RU_LLM")
-sh("git fetch -q origin && git reset -q --hard origin/master && git clean -qfd src notebooks")
+if not os.path.exists("Memorization_in_RU_LLM"):
+    sh(f"git clone -q {REPO_URL} Memorization_in_RU_LLM")
+# the study sits one level below the repository root
+os.chdir("Memorization_in_RU_LLM/research_1_Memorization_In_RU_LLM")
+sh("git fetch -q origin && git reset -q --hard origin/main && git clean -qfd src notebooks")
 sh("git log -1 --format='REPO COMMIT: %H  %ci'")
 sys.path.insert(0, "src")
 
