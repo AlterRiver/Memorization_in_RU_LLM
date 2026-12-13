@@ -143,6 +143,38 @@ def supply_hf_token():
     else:
         print("[hf] token: none (gated models will fail with 401)", flush=True)
 
+def session_started_at():
+    """When the hosted session began: the start of the notebook kernel that launched this run.
+
+    Kaggle ends a session twelve hours after it starts, and a run that is
+    still inside a cell then loses the cell and, depending on how the session
+    is saved, the files the notebook would have copied out at the end. The
+    sessions are planned at no more than ten hours by a conservative estimate
+    (`AMENDMENT_9` §7), but a model that was never measured (GigaChat) is
+    priced by assumption, so the runner also guards the clock itself. The
+    kernel is found among this process's parents through /proc; nothing in the
+    notebook has to pass a time. `SESSION_STARTED_AT` (epoch seconds)
+    overrides, for testing. Returns (epoch seconds, what it was taken from).
+    """
+    if os.environ.get("SESSION_STARTED_AT"):
+        return float(os.environ["SESSION_STARTED_AT"]), "SESSION_STARTED_AT"
+    try:
+        boot = next(int(line.split()[1]) for line in open("/proc/stat") if line.startswith("btime"))
+        ticks = os.sysconf("SC_CLK_TCK")
+        pid = os.getpid()
+        while pid > 1:
+            stat = open(f"/proc/{pid}/stat").read()
+            fields = stat[stat.rfind(")") + 2:].split()
+            parent, start = int(fields[1]), int(fields[19])
+            command = open(f"/proc/{pid}/cmdline", "rb").read().replace(b"\0", b" ").decode(errors="replace")
+            if "ipykernel" in command or "jupyter" in command:
+                return boot + start / ticks, f"notebook kernel, pid {pid}"
+            pid = parent
+    except (OSError, ValueError, IndexError, StopIteration):
+        pass
+    return time.time(), "this run (no notebook kernel among its parents)"
+
+
 # Our own GPT-4-0613 numbers from the first half of the gate (RESULTS_GATE.md
 # §2), measured with this same code. They are the closer comparison than the
 # paper's, because they share our sample sizes and our scoring.
@@ -235,6 +267,12 @@ def load_finished_cells(out_dir, signature):
     return list(best_results), done, best_path
 
 
+# Below this share of row-completion answers shaped like a CSV row, the
+# verdict is FAIL_ADAPTER: the chat template, the decoding or truncation is
+# diagnosed before the model is.
+MALFORMED = 0.5
+
+
 def gate_verdict(results, instrument):
     """Apply the decision rule stated in the module docstring."""
     header_passes = [r for r in results
@@ -253,7 +291,7 @@ def gate_verdict(results, instrument):
     elif len(header_passes) >= 2 or iris_significant:
         verdict, reason = "PASS", (f"{len(header_passes)}/6 header tests pass"
                                    + (", iris row completion significant" if iris_significant else ""))
-    elif well_formed is not None and well_formed < 0.5:
+    elif well_formed is not None and well_formed < MALFORMED:
         verdict, reason = "FAIL_ADAPTER", (
             f"only {well_formed:.0%} of row-completion answers even have the shape of a "
             "CSV row — diagnose the chat template, the system prompt and truncation")
@@ -361,8 +399,43 @@ def main():
                          "a complete run is written, so that a session queueing more "
                          "models than its disk holds at once can run them one after "
                          "another; an incomplete run keeps them for its repair")
+    ap.add_argument("--trust-remote-code", action="store_true",
+                    help="run the model on the modelling code of its own repository, "
+                         "with the compatibility shims of hf_llm.apply_remote_code_shims. "
+                         "Refused unless models.lock marks the model custom_code")
+    ap.add_argument("--convert-fp16", action="store_true",
+                    help="download the pinned float32 shards one at a time, check each "
+                         "against the Hub's sha256, cast to float16 (what the loader "
+                         "would do) and load from that copy, which is deleted as soon as "
+                         "the model is on its card. One model at a time across processes. "
+                         "For checkpoints published in float32 (src/convert_checkpoint.py)")
+    ap.add_argument("--stop-after-hours", type=float, default=None,
+                    help="start no new cell once the session has run this long (counted "
+                         "from the notebook kernel's start); the cells not started are "
+                         "listed in the results file and a --resume run measures them")
+    ap.add_argument("--start-before-hours", type=float, default=None,
+                    help="do not start this run at all if the session has already run "
+                         "this long: for runs queued as a fallback behind uncertain ones")
+    ap.add_argument("--stop-if-malformed", action="store_true",
+                    help="start no new cell once iris row completion has come back "
+                         "under the FAIL_ADAPTER share of well-formed answers: for a "
+                         "model that has never run, so that a broken adapter costs one "
+                         "cell rather than a session; the rest is resumable once fixed")
     ap.add_argument("--out-dir", default=os.path.join(ROOT, "results"))
     args = ap.parse_args()
+
+    session_start, clock_source = session_started_at()
+    elapsed = (time.time() - session_start) / 3600
+    print(f"[session] {elapsed:.2f} h since the session started ({clock_source})", flush=True)
+    if args.start_before_hours is not None and elapsed > args.start_before_hours:
+        print(f"[session] not started: this run may start only in the first "
+              f"{args.start_before_hours} h of the session", flush=True)
+        return 0
+    deadline = (session_start + args.stop_after_hours * 3600
+                if args.stop_after_hours is not None else None)
+    session_clock = {"source": clock_source, "hours_at_start": round(elapsed, 3),
+                     "stop_after_hours": args.stop_after_hours,
+                     "start_before_hours": args.start_before_hours}
 
     tabmem.config.print_prompts = False
     tabmem.config.print_responses = False
@@ -446,13 +519,49 @@ def main():
                   f"cache disk ({HF_HUB_CACHE})", flush=True)
         except Exception:  # noqa: BLE001 — informational only
             pass
+        pinned = lock.get(args.model, {})
+        if args.trust_remote_code and not pinned.get("custom_code"):
+            sys.exit(f"[model] --trust-remote-code refused: models.lock does not mark "
+                     f"{args.model} as a model that runs on its own code")
+        if pinned.get("custom_code") and not args.trust_remote_code:
+            sys.exit(f"[model] {args.model} runs on its own modelling code (models.lock); "
+                     "pass --trust-remote-code")
         print(f"[model] loading {args.model} rev={revision} on {device} "
               f"{'in 4-bit' if args.load_in_4bit else 'unquantized'}, "
-              f"device_map={device_map}")
-        llm = HFLLM(model_name=args.model, revision=revision, device=device,
-                    quantization_config=quantization, device_map=device_map,
-                    chat_mode=(args.prompting == "chat"),
-                    system_prompt_placement=args.system_prompt, log_path=call_log)
+              f"device_map={device_map}"
+              + (", own modelling code" if args.trust_remote_code else "")
+              + (", from a float16 copy of the float32 shards" if args.convert_fp16 else ""))
+        checked = None
+        if args.trust_remote_code:
+            from hf_llm import preflight
+            try:
+                checked = preflight(args.model, revision, trust_remote_code=True)
+            except Exception as e:  # noqa: BLE001 — any failure here stops the run
+                sys.exit(f"[preflight] {args.model}: {type(e).__name__}: {e}\n"
+                         "[preflight] nothing was downloaded beyond the code and configuration")
+            print(f"[preflight] own code ran on a miniature: {json.dumps(checked)}", flush=True)
+        common = dict(model_name=args.model, revision=revision, device=device,
+                      quantization_config=quantization, device_map=device_map,
+                      chat_mode=(args.prompting == "chat"),
+                      system_prompt_placement=args.system_prompt, log_path=call_log,
+                      trust_remote_code=args.trust_remote_code)
+        if args.convert_fp16:
+            if not revision:
+                sys.exit("[model] --convert-fp16 needs a pinned revision")
+            from convert_checkpoint import conversion_lock, convert, remove, target_dir
+            # Held from the first download until the model is on its card and
+            # the copy is gone, so that two models never occupy the disk at once.
+            # The copy is removed whatever happens, a failed or partial one too.
+            weights_dir = target_dir(args.model, revision)
+            with conversion_lock() as waited:
+                try:
+                    weights_dir, manifest = convert(args.model, revision, out_dir=weights_dir)
+                    manifest = {**manifest, "lock_wait_minutes": round(waited / 60, 1)}
+                    llm = HFLLM(weights_dir=weights_dir, conversion=manifest, **common)
+                finally:
+                    remove(weights_dir)
+        else:
+            llm = HFLLM(**common)
         print(f"[model] loaded: {json.dumps(llm.load_report, ensure_ascii=False)}")
         loaded_revision = llm.loaded_revision
         model_label = args.model
@@ -461,6 +570,8 @@ def main():
                      "refusing to measure weights we did not pin")
         print(f"[model] loaded revision {loaded_revision}")
         load_report = llm.load_report
+        if checked is not None:
+            load_report.setdefault("remote_code", {})["preflight"] = checked
         template = llm.chat_template_report()
         print(f"[model] chat template: system role "
               f"{'accepted' if template.get('accepts_system_role') else 'REJECTED (merged into the first user turn)'}"
@@ -515,6 +626,7 @@ def main():
             "chat_template": template,
             "load": load_report,
             "instrument_check": instrument,
+            "session_clock": session_clock,
             "gate": verdict,
             "results": results,
         }
@@ -523,7 +635,16 @@ def main():
 
     print(f"\n[run] plan '{args.plan}', variant '{args.variant}', prompts "
           f"'{args.language}', {len(plan)} cells")
+    not_started, stop_reasons, halted = [], set(), None
     for csv_name, test, num_queries in plan:
+        if (test, csv_name) not in done:
+            stop = halted or (f"the session has run {args.stop_after_hours} h"
+                              if deadline is not None and time.time() > deadline else None)
+            if stop:
+                not_started.append(f"{csv_name}:{test}")
+                stop_reasons.add(stop)
+                print(f"  {csv_name:24s} {test:12s} not started: {stop}", flush=True)
+                continue
         path = paths.get(csv_name)
         if path is None:
             print(f"  {csv_name:24s} {test:12s} skipped (not in group '{args.group}')")
@@ -569,12 +690,25 @@ def main():
                  if r.get("well_formed_rate") is not None else "")
         print(f"  {csv_name:24s} {test:12s} -> {str(summary):>10s}{extra}"
               f"  [{r['seconds']:.0f}s]", flush=True)
+        if (args.stop_if_malformed and csv_name == "iris.csv" and test == "row"
+                and r.get("well_formed_rate") is not None
+                and r["well_formed_rate"] < MALFORMED):
+            halted = (f"iris row completion came back {r['well_formed_rate']:.0%} well-formed, "
+                      f"under the {MALFORMED:.0%} of FAIL_ADAPTER")
         snapshot({"verdict": "IN_PROGRESS", "reason": "the run has not finished",
                   "complete": False, "cells_run": len(results),
                   "cells_planned": len(plan), "failed_cells": []})
 
     # ------------------------------------------------------------------ the verdict
     verdict = gate_verdict(results, instrument)
+    if not_started:
+        # Cells a guard stopped (the session clock, a malformed anchor) are
+        # missing as surely as cells that failed, and the verdict has to say so
+        # in the same terms.
+        verdict.update(complete=False, cells_planned=verdict["cells_planned"] + len(not_started),
+                       not_started=not_started, stopped_by=sorted(stop_reasons),
+                       reason=verdict["reason"] + f"; {len(not_started)} cells not started "
+                              f"({'; '.join(sorted(stop_reasons))})")
     if args.plan != "gate_hf":
         # The §8 gate rule is defined over the gate plan. Any other plan sees a
         # different set of cells, so calling its outcome a gate verdict would be
@@ -596,14 +730,19 @@ def main():
               "The verdict describes only those; the plan was not finished.")
         for cell in verdict["failed_cells"]:
             print(f"   missing: {cell['dataset']} {cell['test']} — {cell['error'][:70]}")
-        repair = ",".join(f"{c['dataset']}:{c['test']}" for c in verdict["failed_cells"])
-        print(f"   repair with: --only-cells {repair}")
+        for cell in verdict.get("not_started", []):
+            print(f"   not started: {cell}")
+        repair = ",".join([f"{c['dataset']}:{c['test']}" for c in verdict["failed_cells"]]
+                          + verdict.get("not_started", []))
+        print(f"   repair with: --only-cells {repair}  (or the same plan with --resume)")
 
     snapshot(verdict)
     print(f"wrote {out_path}")
     if os.path.exists(call_log):
         print(f"wrote {call_log} ({sum(1 for _ in open(call_log, encoding='utf-8'))} calls)")
-    if args.free_weights_after and args.mock == "none":
+    if args.free_weights_after and args.mock == "none" and args.convert_fp16:
+        print("[disk] nothing to free: the float16 copy was removed once the model was loaded")
+    elif args.free_weights_after and args.mock == "none":
         if verdict["complete"]:
             free_weights(args.model)
         else:

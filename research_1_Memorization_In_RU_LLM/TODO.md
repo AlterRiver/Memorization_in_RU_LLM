@@ -355,11 +355,28 @@ session itself is `notebooks/session.json`.
         inconclusive, no verdict changed. H2 waits only for GigaChat.
 
       → `reports/RESULTS_EXPOSURE.md` Part XIV
-- [ ] Then: decide the next block with the author.
-      - GigaChat: read its code, then a smoke test.
-      - E3, the fresh twin.
-      - Block D (H4, prompt language) or block E (H3).
-      - Start the paper's results section.
+- [x] Then: decide the next block (2026-12-13, LOG.md): GigaChat first, then
+      H4a on the Nemo pair; H3 closes under its own precondition
+      (`AMENDMENT_6` §5) unless GigaChat brings three positive datasets; E3 is
+      proposed for withdrawal by amendment (no registry file is positive).
+- [ ] **Session G1** (`notebooks/session.json`, prepared 2026-12-13): GigaChat
+      base and instruct, `exposure_2` then `probe`, one model per card, own
+      code with a preflight on a miniature, float16 copy of the float32
+      checkpoint, 10 h guard, stop on a malformed iris anchor. Needs the
+      ru_exposure CSVs and the secrets `GITHUB_TOKEN` and `HF_TOKEN`; the
+      notebook is re-imported once (new repository).
+- [ ] **G2**: GigaChat `exposure_1`, plus any G1 cells not started (same
+      `dataset_group` and flags, `--resume`). Regenerate the joint H2e family.
+- [ ] **G3**: GigaChat `ru_probe`; closes condition 1 of the H2 refutation and
+      the H2 family. Regenerate it.
+- [ ] **D1**: H4a, chat prompting in Russian on the Nemo pair against the chat-EN
+      probe runs of 2026-08-24/27; check the H4 implementation against §6 of
+      the preregistration first. Exploratory in the same session: the Nemo
+      iris cell with the tokenizer's pre-tokenizer regex fixed
+      (`fix_mistral_regex`, warned by transformers 5.14.1).
+- [ ] Amendment: withdraw E3; record H3 as not run under its precondition.
+- [ ] Paper: results section, lineage table (adapted from Qwen/Mistral vs
+      trained from scratch by Yandex and Sber), exposure figure.
 - [ ] Then GigaChat after its smoke test (add its instruct name to
       `family_holm.ADAPTED_MARKERS`); T-lite and ruadapt-Qwen (block B, and
       H2/H2e as Russian-centric models); Llama-3.1-8B (gated). Price every
@@ -395,8 +412,15 @@ session itself is `notebooks/session.json`.
       - the instruct tokenizer drops `[` and `]` under `skip_special_tokens`;
       - pass `num_logits_to_keep=1`;
       - nf4 is about 11.4 GB, leaving about 4 GB of headroom on a T4.
-- [ ] GigaChat smoke test at full size on a T4 before pricing any plan. (The
-      YandexGPT licence is read, 2026-09-24.)
+- [x] Everything the code reading asked for is in place and exercised
+      locally without running the model's own code (2026-12-13, LOG.md):
+      shims, `trust_remote_code` gated by `models.lock`, the float16 copy
+      (`src/convert_checkpoint.py`), bracket-safe decoding,
+      `num_logits_to_keep`, and a preflight that runs the code on a
+      miniature and checks the key-value cache before any weights are
+      downloaded.
+- [ ] GigaChat smoke test at full size on a T4: the first cells of session G1
+      (memory, speed, answer shape). (The YandexGPT licence is read, 2026-09-24.)
 - [ ] Write the block C1 results document (`src/report_run.py`,
       `src/prefix_baseline.py`, `src/compare_pair.py`, E2 table).
 - [x] First token on the Russian datasets: the library's own pre-check (the

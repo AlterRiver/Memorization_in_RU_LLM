@@ -84,18 +84,56 @@ sh(f"{sys.executable} -m pip install -q 'pandas<3' 'tabmemcheck==0.1.6' "
 #
 # The working directory persists between sessions, so the checkout is fetched and
 # hard-reset rather than cloned conditionally: the code that runs is always the
-# code at `origin/main`, and its commit is printed.
+# code at `origin/main`, and its commit is printed. A fetch that fails stops the
+# notebook: resetting to a stale `origin/main` would run old code without a word.
+#
+# The repository is private. Attach a Kaggle secret named `GITHUB_TOKEN` (Add-ons →
+# Secrets): a fine-grained GitHub token with read-only access to the contents of
+# this one repository. It is sent as a header to each git command that needs it
+# and is neither printed nor written into `.git/config`. Without the secret the
+# clone is anonymous, which works only while the repository is public.
 #
 # The session definition is then read from that checkout, and the cell verifies
 # that the code understands the flags and plans the session asks for before any
 # weights are downloaded.
 
 # %% repository
+import base64
+
+def github_token():
+    try:
+        from kaggle_secrets import UserSecretsClient
+        return UserSecretsClient().get_secret("GITHUB_TOKEN")
+    except Exception:  # not on Kaggle, or no secret attached
+        return None
+
+GITHUB_TOKEN = github_token()
+print("[github] token: " + ("from the Kaggle secret GITHUB_TOKEN" if GITHUB_TOKEN
+                            else "none (works only while the repository is public)"))
+
+def git(args):
+    """git with the token as an HTTP header for this one command."""
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+    if GITHUB_TOKEN:
+        basic = base64.b64encode(f"x-access-token:{GITHUB_TOKEN}".encode()).decode()
+        env.update(GIT_CONFIG_COUNT="1",
+                   GIT_CONFIG_KEY_0="http.https://github.com/.extraheader",
+                   GIT_CONFIG_VALUE_0=f"AUTHORIZATION: basic {basic}")
+    print(f"$ git {args}", flush=True)
+    done = subprocess.run(f"git {args}", shell=True, env=env, capture_output=True, text=True)
+    for line in (done.stdout + done.stderr).splitlines():
+        print(line.replace(GITHUB_TOKEN, "***") if GITHUB_TOKEN else line, flush=True)
+    return done.returncode
+
+NO_ACCESS = ("the repository could not be reached. It is private: attach a Kaggle secret "
+             "GITHUB_TOKEN (Add-ons -> Secrets) holding a fine-grained token with read access "
+             "to its contents, or make the repository public")
 if not os.path.exists("Memorization_in_RU_LLM"):
-    sh(f"git clone -q {REPO_URL} Memorization_in_RU_LLM")
+    assert git(f"clone -q {REPO_URL} Memorization_in_RU_LLM") == 0, NO_ACCESS
 # the study sits one level below the repository root
 os.chdir("Memorization_in_RU_LLM/research_1_Memorization_In_RU_LLM")
-sh("git fetch -q origin && git reset -q --hard origin/main && git clean -qfd src notebooks")
+assert git("fetch -q origin") == 0, NO_ACCESS + " (a stale checkout is not run)"
+sh("git reset -q --hard origin/main && git clean -qfd src notebooks")
 sh("git log -1 --format='REPO COMMIT: %H  %ci'")
 sys.path.insert(0, "src")
 

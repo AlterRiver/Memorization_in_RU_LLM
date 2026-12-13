@@ -103,7 +103,10 @@
       "gated": false,
       "pinned_utc": "2026-09-09",
       "used_for": "H1, H2 (AMENDMENT_8)",
-      "note": "custom modelling code (trust_remote_code); nf4 footprint estimated 12-13 GB on a 15 GB T4 - preflight and full-size smoke test before any plan"
+      "note": "custom modelling code (trust_remote_code); nf4 footprint estimated 12-13 GB on a 15 GB T4 - preflight and full-size smoke test before any plan",
+      "custom_code": true,
+      "weights_dtype": "float32",
+      "loading": "own modelling code (DeepSeek-MoE v1 with grouped-query attention; no native class in transformers 5.14.1) under the two shims of hf_llm.apply_remote_code_shims; weights published in float32, 82.4 GB, loaded from a float16 copy made shard by shard from this revision with every shard's sha256 checked (src/convert_checkpoint.py; runner flags --trust-remote-code --convert-fp16)"
     },
     "ai-sage/GigaChat-20B-A3B-instruct": {
       "revision": "d6a97fca83b088cb636756a0485242e05198998e",
@@ -114,7 +117,11 @@
       "license": "mit",
       "gated": false,
       "pinned_utc": "2026-09-09",
-      "used_for": "H1, H2 (AMENDMENT_8)"
+      "used_for": "H1, H2 (AMENDMENT_8)",
+      "custom_code": true,
+      "weights_dtype": "float32",
+      "loading": "own modelling code (DeepSeek-MoE v1 with grouped-query attention; no native class in transformers 5.14.1) under the two shims of hf_llm.apply_remote_code_shims; weights published in float32, 82.4 GB, loaded from a float16 copy made shard by shard from this revision with every shard's sha256 checked (src/convert_checkpoint.py; runner flags --trust-remote-code --convert-fp16)",
+      "note": "its tokenizer flags '[' and ']' as special tokens, so skipping special tokens on decode deletes brackets from answers; hf_llm.py detects this at load and decodes dropping control ids only (decode: control_ids_only in the load report)"
     },
     "allenai/OLMo-7B-hf": {
       "revision": "11fb3186a2e4f681edea621fa8b4345147a9db6a",
@@ -126,5 +133,5 @@
       "used_for": "method check on the canon only (2,048-token context); corpus lookup (AMENDMENT_8 E2)"
     }
   },
-  "_amendments": "Five models added 2026-09-09 by AMENDMENT_8; the six of 2026-08-10 are unchanged."
+  "_amendments": "Five models added 2026-09-09 by AMENDMENT_8; the six of 2026-08-10 are unchanged. GigaChat loading recorded 2026-12-13 (custom_code, weights_dtype, loading); revisions unchanged."
 }

@@ -1,49 +1,68 @@
 {
   "_what": "The runs this GPU session performs. The notebook reads this file from the repository checkout, so the experiment is defined in version control rather than in a notebook copy.",
   "_rule": "To change what runs: edit this file, commit, push. The notebook needs no changes.",
-  "session_id": "2026-10-29-block-C-B8-qwen-llama-ru_probe",
-  "purpose": "Session B8: plan ru_probe on the two multilingual controls that have not met it, Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct, one per card. Plan ru_probe holds the four AMENDMENT_1 files with rows under 200 tokens, the fresh control trudvsem_vacancies_2026, and iris. The fresh control is the validity gate of PREREGISTRATION.md §4, which applies to every model: a positive verbatim verdict on it marks that model x test unreliable. The two controls' verbatim cells already carry the strong form of H2e, and neither has met the gate yet. The run also completes the H2 family over the eight models run so far: six were negative on every file of this plan (reports/RESULTS_EXPOSURE.md Part X). Llama is gated: the Kaggle secret HF_TOKEN must be attached, and the run prints '[hf] token: from the Kaggle secret HF_TOKEN'. iris anchors the plan: 84/142 and 12/142, byte for byte. Planning figures from src/price_plan.py with each model's own tokenizer, every answer to its budget x 1.15, validated on 48 runs (actual/plan 0.68-0.94): Qwen 7.2 h; Llama 8.8 h, priced as the 12B family on purpose (its four runs took 0.68-0.75 of that figure). The longer card is 8.8 h, inside the 10-hour session rule, and about 6.3 h at Llama's ratio. russian_retail (ru_probe_long) fits neither model.",
-  "dataset_group": "canon,ru_pre_cutoff,fresh_control",
+  "session_id": "2026-12-13-block-C-G1-gigachat-exposure_2-probe",
+  "purpose": "Session G1: GigaChat-20B-A3B base and instruct, the second Russian pair trained from scratch and the last model the H2 family and prediction 2 of AMENDMENT_9 wait for. Each card runs exposure_2 first (H2e: OKVED codes to names, MKB-10, cardio, with the iris anchor), then probe (H1 on the canon). YandexGPT is so far the only model that holds the Russian classifiers as text (OKVED codes 28-32/250 against 3-12 for every adapted model and control); GigaChat decides whether that is a property of Russian pretraining from scratch or of one model. New in this session, all exercised locally first (LOG.md 2026-12-13): the model runs on its own code under two shims; before anything large is downloaded, that code runs end to end on a miniature with random weights and the key-value cache is checked against a pass without it; the float32 checkpoint (82.4 GB) is turned into a float16 copy shard by shard, every shard's sha256 checked, one model at a time, and the copy is deleted once the model is on its card; the instruct tokenizer's brackets are kept on decode. Guards: no cell starts after 10 h of session (the rest is listed in the results file and resumed in G2 with the same command), and a run stops after the iris row cell if under half of its answers are shaped like a CSV row (FAIL_ADAPTER). Planning figures, src/price_plan.py with GigaChat's own tokenizer at the cost of the slowest measured family (nemo-12b), GigaChat's speed being unmeasured: exposure_2 7.3 h, probe 1.6 h; Mistral-Nemo ran exposure_2 in 5.3 h. Each run also downloads and converts its checkpoint, about 0.3-0.6 h, and the second card waits for the first conversion. The conservative card total is 9.9-10.5 h, which is why the 10 h guard is set; at Nemo's measured speed it is about 7.5 h. This session is also the full-size smoke test the TODO asked for: the first cells show memory, speed and answer shape.",
+  "dataset_group": "canon,ru_exposure",
   "datasets": [
     "iris",
-    "hflabs_city",
-    "govdomains",
-    "mos_zemelnye_uchastki",
-    "mos_torgovye_obekty",
-    "trudvsem_vacancies_2026"
+    "uci-wine",
+    "openml-diabetes",
+    "titanic-train",
+    "adult-train",
+    "oksm",
+    "okpdtr",
+    "mos_streets_omk_um_2022",
+    "telecom_churn",
+    "mkb10_v2",
+    "okved2",
+    "cardio_train"
   ],
-  "attached_input": "trudvsem_vacancies_2026.csv — the frozen fresh control, attached as a Kaggle dataset as in sessions C1, Y3 and B4; it cannot be re-fetched. The other four Russian files are fetched from their registered sources and hash-checked before any weights load. The Kaggle secret HF_TOKEN must be attached to the notebook for Llama",
+  "attached_input": "The Kaggle dataset with the nine ru_exposure CSVs, as in sessions Y1-Y2, B2 and B5 (the seven this session uses are hash-checked before any weights load). Two Kaggle secrets: GITHUB_TOKEN, because the repository is private (a fine-grained token with read-only access to its contents); HF_TOKEN, because each of the four runs downloads 82.4 GB and anonymous downloads are throttled. The notebook has to be imported again once: its repository cell now points at AlterRiver/Memorization_in_RU_LLM and reads GITHUB_TOKEN.",
   "variant": "raw",
   "prompt_language": "en",
   "load_in_4bit": true,
   "parallel": true,
   "seed": 42,
   "scale": 1.0,
-  "disk": "two checkpoints at once, about 31 GB at the peak (Qwen 15.2 + Llama 16.1, neither with custom code)",
+  "disk": "one float16 copy at a time: 41.2 GB, about 46 GB at the peak (one float32 shard of 4.9 GB beside the copy), deleted as soon as its model is on the card; the conversion checks free space first and stops with a message if it is short. Two such copies never coexist (a lock across the two processes).",
   "requires": {
     "flags": [
       "--prompting",
       "--protocol",
-      "--only-cells",
       "--resume",
       "--group",
-      "--free-weights-after"
+      "--trust-remote-code",
+      "--convert-fp16",
+      "--stop-after-hours",
+      "--stop-if-malformed"
     ],
     "plans": [
-      "ru_probe"
+      "exposure_2",
+      "probe"
     ],
     "note": "verified against the checkout before any weights are downloaded"
   },
   "runs": [
     {
-      "model": "meta-llama/Llama-3.1-8B-Instruct",
-      "extra": "--plan ru_probe --protocol reference --prompting completion --free-weights-after",
-      "why": "header and row completion on the AMENDMENT_1 files and the fresh control; 8.8 h; the off-family control. Queued first so that the longer run takes a card at once"
+      "model": "ai-sage/GigaChat-20B-A3B-base",
+      "extra": "--plan exposure_2 --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10 --stop-if-malformed --resume",
+      "why": "H2e on the pretrained model: the cells on which YandexGPT pretrain alone named OKVED codes and placed MKB-10 rows; 7.3 h conservative. Converts first, so the other card waits for it"
     },
     {
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "extra": "--plan ru_probe --protocol reference --prompting completion --free-weights-after",
-      "why": "the same cells, same seed, the other card; 7.2 h; the multilingual base of both Qwen pairs, beside T-lite and ruadapt on identical prompts (B4). Needs the T4 x2 accelerator"
+      "model": "ai-sage/GigaChat-20B-A3B-instruct",
+      "extra": "--plan exposure_2 --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10 --stop-if-malformed --resume",
+      "why": "the same cells, same seed, on the other card: the instruct side of the pair, as for YandexGPT"
+    },
+    {
+      "model": "ai-sage/GigaChat-20B-A3B-base",
+      "extra": "--plan probe --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10 --stop-if-malformed --resume",
+      "why": "H1 on the canon in the primary probe, 1.6 h conservative; iris is byte-identical to the anchor cell of exposure_2. Converts again: the first copy was deleted to make room"
+    },
+    {
+      "model": "ai-sage/GigaChat-20B-A3B-instruct",
+      "extra": "--plan probe --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10 --stop-if-malformed --resume",
+      "why": "the same for the instruct model; whichever card is free first takes it"
     }
   ]
 }

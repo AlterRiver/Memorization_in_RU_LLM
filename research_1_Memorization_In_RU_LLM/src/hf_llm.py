@@ -39,10 +39,10 @@ import tabmemcheck
 ROUNDTRIP_PROBE = "\n7.3,2.9,6.3,1.8,Iris-virginica\n494,460,Малайзийская,МАЛАЙЗИЙСКАЯ,MY,MYS,,1963-01-01"
 
 
-def roundtrip(tokenizer) -> tuple:
-    ids = tokenizer(ROUNDTRIP_PROBE, add_special_tokens=False)["input_ids"]
-    text = tokenizer.decode(ids, skip_special_tokens=True)
-    return text == ROUNDTRIP_PROBE, text
+def roundtrip(tokenizer, decode=None, probe=ROUNDTRIP_PROBE) -> tuple:
+    ids = tokenizer(probe, add_special_tokens=False)["input_ids"]
+    text = decode(ids) if decode else tokenizer.decode(ids, skip_special_tokens=True)
+    return text == probe, text
 
 
 def appends_eos(tokenizer) -> bool:
@@ -73,7 +73,217 @@ def encode_prompt(tokenizer, prompt, strip_eos):
     return encoded
 
 
-def load_tokenizer(model_name, revision):
+# Characters of ordinary text that a tokenizer may nonetheless flag as special.
+# GigaChat-20B-A3B-instruct marks `[` and `]` special (its chat template uses
+# them for a function list), so `decode(..., skip_special_tokens=True)` deletes
+# every bracket from an answer: "arr[0]" comes back "arr0" (LOG.md 2026-11-11).
+# The round-trip probe above has no brackets, which is why it did not see this.
+TEXT_PROBE = "arr[0],[A00]"
+
+
+def special_tokens_drop_text(tokenizer) -> bool:
+    """Does skipping special tokens on decode delete characters of ordinary text?"""
+    ids = tokenizer(TEXT_PROBE, add_special_tokens=False)["input_ids"]
+    return (tokenizer.decode(ids, skip_special_tokens=True) != TEXT_PROBE
+            and tokenizer.decode(ids, skip_special_tokens=False) == TEXT_PROBE)
+
+
+def make_decoder(tokenizer, control_ids_only: bool):
+    """The function that turns generated ids into the answer text.
+
+    For every tokenizer where skipping special tokens deletes no ordinary text
+    this is exactly `decode(ids, skip_special_tokens=True)`, the decoding every
+    run before 2026-12-13 used, so no earlier answer can change. Where it does
+    delete text, only the control tokens the tokenizer itself declares (begin,
+    end, pad, unknown: `all_special_ids`) are removed, and everything else is
+    decoded as text.
+    """
+    if not control_ids_only:
+        return lambda ids: tokenizer.decode(ids, skip_special_tokens=True)
+    control = set(tokenizer.all_special_ids)
+    return lambda ids: tokenizer.decode([int(i) for i in ids if int(i) not in control],
+                                        skip_special_tokens=False)
+
+
+def apply_remote_code_shims() -> list:
+    """Two names that 4.4x-era remote modelling code imports and transformers 5 removed.
+
+    Only GigaChat-20B-A3B in this study runs on its own code (DeepSeek-MoE v1
+    with grouped-query attention; transformers 5.14.1 has no native class for
+    it). Read against 5.14.1 on 2026-11-11 and 2026-12-13, it needs exactly
+    these two, and neither changes a computation:
+
+    - `transformers.utils.LossKwargs` — used only to type `**kwargs` of the
+      training loss. Restored as the TypedDict it was in 4.47.
+    - `ROPE_INIT_FUNCTIONS["default"]` — the plain rotary frequencies. 5.x
+      computes them inside each native model and dropped the key; the remote
+      code looks it up by name, because 5.x also rewrites its `rope_scaling`
+      (null in the checkpoint) into `{"rope_type": "default", "rope_theta": ...}`.
+      Restored as 4.47's `_compute_default_rope_parameters`, term for term.
+
+    Both are added only if missing and touch no native model: no class of
+    5.14.1 reads either name. Returns what was added, for the load report.
+    """
+    import typing
+    import transformers.utils
+    from transformers import modeling_rope_utils
+
+    added = []
+    if not hasattr(transformers.utils, "LossKwargs"):
+        class LossKwargs(typing.TypedDict, total=False):
+            num_items_in_batch: Optional[int]
+        transformers.utils.LossKwargs = LossKwargs
+        added.append("transformers.utils.LossKwargs")
+
+    if "default" not in modeling_rope_utils.ROPE_INIT_FUNCTIONS:
+        def _compute_default_rope_parameters(config=None, device=None, seq_len=None, **rope_kwargs):
+            if rope_kwargs:
+                base, dim = rope_kwargs["base"], rope_kwargs["dim"]
+            else:
+                parameters = getattr(config, "rope_parameters", None) or {}
+                base = parameters.get("rope_theta", getattr(config, "rope_theta", None))
+                factor = parameters.get("partial_rotary_factor",
+                                        getattr(config, "partial_rotary_factor", 1.0))
+                head_dim = (getattr(config, "head_dim", None)
+                            or config.hidden_size // config.num_attention_heads)
+                dim = int(head_dim * factor)
+            inv_freq = 1.0 / (base ** (torch.arange(0, dim, 2, dtype=torch.int64).float().to(device) / dim))
+            return inv_freq, 1.0
+        modeling_rope_utils.ROPE_INIT_FUNCTIONS["default"] = _compute_default_rope_parameters
+        added.append('modeling_rope_utils.ROPE_INIT_FUNCTIONS["default"]')
+    return added
+
+
+# Sizes of the miniature that `preflight` builds; a key the configuration does
+# not have is left out, every other field (routing, rotary base, vocabulary,
+# which layers are dense) is the checkpoint's own.
+MINIATURE = {"num_hidden_layers": 3, "hidden_size": 64, "intermediate_size": 128,
+             "moe_intermediate_size": 32, "n_routed_experts": 8, "num_experts_per_tok": 2,
+             "num_attention_heads": 4, "num_key_value_heads": 2, "head_dim": 16}
+
+
+def logits_kwargs_for(model) -> dict:
+    """`num_logits_to_keep` for remote code written for transformers 4.4x; nothing otherwise."""
+    import inspect
+    parameters = set(inspect.signature(model.forward).parameters)
+    if "num_logits_to_keep" in parameters and "logits_to_keep" not in parameters:
+        return {"num_logits_to_keep": 1}
+    return {}
+
+
+def preflight(model_name, revision, trust_remote_code=False, new_tokens=12, seed=0):
+    """Run a model's code end to end on a miniature, before any weights are downloaded.
+
+    GigaChat's float32 checkpoint is 82 GB per model, and its own modelling code
+    has never run under transformers 5.14.1 in this study; a failure found
+    after the download costs the better part of an hour of a session per run.
+    This takes the pinned revision's configuration, code and tokenizer (a few
+    megabytes), builds the same architecture at toy size with random weights in
+    float32 on the CPU — routing, rotary base, vocabulary and the dense first
+    layer are the checkpoint's own — and generates greedily through the same
+    call `_generate` makes.
+
+    It checks what a reading of the code cannot:
+      - the code imports and the model builds under the installed version, with
+        the shims of `apply_remote_code_shims`;
+      - every step of generation with the key-value cache gives the logits a
+        pass over the whole sequence without a cache gives. A cache the remote
+        code fills in a way the installed `generate` does not expect would not
+        crash; it would return fluent nonsense, every count would be zero, and
+        the zero would read as "no memorization";
+      - the logits are limited to the last position when the code asks for
+        `num_logits_to_keep`.
+    Raises on any failure; returns a report for the results file.
+    """
+    from huggingface_hub import snapshot_download
+    from transformers import AutoConfig
+
+    started = time.time()
+    shims = apply_remote_code_shims() if trust_remote_code else []
+    local = snapshot_download(model_name, revision=revision,
+                              allow_patterns=["*.py", "*.json", "*.model", "*.txt", "*.tiktoken"])
+    present = AutoConfig.from_pretrained(local, trust_remote_code=trust_remote_code)
+    overrides = {k: v for k, v in MINIATURE.items() if getattr(present, k, None) is not None}
+    config = AutoConfig.from_pretrained(local, trust_remote_code=trust_remote_code, **overrides)
+    config.use_cache = True
+    attention, model = None, None
+    for attention in ("sdpa", "eager"):  # the order HFLLM asks for
+        try:
+            model = AutoModelForCausalLM.from_config(
+                config, trust_remote_code=trust_remote_code, attn_implementation=attention)
+            break
+        except (ValueError, ImportError):
+            if attention == "eager":
+                raise
+    # float32, not float64: the dtype paths of the code (casts in the router,
+    # the norms, the rotary tables) are then the ones a float16 run takes, so a
+    # failure here is one the real run would meet
+    model = model.to(torch.float32).eval()
+    generator = torch.Generator().manual_seed(seed)
+    with torch.no_grad():
+        for p in model.parameters():
+            # the initialiser's scale (0.006) leaves logits too flat to tell a
+            # wrong cache from a right one
+            p.copy_(torch.randn(p.shape, generator=generator, dtype=p.dtype) * 0.2)
+    tokenizer = AutoTokenizer.from_pretrained(local, trust_remote_code=trust_remote_code)
+    encoded = tokenizer("sepal_length,sepal_width,petal_length,petal_width,species\n"
+                        "5.1,3.5,1.4,0.2,Iris-setosa\n", return_tensors="pt")
+    extra = logits_kwargs_for(model)
+    common = dict(max_new_tokens=new_tokens, min_new_tokens=new_tokens, do_sample=False,
+                  temperature=None, top_p=None, top_k=None,
+                  pad_token_id=tokenizer.pad_token_id or tokenizer.eos_token_id, **extra)
+    prompt_length = encoded["input_ids"].shape[1]
+    with torch.no_grad():
+        generated = model.generate(**encoded, use_cache=True, output_logits=True,
+                                   return_dict_in_generate=True, **common)
+        cached = generated.sequences
+        uncached = model.generate(**encoded, use_cache=False, **common)
+        # the logits each cached step produced, against one forward pass over
+        # the whole sequence without a cache: tokens alone are a blunt test,
+        # because at toy size the current token dominates the residual stream
+        # and a cache that is half wrong can leave every argmax unchanged
+        stepwise = torch.stack([step[0] for step in generated.logits])
+        # use_cache=False on direct calls: 4.4x-era code asked for a cache
+        # without being given one converts it to the legacy tuple format on
+        # return, and 5.x's DynamicCache no longer has `to_legacy_cache`.
+        # generate always passes a Cache object, so the runs never take that path
+        context = cached[:, :-1]
+        whole = model(input_ids=context, attention_mask=torch.ones_like(context),
+                      use_cache=False).logits[0, prompt_length - 1:]
+        logits = model(**encoded, use_cache=False, **extra).logits
+    difference = float((stepwise - whole).abs().max())
+    scale = float(whole.abs().max())
+    report = {
+        "model": model_name, "revision": revision, "shims": shims,
+        "miniature": overrides, "attn_implementation": attention,
+        "generate_kwargs": extra, "prompt_tokens": int(prompt_length),
+        "new_tokens": int(cached.shape[1] - prompt_length),
+        "tokens_equal_without_cache": bool(torch.equal(cached, uncached)),
+        "max_logit_difference": difference, "logit_scale": scale,
+        "logits_positions": int(logits.shape[1]),
+        "seconds": round(time.time() - started, 1),
+    }
+    if report["new_tokens"] != new_tokens:
+        raise RuntimeError(f"preflight: generated {report['new_tokens']} tokens, asked for {new_tokens}")
+    # Measured 2026-12-13 on ten miniatures of two native architectures (Llama,
+    # Qwen2) at logit scale 1.3-2.3: a correct cache agrees to at most 1.1e-6;
+    # cached values off by 0.1% disagree by 7e-4 or more, by 1% by 7e-3 or
+    # more. The threshold sits between, 1e-4 of the scale. Tokens are
+    # reported, not tested: a near-tie may break either way within rounding.
+    if difference > 1e-4 * max(1.0, scale):
+        raise RuntimeError(
+            "preflight: generation with the key-value cache disagrees with generation without "
+            f"it (largest logit difference {difference:.3g} at scale {scale:.3g}; tokens "
+            f"{cached[0, prompt_length:].tolist()} vs {uncached[0, prompt_length:].tolist()}); "
+            "the model's code and the installed transformers disagree about the cache, and "
+            "every answer would be wrong without any error")
+    if extra and report["logits_positions"] != 1:
+        raise RuntimeError(f"preflight: {extra} was ignored, logits for "
+                           f"{report['logits_positions']} positions")
+    return report
+
+
+def load_tokenizer(model_name, revision, trust_remote_code=False):
     """Load the tokenizer and prove it round-trips, or refuse to run.
 
     Session Y1 (2026-09-24, transformers 5.0.0 on Kaggle) loaded
@@ -89,18 +299,32 @@ def load_tokenizer(model_name, revision):
     report of every results file.
     """
     tried = []
+    extra = {"trust_remote_code": True} if trust_remote_code else {}
     for label, kwargs in (("default", {}), ("slow", {"use_fast": False})):
         try:
-            tokenizer = AutoTokenizer.from_pretrained(model_name, revision=revision, **kwargs)
+            tokenizer = AutoTokenizer.from_pretrained(model_name, revision=revision, **kwargs, **extra)
         except Exception as error:  # noqa: BLE001 — recorded, then the next path
             tried.append({"load": label, "error": f"{type(error).__name__}: {error}"[:300]})
             continue
-        ok, text = roundtrip(tokenizer)
+        # a tokenizer that deletes ordinary characters when it skips special
+        # tokens is decoded by dropping control ids only, and the round trip is
+        # then proved with that decoding, on a probe that contains the
+        # characters in question as well as the usual one
+        control_only = special_tokens_drop_text(tokenizer)
+        decode = make_decoder(tokenizer, control_only)
+        ok, text = roundtrip(tokenizer, decode)
+        if ok and control_only:
+            ok, text = roundtrip(tokenizer, decode, probe=ROUNDTRIP_PROBE + "\n" + TEXT_PROBE)
         entry = {"load": label, "class": type(tokenizer).__name__,
-                 "is_fast": bool(getattr(tokenizer, "is_fast", False)), "roundtrip": ok}
+                 "is_fast": bool(getattr(tokenizer, "is_fast", False)), "roundtrip": ok,
+                 "decode": "control_ids_only" if control_only else "skip_special_tokens"}
         tried.append(entry)
         if ok:
             print(f"[model] tokenizer {entry['class']} ({label}) round-trips the probe", flush=True)
+            if control_only:
+                print("[model] skipping special tokens deletes ordinary text with this tokenizer "
+                      f"({TEXT_PROBE!r} -> {tokenizer.decode(tokenizer(TEXT_PROBE, add_special_tokens=False)['input_ids'], skip_special_tokens=True)!r}); "
+                      "answers are decoded dropping control ids only", flush=True)
             entry["appends_eos"] = appends_eos(tokenizer)
             if entry["appends_eos"]:
                 print("[model] tokenizer appends the end-of-text token to every prompt; "
@@ -124,6 +348,13 @@ class HFLLM(tabmemcheck.LLM_Interface):
     device_map: object = None
     system_prompt_placement: str = "template"   # template | first_user
     log_path: Optional[str] = None
+    # the model's own modelling code from its repository (models.lock marks the
+    # models that need it); the compatibility shims are applied first
+    trust_remote_code: bool = False
+    # a local copy made by src/convert_checkpoint.py from the pinned revision;
+    # `model_name` stays the repository id in every record
+    weights_dir: Optional[str] = None
+    conversion: Optional[dict] = None
 
     model: object = field(default=None, repr=False)
     tokenizer: object = field(default=None, repr=False)
@@ -132,11 +363,20 @@ class HFLLM(tabmemcheck.LLM_Interface):
     load_report: dict = field(default_factory=dict)
     n_calls: int = 0
     context: dict = field(default_factory=dict)  # tags written into every log line
+    _decode: object = field(default=None, repr=False)
+    _logits_kwargs: dict = field(default_factory=dict, repr=False)
 
     def __post_init__(self):
+        shims = apply_remote_code_shims() if self.trust_remote_code else []
+        source = self.weights_dir or self.model_name
+        source_revision = None if self.weights_dir else self.revision
         self.tokenizer, self.load_report["tokenizer"] = load_tokenizer(
-            self.model_name, self.revision)
-        kwargs = {"revision": self.revision}
+            source, source_revision, trust_remote_code=self.trust_remote_code)
+        self._decode = make_decoder(
+            self.tokenizer, self.load_report["tokenizer"].get("decode") == "control_ids_only")
+        kwargs = {"revision": source_revision}
+        if self.trust_remote_code:
+            kwargs["trust_remote_code"] = True
         requested_dtype = self.dtype if self.dtype is not None else "auto"
         if self.quantization_config is not None:
             # `device_map` decides where the loader *plans* to put each module,
@@ -170,11 +410,11 @@ class HFLLM(tabmemcheck.LLM_Interface):
             try:
                 try:  # transformers >= 5
                     self.model = AutoModelForCausalLM.from_pretrained(
-                        self.model_name, dtype=requested_dtype,
+                        source, dtype=requested_dtype,
                         attn_implementation=attention, **kwargs)
                 except TypeError:  # transformers 4
                     self.model = AutoModelForCausalLM.from_pretrained(
-                        self.model_name, torch_dtype=requested_dtype,
+                        source, torch_dtype=requested_dtype,
                         attn_implementation=attention, **kwargs)
                 self.attn_implementation = attention
                 break
@@ -187,10 +427,27 @@ class HFLLM(tabmemcheck.LLM_Interface):
             self.model = self.model.to(self.device)
         self.model.eval()
         self.loaded_revision = getattr(self.model.config, "_commit_hash", None)
+        if self.weights_dir and self.conversion:
+            # a local copy carries no commit of its own: the revision is the one
+            # its every shard was downloaded at and hash-checked against
+            self.loaded_revision = self.conversion.get("revision")
+        # Remote code written for transformers 4.4x calls the argument that
+        # limits the logits to the last position `num_logits_to_keep`; 5.x's
+        # generate only fills in `logits_to_keep`. Without it the prefill
+        # computes logits for every prompt position (128k vocabulary: 1.3 GB
+        # at 5k tokens on a card with ~4 GB to spare). The last position's
+        # logits are the same either way. Native models are untouched.
+        self._logits_kwargs = logits_kwargs_for(self.model)
         # keep the tokenizer's round-trip report from __post_init__: session Y1's
         # retry ran the test but the results files did not show it, because this
         # assignment replaced the dict
         self.load_report = {**self._describe_load(), "tokenizer": self.load_report.get("tokenizer")}
+        if self.trust_remote_code:
+            self.load_report["remote_code"] = {"shims": shims,
+                                               "generate_kwargs": dict(self._logits_kwargs)}
+        if self.conversion:
+            self.load_report["conversion"] = {k: v for k, v in self.conversion.items()
+                                              if k != "shards"}
         if self.quantization_config is not None and not self.load_report["quantized"]:
             raise RuntimeError(
                 "quantization was requested but the loaded model is not quantized "
@@ -329,10 +586,10 @@ class HFLLM(tabmemcheck.LLM_Interface):
                 top_k=None,
                 pad_token_id=self.tokenizer.pad_token_id
                 or self.tokenizer.eos_token_id,
+                **self._logits_kwargs,
             )
         new_tokens = out[0][input_ids.shape[1]:]
-        return (self.tokenizer.decode(new_tokens, skip_special_tokens=True),
-                int(input_ids.shape[1]))
+        return self._decode(new_tokens), int(input_ids.shape[1])
 
     def completion(self, prompt, temperature, max_tokens):
         started = time.time()
