@@ -1,0 +1,503 @@
+"""Every table, figure and headline number of the paper, from the files in results/.
+
+The paper (paper.md) quotes no number that this script does not print. It
+reads only the committed analysis outputs: the scored cells of
+`src/prefix_baseline.py` (row completion under the AMENDMENT_7 rules), the H2
+and H2e families of `src/family_holm.py`, the bins of `src/sequence_recall.py`,
+and the header verdicts recorded in each run's results file. Nothing is
+re-measured here and nothing is typed in by hand except labels.
+
+Outputs (all regenerated on every call):
+  paper/numbers.json        every number the text quotes, keyed by name
+  paper/tables/*.md         the tables, in Markdown
+  paper/figures/*.png|pdf   the figures
+
+Usage:
+  python src/paper_tables.py            # needs matplotlib for the figures
+  python src/paper_tables.py --no-figures
+"""
+
+import argparse
+import glob
+import json
+import os
+import re
+from collections import defaultdict
+
+from scipy import stats
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESULTS = os.path.join(ROOT, "results")
+OUT = os.path.join(ROOT, "paper")
+
+# Runs that measured nothing (LOG.md): OLMo with its end-of-text token
+# (2026-10-05), the first two YandexGPT attempts (2026-09-24/25).
+VOID = ("20261005T092707Z", "20260924T", "20260925T")
+
+# label, group, lineage. Groups are the three exposure classes of AMENDMENT_8.
+MODELS = [
+    ("mistralai/Mistral-Nemo-Instruct-2407", "Mistral-Nemo 12B", "control", "Mistral AI, multilingual"),
+    ("Qwen/Qwen2.5-7B-Instruct", "Qwen2.5 7B", "control", "Alibaba, multilingual"),
+    ("meta-llama/Llama-3.1-8B-Instruct", "Llama-3.1 8B", "control", "Meta, multilingual"),
+    ("allenai/OLMo-7B-hf", "OLMo 7B", "control", "AI2, open corpus (method control)"),
+    ("Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24", "Vikhr-Nemo 12B", "adapted", "adaptation of Mistral-Nemo"),
+    ("t-tech/T-lite-it-1.0", "T-lite 7B", "adapted", "continued pretraining of Qwen2.5-7B"),
+    ("RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct", "ruadapt-Qwen 7B", "adapted",
+     "vocabulary-extended Qwen2.5-7B"),
+    ("yandex/YandexGPT-5-Lite-8B-pretrain", "YandexGPT-5 Lite 8B base", "scratch", "Yandex, from scratch"),
+    ("yandex/YandexGPT-5-Lite-8B-instruct", "YandexGPT-5 Lite 8B instruct", "scratch", "Yandex, from scratch"),
+    ("ai-sage/GigaChat-20B-A3B-base", "GigaChat 20B-A3B base", "scratch", "Sber, from scratch, MoE"),
+    ("ai-sage/GigaChat-20B-A3B-instruct", "GigaChat 20B-A3B instruct", "scratch", "Sber, from scratch, MoE"),
+]
+LABEL = {m: label for m, label, _, _ in MODELS}
+GROUP = {m: group for m, _, group, _ in MODELS}
+GROUP_NAME = {"control": "Western and multilingual", "adapted": "Russian adaptations",
+              "scratch": "Russian, trained from scratch"}
+
+CANON = [("iris.csv", "Iris"), ("uci-wine.csv", "Wine"), ("openml-diabetes.csv", "Diabetes"),
+         ("titanic-train.csv", "Titanic"), ("adult-train.csv", "Adult")]
+RU_OPEN = [("hflabs_city.csv", "Cities (HFLabs)"), ("govdomains.csv", "Gov. domains"),
+           ("mos_zemelnye_uchastki.csv", "Moscow land plots"),
+           ("mos_torgovye_obekty.csv", "Moscow retail sites"),
+           ("russian_retail.csv", "Retail sales"),
+           ("trudvsem_vacancies_2026.csv", "Vacancies 2026 (fresh)")]
+RU_EXPOSED = [("mkb10_v2.csv", "ICD-10 (Russian ed.)"), ("okved2.csv", "OKVED 2 industries"),
+              ("oksm.csv", "OKSM countries"), ("okpdtr.csv", "OKPDTR occupations"),
+              ("mos_streets_omk_um_2022.csv", "Moscow streets"),
+              ("mos_metro_stations_2022.csv", "Moscow metro"),
+              ("alice_train_sessions.csv", "Alice sessions"),
+              ("telecom_churn.csv", "Telecom churn"), ("cardio_train.csv", "Cardio")]
+
+FAR_BIN = "[0.50, 1.01)"
+SEQ_LABEL = {"yandex_pretrain": "yandex/YandexGPT-5-Lite-8B-pretrain",
+             "yandex_instruct": "yandex/YandexGPT-5-Lite-8B-instruct",
+             "mistral_nemo": "mistralai/Mistral-Nemo-Instruct-2407",
+             "vikhr_nemo": "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24",
+             "qwen": "Qwen/Qwen2.5-7B-Instruct", "tlite": "t-tech/T-lite-it-1.0",
+             "ruadapt": "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct",
+             "llama": "meta-llama/Llama-3.1-8B-Instruct",
+             "gigachat_base": "ai-sage/GigaChat-20B-A3B-base",
+             "gigachat_instruct": "ai-sage/GigaChat-20B-A3B-instruct"}
+OKVED_BASELINE = 0.0338  # data/feature_baselines.json, 1-NN lookup
+
+
+def stamp(path):
+    found = re.findall(r"(\d{8}T\d{6}Z)", os.path.basename(path))
+    return found[-1] if found else ""
+
+
+def latest(pattern):
+    paths = [p for p in glob.glob(os.path.join(RESULTS, pattern)) if not any(v in p for v in VOID)]
+    return max(paths, key=stamp) if paths else None
+
+
+def load(path):
+    return json.load(open(path, encoding="utf-8"))
+
+
+# ------------------------------------------------------------------ the cells
+
+def row_cells():
+    """(model, dataset) -> the AMENDMENT_7 scoring of the row-completion cell.
+
+    Several prefix_baseline files score the same model's iris anchor (it is in
+    every plan, with byte-identical answers); the newest file wins.
+    """
+    cells = {}
+    for path in sorted(glob.glob(os.path.join(RESULTS, "prefix_baseline_*.json")), key=stamp):
+        for key, cell in load(path)["cells"].items():
+            model, dataset = key.split("|")
+            rules = cell.get("after_rules", {})
+            cells[(model, dataset)] = {
+                "library": cell.get("matches"), "n_library": cell.get("n"),
+                "matches": rules.get("matches"), "n": rules.get("n"), "p": rules.get("p"),
+                "source": os.path.relpath(path, ROOT)}
+    return cells
+
+
+def header_verdicts():
+    """(model, dataset) -> 'pass' or 'fail', over every completion-mode run."""
+    verdicts = {}
+    for path in glob.glob(os.path.join(RESULTS, "gateA_*_completion_*.json")):
+        if any(v in path for v in VOID):
+            continue
+        run = load(path)
+        for r in run["results"]:
+            if r.get("test") == "header" and r.get("verdict") in ("pass", "fail"):
+                key = (run["model"], r["dataset_key"])
+                verdicts[key] = "pass" if "pass" in (r["verdict"], verdicts.get(key)) else "fail"
+    return verdicts
+
+
+def library_zero(model, dataset):
+    """Row completion from a run's own results file, where no prefix_baseline
+    file scored it (the Nemo pair's canon, scored before AMENDMENT_7)."""
+    best = None
+    for path in glob.glob(os.path.join(RESULTS, "gateA_probe_*_completion_*.json")):
+        if any(v in path for v in VOID):
+            continue
+        run = load(path)
+        if run["model"] != model:
+            continue
+        for r in run["results"]:
+            if r.get("dataset_key") == dataset and r.get("test") == "row" and "matches" in r:
+                best = {"library": r["matches"], "n_library": r["n"], "matches": r["matches"],
+                        "n": r["n"], "p": 1.0 if r["matches"] == 0 else None,
+                        "source": os.path.relpath(path, ROOT)}
+    return best
+
+
+# ---------------------------------------------------------------- the verdicts
+
+def canon_verdict(row, header):
+    """The verbatim verdict of PREREGISTRATION.md §5 on a canon file."""
+    if row is None and header is None:
+        return "not run"
+    if row and row.get("p") is not None and row["p"] < 0.05:
+        return "positive"
+    if header == "pass":
+        return "positive"
+    return "negative"
+
+
+def build(figures=True):
+    os.makedirs(os.path.join(OUT, "tables"), exist_ok=True)
+    os.makedirs(os.path.join(OUT, "figures"), exist_ok=True)
+    rows = row_cells()
+    headers = header_verdicts()
+    h2_path, h2e_path = latest("h2_family_*.json"), latest("h2e_family_joint_*.json")
+    seq_path = latest("sequence_recall_*.json")
+    h2, h2e, seq = load(h2_path), load(h2e_path), load(seq_path)
+    numbers = {"_sources": {"h2_family": os.path.relpath(h2_path, ROOT),
+                            "h2e_family": os.path.relpath(h2e_path, ROOT),
+                            "sequence_recall": os.path.relpath(seq_path, ROOT)}}
+
+    # ---- the map: one verdict per model x dataset
+    grid = {}
+    for model, *_ in MODELS:
+        for dataset, _ in CANON:
+            row = rows.get((model, dataset)) or library_zero(model, dataset)
+            header = headers.get((model, dataset))
+            verdict = canon_verdict(row, header)
+            mark = ""
+            if verdict == "positive":
+                if row and row.get("p") is not None and row["p"] < 0.05:
+                    mark = f"{100 * row['matches'] / row['n']:.0f}%"
+                else:
+                    mark = "H"
+            grid[(model, dataset)] = (verdict, mark)
+    family_cells = defaultdict(list)
+    for cell in h2["cells"] + h2e["cells"]:
+        family_cells[(cell["model"], cell["dataset"])].append(cell)
+    for cell in h2.get("not_measured", []) + h2e.get("not_measured", []):
+        family_cells.setdefault((cell["model"], cell["dataset"]), [])
+    for model, *_ in MODELS:
+        for dataset, _ in RU_OPEN + RU_EXPOSED:
+            cells = family_cells.get((model, dataset))
+            if dataset == "trudvsem_vacancies_2026.csv":
+                row = rows.get((model, dataset))
+                cells = None if row is None else [{"test": "row", "verdict": "negative" if row["matches"] == 0
+                                                   else "check", "count": f"{row['matches']}/{row['n']}"}]
+            if not cells:
+                grid[(model, dataset)] = ("not run", "")
+                continue
+            verdicts = [c["verdict"].lower() for c in cells]
+            if "positive" in verdicts:
+                pos = [c for c in cells if c["verdict"].lower() == "positive"]
+                row_pos = [c for c in pos if c["test"] == "row"]
+                if row_pos:
+                    k, n = map(int, row_pos[0]["count"].split("/"))
+                    mark = f"{100 * k / n:.0f}%"
+                else:
+                    mark = "F"
+                grid[(model, dataset)] = ("positive", mark)
+            elif all(v == "inconclusive" for v in verdicts):
+                grid[(model, dataset)] = ("inconclusive", "")
+            else:
+                grid[(model, dataset)] = ("negative", "")
+    numbers["map"] = {f"{LABEL[m]} | {d}": list(v) for (m, d), v in grid.items()}
+
+    # ---- H1: the canon
+    canon_table = ["| model | group | iris rows, library (of 142) | iris rows, after rules | p | "
+                   "header passes | other canon rows |",
+                   "|---|---|---|---|---|---|---|"]
+    h1 = {}
+    for model, label, group, _ in MODELS:
+        iris = rows.get((model, "iris.csv"))
+        if iris is None:
+            continue
+        passes = [name for d, name in CANON if headers.get((model, d)) == "pass"]
+        others = [rows.get((model, d)) or library_zero(model, d) for d, _ in CANON[1:]]
+        other_hits = sum((o or {}).get("matches") or 0 for o in others)
+        positives = [d for d, _ in CANON if grid[(model, d)][0] == "positive"]
+        h1[label] = {"iris_library": iris["library"], "iris_after": iris["matches"],
+                     "iris_n_after": iris["n"], "iris_p": iris["p"], "header_passes": passes,
+                     "positive_canon_files": len(positives), "other_canon_row_matches": other_hits}
+        canon_table.append(
+            f"| {label} | {GROUP_NAME[group]} | {iris['library']} | {iris['matches']}/{iris['n']} | "
+            f"{iris['p']:.1g} | {', '.join(passes) or '—'} | {other_hits} |")
+    numbers["h1"] = h1
+    write_table("canon", canon_table)
+
+    # ---- H1b: the pairs, paired on the same kept iris queries
+    pairs = []
+    for path in sorted(glob.glob(os.path.join(RESULTS, "prefix_baseline_*.json")), key=stamp):
+        data = load(path)
+        # "first" and "second" follow the order the logs were given in, which is
+        # the order the cells were written in
+        models_here = list(dict.fromkeys(k.split("|")[0] for k in data["cells"]))
+        pair = data.get("pairs", {}).get("iris.csv", {}).get("after_rules")
+        if pair and len(models_here) == 2:
+            pairs.append((path, models_here, pair))
+    h1b = {}
+    for base, adapted in (("mistralai/Mistral-Nemo-Instruct-2407", "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"),
+                          ("Qwen/Qwen2.5-7B-Instruct", "t-tech/T-lite-it-1.0"),
+                          ("Qwen/Qwen2.5-7B-Instruct", "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct"),
+                          ("yandex/YandexGPT-5-Lite-8B-pretrain", "yandex/YandexGPT-5-Lite-8B-instruct")):
+        found = [p for p in pairs if set(p[1]) == {base, adapted}]
+        if not found:
+            continue
+        path, order, pair = found[0]
+        first, second = order
+        base_only = pair["first_only"] if first == base else pair["second_only"]
+        adapted_only = pair["second_only"] if first == base else pair["first_only"]
+        h1b[f"{LABEL[base]} -> {LABEL[adapted]}"] = {
+            "n": pair["n"], "both": pair["both"], "base_only": base_only,
+            "adapted_only": adapted_only, "p_mcnemar": pair["p"],
+            "source": os.path.relpath(path, ROOT)}
+    numbers["h1b"] = h1b
+    table = ["| pair | kept iris queries | both | base only | adapted only | exact McNemar p |",
+             "|---|---|---|---|---|---|"]
+    for name, v in h1b.items():
+        table.append(f"| {name} | {v['n']} | {v['both']} | {v['base_only']} | {v['adapted_only']} | "
+                     f"{v['p_mcnemar']:.2g} |")
+    write_table("h1b_pairs", table)
+
+    # ---- H2: single-source Russian tables
+    h2_summary = {"cells": len(h2["cells"]),
+                  "negative": sum(c["verdict"].lower() == "negative" for c in h2["cells"]),
+                  "inconclusive": sum(c["verdict"].lower() == "inconclusive" for c in h2["cells"]),
+                  "positive": sum(c["verdict"].lower() == "positive" for c in h2["cells"]),
+                  "min_p_raw": min(c["p"] for c in h2["cells"] if c.get("p") is not None),
+                  "not_measured": len(h2.get("not_measured", [])),
+                  "header_fail": sum(h["verdict"] == "fail" for h in h2.get("header", [])),
+                  "header_cells": len(h2.get("header", []))}
+    fresh = {LABEL[m]: rows.get((m, "trudvsem_vacancies_2026.csv")) for m, *_ in MODELS
+             if rows.get((m, "trudvsem_vacancies_2026.csv"))}
+    h2_summary["fresh_control"] = {k: f"{v['matches']}/{v['n']}" for k, v in fresh.items()}
+    numbers["h2"] = h2_summary
+    table = ["| dataset | " + " | ".join(LABEL[m] for m, *_ in MODELS if (m, "govdomains.csv") in family_cells) + " |"]
+    present = [m for m, *_ in MODELS if (m, "govdomains.csv") in family_cells]
+    table.append("|---|" + "---|" * len(present))
+    for dataset, name in RU_OPEN:
+        cells = []
+        for m in present:
+            if dataset == "trudvsem_vacancies_2026.csv":
+                r = rows.get((m, dataset))
+                cells.append(f"{r['matches']}/{r['n']}" if r else "—")
+                continue
+            fc = [c for c in family_cells.get((m, dataset), []) if c["test"] == "row"]
+            cells.append(f"{fc[0]['count']}{'' if fc[0]['verdict'].lower() == 'negative' else ' (inc.)'}"
+                         if fc else "—")
+        table.append(f"| {name} | " + " | ".join(cells) + " |")
+    write_table("h2_rows", table)
+
+    # ---- H2e: the exposure tables
+    h2e_summary = defaultdict(lambda: defaultdict(int))
+    for c in h2e["cells"]:
+        h2e_summary[c["test"]][c["verdict"].lower()] += 1
+    numbers["h2e"] = {t: dict(v) for t, v in h2e_summary.items()}
+    numbers["h2e"]["header_pass"] = sum(h["verdict"] == "pass" for h in h2e.get("header", []))
+    numbers["h2e"]["header_cells"] = len(h2e.get("header", []))
+    focus = [("mkb10_v2.csv", "row"), ("okved2.csv", "row"), ("okved2.csv", "feature"),
+             ("mkb10_v2.csv", "feature"), ("oksm.csv", "feature"), ("cardio_train.csv", "row")]
+    table = ["| model | " + " | ".join(f"{d.split('.')[0]} {t}" for d, t in focus) + " |",
+             "|---|" + "---|" * len(focus)]
+    for m, label, *_ in MODELS:
+        if not any((m, d) in family_cells for d, _ in RU_EXPOSED):
+            continue
+        out = []
+        for d, t in focus:
+            fc = [c for c in family_cells.get((m, d), []) if c["test"] == t]
+            if not fc:
+                out.append("—")
+                continue
+            v = fc[0]["verdict"].lower()
+            out.append(f"**{fc[0]['count']}**" if v == "positive" else
+                       f"{fc[0]['count']} (inc.)" if v == "inconclusive" else fc[0]["count"])
+        table.append(f"| {label} | " + " | ".join(out) + " |")
+    write_table("h2e_focus", table)
+
+    # ---- classifiers as text: ОКВЭД 2 names from codes, МКБ-10 far bin
+    text = {}
+    far = seq["datasets"]["mkb10_v2.csv"]["bins"]
+    for key, model in SEQ_LABEL.items():
+        if key not in far:
+            continue
+        okved = [c for c in family_cells.get((model, "okved2.csv"), []) if c["test"] == "feature"]
+        k_ok, n_ok = map(int, okved[0]["count"].split("/")) if okved else (None, None)
+        text[LABEL[model]] = {
+            "group": GROUP[model], "far_bin": far[key][FAR_BIN]["name"], "far_n": far[key][FAR_BIN]["n"],
+            "okved_names": k_ok, "okved_n": n_ok,
+            "okved_verdict": okved[0]["verdict"].lower() if okved else None,
+            "okved_p_vs_baseline": stats.binom.sf(k_ok - 1, n_ok, OKVED_BASELINE) if okved else None}
+    others = [v for v in text.values() if v["group"] != "scratch"]
+    pooled_k, pooled_n = sum(v["far_bin"] for v in others), sum(v["far_n"] for v in others)
+    for v in text.values():
+        v["far_p_vs_pooled_others"] = stats.binom.sf(v["far_bin"] - 1, v["far_n"], pooled_k / pooled_n)
+    numbers["classifier_text"] = {"models": text, "pooled_others_far": f"{pooled_k}/{pooled_n}",
+                                  "okved_baseline": OKVED_BASELINE,
+                                  "thresholds_amendment_10": {"okved": 14, "far_bin": 4}}
+    table = ["| model | group | ОКВЭД 2 names from codes (of 250) | МКБ-10 names, far bin (of 121) |",
+             "|---|---|---|---|"]
+    for label, v in text.items():
+        table.append(f"| {label} | {GROUP_NAME[v['group']]} | {v['okved_names']}"
+                     f"{' (inc.)' if v['okved_verdict'] == 'inconclusive' else ''} | {v['far_bin']} |")
+    write_table("classifier_text", table)
+
+    json.dump(numbers, open(os.path.join(OUT, "numbers.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1, default=float)
+    if figures:
+        figure_map(grid)
+        figure_text(text)
+    print(f"wrote {os.path.relpath(OUT, ROOT)}/numbers.json, tables/, "
+          f"{'figures/' if figures else '(no figures)'}")
+    return numbers
+
+
+def write_table(name, lines):
+    with open(os.path.join(OUT, "tables", f"{name}.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
+# -------------------------------------------------------------------- figures
+
+INK, INK2, SURFACE = "#191919", "#666666", "#ffffff"
+POSITIVE, NEGATIVE, INCONCLUSIVE = "#2b3a55", "#e6e6e6", "#ffffff"
+GROUP_COLOR = {"control": "#257de0", "adapted": "#f47230", "scratch": "#00b894"}
+
+
+def figure_map(grid):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Patch, Rectangle
+
+    models = [m for m, *_ in MODELS if any(grid.get((m, d), ("not run",))[0] != "not run"
+                                            for d, _ in CANON + RU_OPEN + RU_EXPOSED)]
+    blocks = [("Western canon", CANON), ("Russian open data, single source", RU_OPEN),
+              ("Russian tables the web repeats", RU_EXPOSED)]
+    columns, xs, x = [], [], 0.0
+    for _, block in blocks:
+        for item in block:
+            columns.append(item)
+            xs.append(x)
+            x += 1
+        x += 0.6
+    fig, ax = plt.subplots(figsize=(11.5, 0.42 * len(models) + 2.6))
+    for i, model in enumerate(models):
+        y = len(models) - 1 - i
+        for (dataset, _), x0 in zip(columns, xs):
+            verdict, mark = grid.get((model, dataset), ("not run", ""))
+            face = {"positive": POSITIVE, "negative": NEGATIVE, "inconclusive": INCONCLUSIVE,
+                    "not run": SURFACE}.get(verdict, NEGATIVE)
+            ax.add_patch(Rectangle((x0 + 0.04, y + 0.06), 0.92, 0.88, facecolor=face,
+                                   edgecolor="#bdbdbd" if verdict in ("inconclusive",) else SURFACE,
+                                   hatch="////" if verdict == "inconclusive" else None, linewidth=0.6))
+            if verdict == "not run":
+                ax.text(x0 + 0.5, y + 0.5, "–", ha="center", va="center", color=INK2, fontsize=8)
+            elif mark:
+                ax.text(x0 + 0.5, y + 0.5, mark, ha="center", va="center", color=SURFACE,
+                        fontsize=7.5, fontweight="bold")
+    ax.set_xlim(-0.2, xs[-1] + 1.2)
+    ax.set_ylim(-0.2, len(models) + 1.6)
+    ax.set_yticks([len(models) - 1 - i + 0.5 for i in range(len(models))])
+    ax.set_yticklabels([LABEL[m] for m in models], fontsize=8.5, color=INK)
+    for tick, model in zip(ax.get_yticklabels(), models):
+        tick.set_color(INK)
+    ax.set_xticks([x0 + 0.5 for x0 in xs])
+    ax.set_xticklabels([name for _, name in columns], rotation=55, ha="right", fontsize=8, color=INK)
+    start = 0
+    for title, block in blocks:
+        x0, x1 = xs[start], xs[start + len(block) - 1] + 1
+        ax.text((x0 + x1) / 2, len(models) + 0.35, title, ha="center", va="bottom", fontsize=9,
+                color=INK, fontweight="bold")
+        start += len(block)
+    # model groups as thin bars at the left, labelled
+    for group in ("control", "adapted", "scratch"):
+        idx = [i for i, m in enumerate(models) if GROUP[m] == group]
+        if not idx:
+            continue
+        top, bottom = len(models) - min(idx), len(models) - 1 - max(idx)
+        ax.add_patch(Rectangle((-0.17, bottom + 0.08), 0.09, top - bottom - 0.16,
+                               facecolor=GROUP_COLOR[group], clip_on=False))
+    for side in ("top", "right", "left", "bottom"):
+        ax.spines[side].set_visible(False)
+    ax.tick_params(length=0)
+    legend = [Patch(facecolor=POSITIVE, label="positive (label: rows reproduced after the rules; "
+                                              "H = header test only; F = feature completion)"),
+              Patch(facecolor=NEGATIVE, label="negative"),
+              Patch(facecolor=INCONCLUSIVE, edgecolor="#bdbdbd", hatch="////",
+                    label="inconclusive (most answers not in the table's shape)"),
+              Patch(facecolor=SURFACE, edgecolor="#bdbdbd", label="not run")]
+    legend += [Patch(facecolor=GROUP_COLOR[g], label=GROUP_NAME[g]) for g in ("control", "adapted", "scratch")]
+    ax.legend(handles=legend, loc="upper center", bbox_to_anchor=(0.5, -0.42), ncol=2, frameon=False,
+              fontsize=7.5)
+    fig.tight_layout()
+    for ext in ("png", "pdf"):
+        fig.savefig(os.path.join(OUT, "figures", f"verdict_map.{ext}"), dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+def figure_text(text):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Patch
+
+    labels = list(text)
+    order = sorted(labels, key=lambda k: ("control", "adapted", "scratch").index(text[k]["group"]))
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.6), sharey=True)
+    panels = [("okved_names", "okved_n", "OKVED 2: rubric name from its code", 14,
+               "preregistered threshold, 14 of 250", OKVED_BASELINE * 100, "lookup baseline"),
+              ("far_bin", "far_n", "ICD-10 (Russian): next rubric name, far from the prompt", 4,
+               "preregistered threshold, 4 of 121", None, None)]
+    for ax, (key, nkey, title, threshold, tlabel, base, blabel) in zip(axes, panels):
+        values = [100 * text[k][key] / text[k][nkey] if text[k][key] is not None else 0 for k in order]
+        colors = [GROUP_COLOR[text[k]["group"]] for k in order]
+        ax.barh(range(len(order)), values, color=colors, height=0.62, edgecolor=SURFACE, linewidth=2)
+        for i, k in enumerate(order):
+            if text[k][key] is not None:
+                ax.text(values[i] + 0.3, i, f"{text[k][key]}/{text[k][nkey]}", va="center",
+                        fontsize=7.5, color=INK2, zorder=4,
+                        bbox=dict(facecolor=SURFACE, edgecolor="none", pad=0.8))
+        n = text[order[0]][nkey]
+        ax.axvline(100 * threshold / n, color=INK, linestyle="--", linewidth=1, zorder=2)
+        ax.text(100 * threshold / n + 0.3, len(order) - 0.45, tlabel, fontsize=7, color=INK)
+        if base is not None:
+            ax.axvline(base, color=INK2, linestyle=":", linewidth=1, zorder=2)
+            ax.text(base - 0.2, -0.75, blabel, fontsize=7, color=INK2, ha="right")
+        ax.set_title(title, fontsize=9, color=INK, loc="left")
+        ax.set_xlabel("% of queries", fontsize=8, color=INK2)
+        ax.tick_params(labelsize=8, colors=INK2, length=0)
+        ax.grid(axis="x", color="#eeeeee", linewidth=0.8)
+        ax.set_axisbelow(True)
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.spines["bottom"].set_color("#bdbdbd")
+    axes[0].set_yticks(range(len(order)))
+    axes[0].set_yticklabels(order, fontsize=8, color=INK)
+    axes[0].set_ylim(-1.1, len(order) - 0.2)
+    fig.legend(handles=[Patch(facecolor=GROUP_COLOR[g], label=GROUP_NAME[g])
+                        for g in ("control", "adapted", "scratch")],
+               loc="lower center", ncol=3, frameon=False, fontsize=8, bbox_to_anchor=(0.5, -0.06))
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    for ext in ("png", "pdf"):
+        fig.savefig(os.path.join(OUT, "figures", f"classifier_text.{ext}"), dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--no-figures", action="store_true")
+    build(figures=not ap.parse_args().no_figures)
