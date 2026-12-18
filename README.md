@@ -24,7 +24,8 @@ amendments/         dated amendments to the preregistration, never rewritten in 
 reports/            results documents, one per experiment block
 LOG.md              lab journal
 TODO.md             roadmap, one block per session
-paper.md            paper draft, grown incrementally
+paper.md            the paper (English draft; build with paper/build.sh)
+paper/              its numbers, tables, figures, references and the built PDF
 src/                adapted tests and experiment code
 data/               dataset registry with provenance and hashes; files are refetched by script
 notebooks/          the Kaggle notebook (a bootstrap) and session.json, the session it runs
@@ -43,4 +44,15 @@ the root holds only the documents that frame the study.
 
 ## Reproducing
 
-Will be a single command from a clean clone; exact instructions appear here together with the first committed results. All reported numbers use ≥3 seeds (mean ± std), fixed model revisions (HF commit hashes), and pinned dependency versions.
+Every number, table and figure of the paper is regenerated from `results/` by one
+command:
+
+```
+bash paper/build.sh     # src/paper_tables.py, then pandoc (and Chromium for the PDF)
+```
+
+Each count is recomputed from the raw call logs by `src/rescore_calls.py`, which
+rebuilds the ground truth from the prompts and the frozen files. Decoding is greedy
+at revisions pinned in `models.lock`, so a repeated run gives identical counts
+(`reports/RESULTS_PROMPTING_PROBE.md` §6); seeds matter only for which rows are
+sampled, and the seed (42) is fixed. Dependencies are pinned in `requirements.txt`.

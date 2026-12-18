@@ -412,7 +412,7 @@ session itself is `notebooks/session.json`.
       the preregistration first. Exploratory in the same session: the Nemo
       iris cell with the tokenizer's pre-tokenizer regex fixed
       (`fix_mistral_regex`, warned by transformers 5.14.1).
-- [ ] Amendment: withdraw E3; record H3 as not run under its precondition.
+- [x] Amendment: withdraw E3; record H3 as not run (`AMENDMENT_11`, 2026-12-18).
 - [ ] Paper: results section, lineage table (adapted from Qwen/Mistral vs
       trained from scratch by Yandex and Sber), exposure figure.
 - [ ] Then GigaChat after its smoke test (add its instruct name to
@@ -501,78 +501,53 @@ session itself is `notebooks/session.json`.
 
 ## Block E — H3: few-shot inflation
 
-- [ ] **Precondition** (`AMENDMENT_6` §5): H3 runs for a model only if blocks B
-      and C give it at least three datasets with a positive verbatim verdict. The
-      one pair measured so far has iris, plus diabetes by the header test only.
-- [ ] **Power analysis first** (preregistered, and it is not a formality). The honest
-      target effect is the difference-in-differences of ≈3.9 pp measured from the
-      authors' data, not the 6 pp headline, and our confirmation threshold is 3 pp.
-      If power < 80%, add datasets rather than seeds — the test permutes over
-      datasets.
-- [ ] Write transform configs per Russian dataset (renames and recodes in Russian,
-      so the format manipulation does not confound with the language factor).
-- [ ] Run original / perturbed / task on seen and fresh datasets, 20-shot,
-      temperature 0, 3 seeds, LR and GBT baselines alongside.
-- [ ] Report lift over majority and Cohen's κ per dataset, not raw accuracy.
-- [ ] `statistical` format runs as a difficulty control and is reported separately.
+**Closed by `AMENDMENT_11` (2026-12-18).** By the letter of `AMENDMENT_6` §5
+only Qwen2.5-7B has three seen datasets (iris; diabetes and adult by header
+only). The preregistered power analysis (`src/power_h3.py`, effect sizes
+from the authors' own responses) gives at most 8% power in that case and
+reaches 80% only if every seen dataset carries a GPT-4-sized effect. H3 is
+reported as not testable. For GigaChat the same script decides after G3
+(§1.4 of the amendment).
 
 ## Block F — writing and release
 
-**Status of the paper (2026-12-18).** The analysis is almost complete. The
-text is not.
-- `paper.md` has one section in prose (§3.x, dataset formats); every other
-  section is a bracketed outline.
-- Six results documents hold everything a paper needs, at lab-notebook
-  length (about 3,400 lines), session by session.
-- No figures exist, and there is no one-command reproduction script.
-
-Analysed and documented (→ the source of each section):
-- [x] Reproduction of Bordt et al. (`RESULTS_GATE.md`).
-- [x] Table 4 from the authors' raw data, and the statistical-format
-      finding (`RESULTS_TABLE4.md`; already in `paper.md` §3.x).
-- [x] The adapted pipeline's gate (`RESULTS_GATE.md` §6).
-- [x] The prompting probe, completion against chat
-      (`RESULTS_PROMPTING_PROBE.md`).
-- [x] The 12B diagnostic (`RESULTS_12B_DIAGNOSTIC.md`).
-- [x] H1 and H1b on three pairs, OLMo against Table 3, the Llama control
-      (`RESULTS_CANON.md`).
-- [x] H2 on the `AMENDMENT_1` files, eight models, with the fresh control at
-      zero (`RESULTS_EXPOSURE.md` Parts X, XIV).
-- [x] H2e on the nine exposure tables, eight models, and the from-scratch
-      vs adapted contrast (Parts I–VI, XII–XIII, §70).
-- [x] The predictions of `AMENDMENT_9` §2 checked (Part III §5), the
-      instrument corrections (near-duplicate rule, feature floor, delimiter).
+**Status of the paper (2026-12-18, evening).** A full English draft exists.
+- `paper.md`: every section in prose except the GigaChat slots (marked ⟦G⟧)
+  and the two appendices. `bash paper/build.sh` builds
+  `paper/build/paper_draft.pdf`, `.html` and `.docx`.
+- `src/paper_tables.py`: every number, table and both figures from
+  `results/` (`paper/numbers.json`, `paper/tables/`, `paper/figures/`).
+- `paper/references.bib`: 35 entries; most still marked [m] (from memory or
+  from `NOVELTY_CHECK.md`) until checked against arXiv.
+- `AMENDMENT_11`: H3 not testable at the preregistered power
+  (`src/power_h3.py`); the second fresh control (E3) withdrawn.
 
 Still to obtain before the final text:
-- [ ] GigaChat: G1b, G2, G3 (`AMENDMENT_10`).
-- [ ] E3: withdraw by amendment, or collect the twin (author's decision);
-      record H3 as not run under its precondition.
-- [ ] D1 (H4a) or its withdrawal (author's decision).
+- [ ] GigaChat: G1b, G2, G3 (`AMENDMENT_10`). Then fill every ⟦G⟧ slot:
+      abstract, contributions 4, Tables 1, 3, 6, Figures 1–2, §5.2 last
+      paragraph, §5.3 replication paragraph, conclusion. Add GigaChat to
+      the MODELS list's data in `src/paper_tables.py` (it is already
+      listed) and rebuild.
+- [ ] D1 (H4a) or its withdrawal (author's decision) → AMENDMENT_12.
+- [x] E3 withdrawn and H3 closed (`AMENDMENT_11`).
 - [ ] E2 corpus-composition table, verified personally (delegated
-      2026-09-09).
-- [ ] E1: fix the fragment rule and report the covariate as a limitation
-      (prediction 4 not supported in its written form).
+      2026-09-09). Not cited in the draft; add only if verified.
+- [ ] E1: the exposure covariate is reported as a limitation (§8 of the
+      draft); fixing the fragment rule is optional.
 
-Writing, in order. The first four do not depend on GigaChat and can start
-now.
-- [ ] One script that regenerates every number and table of the paper from
-      `results/` (the analysis scripts exist; nothing calls them together).
-- [ ] Methods and Experiments: tests, adaptation, protocols, models with
-      revisions, datasets in three groups, scoring rules (`AMENDMENT_7`),
-      floors.
-- [ ] Results I: the reproduction, Table 4, the canon (H1/H1b), the
-      prompting probe.
-- [ ] Related work from `NOVELTY_CHECK.md`; Introduction.
-- [ ] Results II: H2 and H2e with GigaChat; the lineage table (from scratch
-      vs adapted vs Western); figures for exposure and the far bin.
-- [ ] Discussion, Limitations, Conclusion, Abstract.
+Writing:
+- [x] `src/paper_tables.py` + `paper/build.sh`: one command.
+- [x] Methods, Results I and II (without GigaChat), Related work,
+      Introduction, Discussion as §6, Limitations, Conclusion, Abstract,
+      Reproducibility statement, Deviations table.
+- [ ] Verify every reference against arXiv / the publisher; turn [m] into
+      [v] in `paper/references.bib`.
+- [ ] Appendix A (per-cell tables) and B (τ curves) from `paper/tables/`.
+- [ ] Choose the venue, then move to its LaTeX template (pandoc gives a
+      starting `.tex`); ACL-style long paper is 8 pages + appendices.
+- [ ] Advisor's read; native-speaker pass on the English.
 - [ ] Rerun the novelty protocol (plan §5 requires it within a week of
       submission).
-- [ ] Limitations: retired checkpoints, sample sizes, licence gaps on two
-      datasets, the Titanic mirror caveat, the statistical-format finding.
-- [ ] Reproducibility statement, negative results included. The README's
-      "≥3 seeds" line is stale: seeds apply to H3's few-shot selection
-      (`AMENDMENT_4`).
 - [ ] arXiv endorsement — start early, it is not same-day (plan §4).
 
 ---

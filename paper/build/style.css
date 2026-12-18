@@ -1,0 +1,16 @@
+body { font-family: "Charter", "Georgia", "Times New Roman", serif; font-size: 10.5pt; line-height: 1.45; max-width: 46em; margin: 0 auto; color: #191919; }
+h1.title { font-size: 17pt; line-height: 1.25; margin-bottom: 0.2em; }
+p.author { color: #555; font-style: italic; }
+h2 { font-size: 13pt; margin-top: 1.6em; border-bottom: 1px solid #ddd; padding-bottom: 0.15em; }
+h3 { font-size: 11pt; margin-top: 1.2em; }
+table { border-collapse: collapse; margin: 0.8em auto; font-size: 9pt; }
+th, td { border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; padding: 3px 7px; text-align: left; vertical-align: top; }
+th { border-bottom: 1.5px solid #555; }
+figure { margin: 1.2em 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; }
+figcaption { font-size: 9pt; text-align: left; color: #333; margin-top: 0.4em; }
+code { font-size: 9pt; }
+blockquote { color: #333; border-left: 3px solid #ccc; margin-left: 0; padding-left: 1em; }
+#refs { font-size: 9pt; }
+#refs div { margin-bottom: 0.35em; }
+@page { size: A4; margin: 20mm 18mm; }
