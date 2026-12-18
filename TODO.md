@@ -517,8 +517,7 @@ reported as not testable. For GigaChat the same script decides after G3
   `paper/build/paper_draft.pdf`, `.html` and `.docx`.
 - `src/paper_tables.py`: every number, table and both figures from
   `results/` (`paper/numbers.json`, `paper/tables/`, `paper/figures/`).
-- `paper/references.bib`: 35 entries; most still marked [m] (from memory or
-  from `NOVELTY_CHECK.md`) until checked against arXiv.
+- `paper/references.bib`: 35 entries, 32 checked against arXiv.
 - `AMENDMENT_11`: H3 not testable at the preregistered power
   (`src/power_h3.py`); the second fresh control (E3) withdrawn.
 
@@ -540,8 +539,9 @@ Writing:
 - [x] Methods, Results I and II (without GigaChat), Related work,
       Introduction, Discussion as §6, Limitations, Conclusion, Abstract,
       Reproducibility statement, Deviations table.
-- [ ] Verify every reference against arXiv / the publisher; turn [m] into
-      [v] in `paper/references.bib`.
+- [x] References checked against the arXiv API (2026-12-18): 32 of 35
+      verified. Left: Ronval et al. (IDA 2025, LNCS), Hanley & Lippman-Hand
+      (JAMA 1983), and the venues of Ward et al. and Prashanth et al.
 - [ ] Appendix A (per-cell tables) and B (τ curves) from `paper/tables/`.
 - [ ] Choose the venue, then move to its LaTeX template (pandoc gives a
       starting `.tex`); ACL-style long paper is 8 pages + appendices.

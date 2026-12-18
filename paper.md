@@ -59,7 +59,7 @@ lightly perturbed. Follow-up work has probed latent knowledge of public
 tables [@silvestri2025latent], built perturbation-based detectors
 [@ronval2025detection], traced the apparent generalization of a tabular
 language model to train–test leakage [@gorla2026illusion], and added
-memorization probes to benchmark suites [@llmtabbench2026]. All of it uses
+memorization probes to benchmark suites [@grushina2026tablens]. All of it uses
 English data and English-centric models.
 
 This leaves two gaps, and they compound. The first is the models. Most
@@ -128,14 +128,16 @@ header, row, feature and first-token tests, released them as `tabmemcheck`,
 and found memorization of popular datasets in GPT-3.5 and GPT-4; in open
 models they found it mostly for Iris and for the first rows of other files
 [@bordt2023testing; @bordt2024elephants]. The tests have been carried over
-to sensor data [@sensor2024]. Silvestri et al. probe latent knowledge
-through multiple-choice questions over real, look-alike and obfuscated
-variants of a dataset [@silvestri2025latent]. Ronval et al. propose
+to sensor data [@sensor2024]. Silvestri et al. argue that these tests are too
+coarse to detect contamination and instead compare multiple-choice answers
+over systematically transformed variants of a dataset
+[@silvestri2025latent]; §5.3 shows one concrete way in which the row test is
+too coarse, and a repair. Ronval et al. propose
 detectors based on perturbed examples and find contamination more likely in
 larger, closed models [@ronval2025detection]. Gorla and Puduppully show that
 the apparent generalization of a tabular language model is largely leakage
-between training and test sets [@gorla2026illusion], and LLMTabBench
-includes recognition and reconstruction probes [@llmtabbench2026]. Two
+between training and test sets [@gorla2026illusion], and the TabLens benchmark
+adds recognition and cell-reconstruction probes [@grushina2026tablens]. Two
 neighbouring lines ask different questions: memorization in tabular
 foundation models rather than LLMs [@capano2026iclmem], and string
 memorization as a privacy risk in LLM-based generation of synthetic tables
@@ -328,7 +330,9 @@ columns X1…Xn. That costs 8.7 points on datasets no model could have
 memorized, so the format makes the task harder for every model instead of
 only removing a memorization advantage. The paper's own linear and
 tree-based baselines cannot reveal this, because they never read feature
-names.
+names. TabLens reaches a compatible conclusion from the other side: the
+accuracy gap it observes on post-cutoff datasets is more consistent with
+difficulty than with memorization [@grushina2026tablens].
 
 ## 5 Results
 

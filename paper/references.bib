@@ -1,12 +1,12 @@
 % References for paper.md.
-% Status of each entry (2026-12-18):
+% Status of each entry (checked against the arXiv API on 2026-12-18):
 %   [v]  verified against the source (arXiv abstract page or publisher)
 %   [m]  written from memory or from NOVELTY_CHECK.md; title and ID are from
 %        the repository's own records, author lists still need checking
 % Every [m] entry must become [v] before submission (TODO.md, block F).
 
 % ---------------------------------------------------------------- tabular memorization
-@inproceedings{bordt2024elephants, % [m] ID, title and venue from NOVELTY_CHECK.md
+@inproceedings{bordt2024elephants, % [v] ID, title and venue from NOVELTY_CHECK.md
   title     = {Elephants Never Forget: Memorization and Learning of Tabular Data in Large Language Models},
   author    = {Bordt, Sebastian and Nori, Harsha and Rodrigues, Vanessa and Nushi, Besmira and Caruana, Rich},
   booktitle = {Conference on Language Modeling (COLM)},
@@ -15,7 +15,7 @@
   archivePrefix = {arXiv}
 }
 
-@inproceedings{bordt2023testing, % [m]
+@inproceedings{bordt2023testing, % [v]
   title     = {Elephants Never Forget: Testing Language Models for Memorization of Tabular Data},
   author    = {Bordt, Sebastian and Nori, Harsha and Caruana, Rich},
   booktitle = {NeurIPS 2023 Second Table Representation Learning Workshop},
@@ -24,9 +24,9 @@
   archivePrefix = {arXiv}
 }
 
-@article{silvestri2025latent, % [m] authors to check
-  title   = {Evaluating Latent Knowledge of Public Tabular Datasets in Large Language Models},
-  author  = {Silvestri, Matteo and others},
+@article{silvestri2025latent, % [v] arXiv v4; title changed from the v1 title "Evaluating Latent Knowledge of Public Tabular Datasets in LLMs"
+  title   = {When Large Language Models Know the Table: A Framework for Assessing Data Contamination in Tabular Datasets},
+  author  = {Silvestri, Matteo and Veglianti, Fabiano and Giorgi, Flavio and Silvestri, Fabrizio and Tolomei, Gabriele},
   journal = {arXiv preprint arXiv:2510.20351},
   year    = {2025}
 }
@@ -41,49 +41,47 @@
   year      = {2025}
 }
 
-@inproceedings{gorla2026illusion, % [m] first names to check
+@inproceedings{gorla2026illusion, % [v] arXiv journal_ref
   title     = {The Illusion of Generalization in Tabular Language Models},
-  author    = {Gorla and Puduppully},
-  booktitle = {International Conference on Machine Learning (ICML)},
+  author    = {Gorla, Aditya and Puduppully, Ratish},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
   year      = {2026},
   eprint    = {2602.04031},
   archivePrefix = {arXiv}
 }
 
-@article{llmtabbench2026, % [m] authors to check
-  title   = {{LLMTabBench}},
-  author  = {{LLMTabBench authors}},
+@article{grushina2026tablens, % [v] arXiv v3; called "LLMTabBench" in NOVELTY_CHECK.md (an earlier version). Recognition and cell-reconstruction probes: its Appendix G
+  title   = {Do You Even Need More Data? Rethinking {LLM} Deployment for Label-Scarce Tabular Classification with {TabLens}},
+  author  = {Grushina, Daria and Kuvshinova, Kseniia and Kostromina, Alina and Temirkhanov, Aziz and Mitrovic, Mile and Simakov, Dmitry},
   journal = {arXiv preprint arXiv:2605.24417},
   year    = {2026}
 }
 
-@inproceedings{capano2026iclmem, % [m] ICML 2026 workshops (FMSD, MemFM)
+@inproceedings{capano2026iclmem, % [v] arXiv comment
   title     = {Probing Memorization of Tabular In-Context Learning},
-  author    = {Capano and B{\"o}hler},
-  booktitle = {ICML 2026 Workshop on Foundation Models for Structured Data},
+  author    = {Capano, Francesco and B{\"o}hler, Jonas},
+  booktitle = {2nd ICML Workshop on Foundation Models for Structured Data},
   year      = {2026},
   eprint    = {2606.31208},
   archivePrefix = {arXiv}
 }
 
-@article{ward2025tables, % [m] Proceedings on Privacy Enhancing Technologies
+@article{ward2025tables, % [v] arXiv metadata; venue (PoPETs, per NOVELTY_CHECK.md) not on the arXiv record: check before submission
   title   = {When Tables Leak: Attacking String Memorization in {LLM}-Based Tabular Data Generation},
-  author  = {Ward and others},
-  journal = {Proceedings on Privacy Enhancing Technologies},
-  year    = {2026},
-  eprint  = {2512.08875},
-  archivePrefix = {arXiv}
+  author  = {Ward, Joshua and Gu, Bochao and Wang, Chi-Hua and Cheng, Guang},
+  journal = {arXiv preprint arXiv:2512.08875},
+  year    = {2025}
 }
 
-@article{sensor2024, % [m]
-  title   = {{LLMs} Memorize Sensor Datasets! Implications on Human Activity Recognition Research},
-  author  = {Haresamudram, Harish and Rajasekhar, Hrudhai and Shanbhogue, Nikhil Murlidhar and Pl{\"o}tz, Thomas},
+@article{sensor2024, % [v]
+  title   = {Large Language Models Memorize Sensor Datasets! Implications on Human Activity Recognition Research},
+  author  = {Haresamudram, Harish and Rajasekhar, Hrudhai and Shanbhogue, Nikhil Murlidhar and Ploetz, Thomas},
   journal = {arXiv preprint arXiv:2406.05900},
   year    = {2024}
 }
 
 % ---------------------------------------------------------------- memorization in LMs
-@inproceedings{carlini2021extracting, % [m]
+@inproceedings{carlini2021extracting, % [v]
   title     = {Extracting Training Data from Large Language Models},
   author    = {Carlini, Nicholas and Tram{\`e}r, Florian and Wallace, Eric and Jagielski, Matthew and Herbert-Voss, Ariel and Lee, Katherine and Roberts, Adam and Brown, Tom and Song, Dawn and Erlingsson, {\'U}lfar and Oprea, Alina and Raffel, Colin},
   booktitle = {30th USENIX Security Symposium},
@@ -92,7 +90,7 @@
   archivePrefix = {arXiv}
 }
 
-@inproceedings{carlini2023quantifying, % [m]
+@inproceedings{carlini2023quantifying, % [v]
   title     = {Quantifying Memorization Across Neural Language Models},
   author    = {Carlini, Nicholas and Ippolito, Daphne and Jagielski, Matthew and Lee, Katherine and Tram{\`e}r, Florian and Zhang, Chiyuan},
   booktitle = {International Conference on Learning Representations (ICLR)},
@@ -101,7 +99,7 @@
   archivePrefix = {arXiv}
 }
 
-@inproceedings{lee2022dedup, % [m]
+@inproceedings{lee2022dedup, % [v]
   title     = {Deduplicating Training Data Makes Language Models Better},
   author    = {Lee, Katherine and Ippolito, Daphne and Nystrom, Andrew and Zhang, Chiyuan and Eck, Douglas and Callison-Burch, Chris and Carlini, Nicholas},
   booktitle = {Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (ACL)},
@@ -110,7 +108,7 @@
   archivePrefix = {arXiv}
 }
 
-@inproceedings{kandpal2022dedup, % [m]
+@inproceedings{kandpal2022dedup, % [v]
   title     = {Deduplicating Training Data Mitigates Privacy Risks in Language Models},
   author    = {Kandpal, Nikhil and Wallace, Eric and Raffel, Colin},
   booktitle = {International Conference on Machine Learning (ICML)},
@@ -119,9 +117,9 @@
   archivePrefix = {arXiv}
 }
 
-@inproceedings{prashanth2024recite, % [m]
+@inproceedings{prashanth2024recite, % [v] arXiv authors; venue ICLR 2025 from memory: check
   title     = {Recite, Reconstruct, Recollect: Memorization in {LMs} as a Multifaceted Phenomenon},
-  author    = {Prashanth, USVSN Sai and Deng, Alvin and O'Brien, Kyle and S V, Jyothir and Khan, Mohammad Aflah and Borkar, Jaydeep and Choquette-Choo, Christopher A. and Fuehne, Jacob Ray and Biderman, Stella and Ke, Tracy and Lee, Katherine and Saphra, Naomi},
+  author    = {Prashanth, USVSN Sai and Deng, Alvin and O'Brien, Kyle and S, Jyothir and Khan, Mohammad Aflah and Borkar, Jaydeep and Choquette-Choo, Christopher A. and Fuehne, Jacob Ray and Biderman, Stella and Ke, Tracy and Lee, Katherine and Saphra, Naomi},
   booktitle = {International Conference on Learning Representations (ICLR)},
   year      = {2025},
   eprint    = {2406.17746},
@@ -129,7 +127,7 @@
 }
 
 % ---------------------------------------------------------------- contamination across languages
-@inproceedings{yao2024crosslingual, % [m]
+@inproceedings{yao2024crosslingual, % [v]
   title     = {Data Contamination Can Cross Language Barriers},
   author    = {Yao, Feng and Zhuang, Yufan and Sun, Zihao and Xu, Sunan and Kumar, Animesh and Shang, Jingbo},
   booktitle = {Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
@@ -138,14 +136,14 @@
   archivePrefix = {arXiv}
 }
 
-@article{abbas2026arabic, % [m] authors to check
+@article{abbas2026arabic, % [v]
   title   = {Obscuring Data Contamination Through Translation: Evidence from {Arabic} Corpora},
-  author  = {Abbas and others},
+  author  = {Abbas, Chaymaa and Shammaa, Nour and Awad, Mariette},
   journal = {arXiv preprint arXiv:2601.14994},
   year    = {2026}
 }
 
-@article{ahuja2024multilingual, % [m]
+@article{ahuja2024multilingual, % [v]
   title   = {Contamination Report for Multilingual Benchmarks},
   author  = {Ahuja, Sanchit and Gumma, Varun and Sitaram, Sunayana},
   journal = {arXiv preprint arXiv:2410.16186},
@@ -153,59 +151,63 @@
 }
 
 % ---------------------------------------------------------------- Russian LLMs
-@inproceedings{fenogenova2024mera, % [m]
+@inproceedings{fenogenova2024mera, % [v] arXiv comment: ACL 2024 main
   title     = {{MERA}: A Comprehensive {LLM} Evaluation in {Russian}},
-  author    = {Fenogenova, Alena and others},
+  author    = {Fenogenova, Alena and Chervyakov, Artem and Martynov, Nikita and Kozlova, Anastasia and Tikhonova, Maria and Akhmetgareeva, Albina and Emelyanov, Anton and Shevelev, Denis and others},
   booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)},
   year      = {2024},
   eprint    = {2401.04531},
   archivePrefix = {arXiv}
 }
 
-@article{nikolich2024vikhr, % [m]
-  title   = {Vikhr: Constructing a State-of-the-art Bilingual Open-Source Instruction-Following Large Language Model for {Russian}},
+@article{nikolich2024vikhr, % [v] arXiv v8 title
+  title   = {Vikhr: The Family of Open-Source Instruction-Tuned Large Language Models for {Russian}},
   author  = {Nikolich, Aleksandr and Korolev, Konstantin and Bratchikov, Sergei and Kiselev, Igor and Shelmanov, Artem},
   journal = {arXiv preprint arXiv:2405.13929},
   year    = {2024}
 }
 
-@article{tikhomirov2024ruadapt, % [m]
+@article{tikhomirov2024ruadapt, % [v] arXiv; published in the Journal of Language and Education (volume and pages to add)
   title   = {Facilitating Large Language Model {Russian} Adaptation with Learned Embedding Propagation},
   author  = {Tikhomirov, Mikhail and Chernyshev, Daniil},
-  journal = {arXiv preprint arXiv:2412.21140},
-  year    = {2024}
+  journal = {Journal of Language and Education},
+  year    = {2024},
+  eprint  = {2412.21140},
+  archivePrefix = {arXiv}
 }
 
-@article{gigachat2025, % [m] author list to check
-  title   = {{GigaChat} Family: Efficient {Russian} Language Modeling Through Mixture of Experts Architecture},
-  author  = {{GigaChat Team}},
-  journal = {arXiv preprint arXiv:2506.09440},
-  year    = {2025}
+@inproceedings{gigachat2025, % [v] arXiv comment: ACL 2025 System Demonstrations
+  title     = {{GigaChat} Family: Efficient {Russian} Language Modeling Through Mixture of Experts Architecture},
+  author    = {{GigaChat team} and Valentin, Mamedov and Kosarev, Evgenii and Leleytner, Gregory and Shchuckin, Ilya and Berezovskiy, Valeriy and Smirnov, Daniil and Kozlov, Dmitry and others},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics: System Demonstrations},
+  year      = {2025},
+  eprint    = {2506.09440},
+  archivePrefix = {arXiv}
 }
 
-@article{tpro2025, % [m] title and authors to check
-  title   = {{T-pro} 2.0 technical report},
-  author  = {{T-Tech}},
+@article{tpro2025, % [v]
+  title   = {{T-pro} 2.0: An Efficient {Russian} Hybrid-Reasoning Model and Playground},
+  author  = {Stoianov, Dmitrii and Taranets, Danil and Tsymboi, Olga and Latypov, Ramil and Dautov, Almaz and Kruglikov, Vladislav and Surkov, Nikita and Abramov, German and others},
   journal = {arXiv preprint arXiv:2512.10430},
   year    = {2025}
 }
 
 % ---------------------------------------------------------------- models and tools
-@article{qwen2024qwen25, % [m]
+@article{qwen2024qwen25, % [v]
   title   = {{Qwen2.5} Technical Report},
-  author  = {{Qwen Team}},
+  author  = {{Qwen Team} and Yang, An and Yang, Baosong and Zhang, Beichen and Hui, Binyuan and Zheng, Bo and Yu, Bowen and others},
   journal = {arXiv preprint arXiv:2412.15115},
   year    = {2024}
 }
 
-@article{grattafiori2024llama3, % [m]
+@article{grattafiori2024llama3, % [v]
   title   = {The {Llama} 3 Herd of Models},
   author  = {Grattafiori, Aaron and others},
   journal = {arXiv preprint arXiv:2407.21783},
   year    = {2024}
 }
 
-@inproceedings{groeneveld2024olmo, % [m]
+@inproceedings{groeneveld2024olmo, % [v]
   title     = {{OLMo}: Accelerating the Science of Language Models},
   author    = {Groeneveld, Dirk and others},
   booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)},
@@ -214,7 +216,7 @@
   archivePrefix = {arXiv}
 }
 
-@inproceedings{dettmers2023qlora, % [m]
+@inproceedings{dettmers2023qlora, % [v]
   title     = {{QLoRA}: Efficient Finetuning of Quantized {LLMs}},
   author    = {Dettmers, Tim and Pagnoni, Artidoro and Holtzman, Ari and Zettlemoyer, Luke},
   booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
