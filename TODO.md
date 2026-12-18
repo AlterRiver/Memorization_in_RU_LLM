@@ -373,27 +373,40 @@ session itself is `notebooks/session.json`.
       became a bootstrap for `src/session_driver.py`. Outputs now go to
       `/kaggle/working/<session_id>`, with the checkout outside it. The
       notebook is re-imported once more.
-- [ ] **Session G1b** (`notebooks/session.json`, 2026-12-18): GigaChat base
-      and instruct, one per card, two runs each:
-      1. `exposure_2` subset: iris row; feature on mkb10_v2, okved2, oksm.
-      2. `exposure_1` subset: iris, mkb10_v2 and cardio_train, header and
-         row.
+- [x] **GigaChat scope decided by the author (2026-12-18): core.**
+      → `amendments/AMENDMENT_10_GIGACHAT_SCOPE.md`, committed before any
+      valid GigaChat data. What it fixes:
+      - the session ceiling is now 11 h conservative, with
+        `--finish-by-hours 11.5`: a cell starts only if its price ends in
+        time;
+      - `ru_probe` runs on base only; instruct joins on any `AMENDMENT_1`
+        file where base is not negative;
+      - the cells that separate no model are not run;
+      - an exploratory prediction (§4): ОКВЭД 2 ≥ 14/250 and МКБ-10 far bin
+        ≥ 4/121 for at least one member.
+- [ ] **Session G1b** (`notebooks/session.json`): GigaChat base and instruct,
+      one per card, two runs each, about 11.0 h for the later card:
+      1. `exposure_2`: iris row; feature on mkb10_v2, okved2, oksm, okpdtr.
+      2. `exposure_1`: iris, mkb10_v2 and cardio_train, header and row.
 
-      These are the cells that separate YandexGPT from every other model
-      (МКБ-10 far bin, ОКВЭД 2 names from codes). The later card is 9.6 h
-      conservative. After it:
+      After it:
       - regenerate the joint H2e family, `prefix_baseline`,
-        `sequence_recall` and `classifier_diagnostics` with GigaChat;
+        `sequence_recall` (far bin) and `classifier_diagnostics`;
+      - evaluate `AMENDMENT_10` §4;
       - add a part to `RESULTS_EXPOSURE.md`;
-      - add the instruct name to `family_holm.ADAPTED_MARKERS` if needed.
-- [ ] **Author decides the GigaChat scope**, recorded in an amendment
-      before the G1b data are read:
-      - core: G2 = `probe` + the remaining `exposure_2` feature cells, then
-        `ru_probe` on base only or not at all;
-      - full: about six more sessions.
+      - commit the results into `results/` (the G3 `exposure_2` run resumes
+        from them).
+- [ ] **G2**: GigaChat base `ru_probe`, in two subsets on the two cards:
+      - iris header and row, plus hflabs_city and govdomains (9.3 h);
+      - iris row, plus mos_zemelnye_uchastki and trudvsem (8.1 h).
+- [ ] **G3**:
+      - base `ru_probe`: iris row and mos_torgovye_obekty (4.2 h);
+      - `probe` on both members (3.9 h each);
+      - `exposure_2` feature on cardio_train and telecom_churn, both
+        members (2.7 h each).
 
-      `ru_probe` is 21 h per model. The cells left out (okved2 row, alice,
-      metro, rows of the four `exposure_2` files) separate no model so far.
+      Then the H2 family with GigaChat. If base is not negative on an
+      `AMENDMENT_1` file, instruct runs that file (`AMENDMENT_10` §3).
 - [ ] **D1**: H4a, chat prompting in Russian on the Nemo pair against the chat-EN
       probe runs of 2026-08-24/27; check the H4 implementation against §6 of
       the preregistration first. Exploratory in the same session: the Nemo
@@ -505,11 +518,61 @@ session itself is `notebooks/session.json`.
 
 ## Block F — writing and release
 
-- [ ] Rerun the novelty protocol (plan §5 requires it within a week of submission).
-- [ ] Limitations: retired checkpoints, sample sizes, licence gaps on two datasets,
-      the Titanic mirror caveat, the statistical-format finding.
-- [ ] One command from a clean clone reproduces every number.
-- [ ] Reproducibility statement, negative results included.
+**Status of the paper (2026-12-18).** The analysis is almost complete. The
+text is not.
+- `paper.md` has one section in prose (§3.x, dataset formats); every other
+  section is a bracketed outline.
+- Six results documents hold everything a paper needs, at lab-notebook
+  length (about 3,400 lines), session by session.
+- No figures exist, and there is no one-command reproduction script.
+
+Analysed and documented (→ the source of each section):
+- [x] Reproduction of Bordt et al. (`RESULTS_GATE.md`).
+- [x] Table 4 from the authors' raw data, and the statistical-format
+      finding (`RESULTS_TABLE4.md`; already in `paper.md` §3.x).
+- [x] The adapted pipeline's gate (`RESULTS_GATE.md` §6).
+- [x] The prompting probe, completion against chat
+      (`RESULTS_PROMPTING_PROBE.md`).
+- [x] The 12B diagnostic (`RESULTS_12B_DIAGNOSTIC.md`).
+- [x] H1 and H1b on three pairs, OLMo against Table 3, the Llama control
+      (`RESULTS_CANON.md`).
+- [x] H2 on the `AMENDMENT_1` files, eight models, with the fresh control at
+      zero (`RESULTS_EXPOSURE.md` Parts X, XIV).
+- [x] H2e on the nine exposure tables, eight models, and the from-scratch
+      vs adapted contrast (Parts I–VI, XII–XIII, §70).
+- [x] The predictions of `AMENDMENT_9` §2 checked (Part III §5), the
+      instrument corrections (near-duplicate rule, feature floor, delimiter).
+
+Still to obtain before the final text:
+- [ ] GigaChat: G1b, G2, G3 (`AMENDMENT_10`).
+- [ ] E3: withdraw by amendment, or collect the twin (author's decision);
+      record H3 as not run under its precondition.
+- [ ] D1 (H4a) or its withdrawal (author's decision).
+- [ ] E2 corpus-composition table, verified personally (delegated
+      2026-09-09).
+- [ ] E1: fix the fragment rule and report the covariate as a limitation
+      (prediction 4 not supported in its written form).
+
+Writing, in order. The first four do not depend on GigaChat and can start
+now.
+- [ ] One script that regenerates every number and table of the paper from
+      `results/` (the analysis scripts exist; nothing calls them together).
+- [ ] Methods and Experiments: tests, adaptation, protocols, models with
+      revisions, datasets in three groups, scoring rules (`AMENDMENT_7`),
+      floors.
+- [ ] Results I: the reproduction, Table 4, the canon (H1/H1b), the
+      prompting probe.
+- [ ] Related work from `NOVELTY_CHECK.md`; Introduction.
+- [ ] Results II: H2 and H2e with GigaChat; the lineage table (from scratch
+      vs adapted vs Western); figures for exposure and the far bin.
+- [ ] Discussion, Limitations, Conclusion, Abstract.
+- [ ] Rerun the novelty protocol (plan §5 requires it within a week of
+      submission).
+- [ ] Limitations: retired checkpoints, sample sizes, licence gaps on two
+      datasets, the Titanic mirror caveat, the statistical-format finding.
+- [ ] Reproducibility statement, negative results included. The README's
+      "≥3 seeds" line is stale: seeds apply to H3's few-shot selection
+      (`AMENDMENT_4`).
 - [ ] arXiv endorsement — start early, it is not same-day (plan §4).
 
 ---

@@ -2,16 +2,17 @@
   "_what": "The runs this GPU session performs. The notebook reads this file from the repository checkout, so the experiment is defined in version control rather than in a notebook copy.",
   "_rule": "To change what runs: edit this file, commit, push. The notebook needs no changes.",
   "session_id": "2026-12-18-block-C-G1b-gigachat-classifiers",
-  "purpose": "Session G1b: GigaChat-20B-A3B base and instruct again, after G1 measured a model with uninitialised rotary frequencies (results/void/G1_rotary_uninitialised/README.md, LOG.md 2026-12-18). The loader now recomputes them and checks them against the formula, and the preflight reloads its miniature through from_pretrained, the path that hid the fault. G1 also measured GigaChat's speed, about 0.21 s per generated token (three times Mistral-Nemo), so exposure_1 and exposure_2 price at 19.6 and 17.4 h per model and are split (AMENDMENT_9 §7). This session takes the cells that separated YandexGPT from all six other models (reports/RESULTS_EXPOSURE.md §69-70): ОКВЭД 2 names from codes (feature completion, 28-32/250 against 3-12) and the МКБ-10 rows, whose far bin is 18/121 against 0-3. Together they decide whether holding Russian classifiers as text is a property of training from scratch on Russian or of one model. Each card runs one model: first exposure_2 (iris row anchor; feature completion on mkb10_v2, okved2, oksm), then exposure_1 (iris header and row; header and row on mkb10_v2 and cardio_train). The okved2 row cell (6.7 h per model) is left out: it is positive for all eight models and does not separate them. Conservative prices with src/price_plan.py (gigachat-moe family, prompts from the YandexGPT logs): 4.4 h and 4.0 h, plus two downloads with float16 copies at about 0.3 h each, and up to 0.25 h of waiting for the other card's copy before each: 9.6 h for the later card. Guards: no cell starts after 10 h of session; the exposure_1 runs do not start after 7 h; a run stops after the iris row if under half of its answers are CSV rows, and then the driver starts no further run of that model. The cells left out are completed later by the same commands with --resume and without --only-cells.",
+  "purpose": "Session G1b (scope: amendments/AMENDMENT_10_GIGACHAT_SCOPE.md): GigaChat-20B-A3B base and instruct again, after G1 measured a model with uninitialised rotary frequencies (results/void/G1_rotary_uninitialised/README.md). The loader now recomputes them and checks them against the formula, and the preflight reloads its miniature through from_pretrained, the path that hid the fault. The cells are those that separated YandexGPT from all six other models (reports/RESULTS_EXPOSURE.md §69-70): ОКВЭД 2 names from codes (28-32/250 against 3-12) and the МКБ-10 rows, whose far bin is 18/121 against 0-3. AMENDMENT_10 §4 states before this run what GigaChat must show for that to be a property of training from scratch on Russian rather than of one model. Each card runs one model: first exposure_2 (iris row anchor; feature completion on mkb10_v2, okved2, oksm, okpdtr), then exposure_1 (iris header and row; header and row on mkb10_v2 and cardio_train). Conservative prices with src/price_plan.py (gigachat-moe family, 0.21 s per token as measured in G1): 5.8 h and 4.0 h, plus two downloads with float16 copies at about 0.3 h each and up to 0.25 h of waiting for the other card's copy before each: about 11.0 h for the later card, under the 11 h ceiling of AMENDMENT_10 §2. Guards: a cell starts only if its conservative price ends before 11.5 h of session (the host stops at 12); no cell starts after 10.5 h; the exposure_1 runs do not start after 8 h; a run stops after the iris row if under half of its answers are CSV rows, and then the driver starts no further run of that model. Cells not started are completed later by the same commands with --resume.",
   "dataset_group": "canon,ru_exposure",
   "datasets": [
     "iris",
     "mkb10_v2",
     "okved2",
     "oksm",
+    "okpdtr",
     "cardio_train"
   ],
-  "attached_input": "The Kaggle dataset with the nine ru_exposure CSVs, as in G1 (the four this session uses are hash-checked before any weights load). Two Kaggle secrets: GITHUB_TOKEN (the repository is private; a fine-grained token with read-only access to its contents) and HF_TOKEN (each of the four runs downloads 82.4 GB). The notebook has to be imported once more: it now clones the repository outside /kaggle/working and copies the session's results into /kaggle/working/<session_id>, the only folder to download.",
+  "attached_input": "The Kaggle dataset with the nine ru_exposure CSVs, as in G1 (the five this session uses are hash-checked before any weights load). Two Kaggle secrets: GITHUB_TOKEN (the repository is private; a fine-grained token with read-only access to its contents) and HF_TOKEN (each of the four runs downloads 82.4 GB). The notebook has to be imported once more: it now clones the repository outside /kaggle/working and copies the session's results into /kaggle/working/<session_id>, the only folder to download.",
   "variant": "raw",
   "prompt_language": "en",
   "load_in_4bit": true,
@@ -30,6 +31,7 @@
       "--convert-fp16",
       "--stop-after-hours",
       "--start-before-hours",
+      "--finish-by-hours",
       "--stop-if-malformed"
     ],
     "plans": [
@@ -41,22 +43,22 @@
   "runs": [
     {
       "model": "ai-sage/GigaChat-20B-A3B-base",
-      "extra": "--plan exposure_2 --only-cells iris.csv:row,mkb10_v2.csv:feature,okved2.csv:feature,oksm.csv:feature --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10 --stop-if-malformed --resume",
-      "why": "ОКВЭД 2 names from codes on the pretrained model, with МКБ-10 and ОКСМ beside it and the iris anchor; 4.4 h conservative. Converts first; the other card waits for the copy"
+      "extra": "--plan exposure_2 --only-cells iris.csv:row,mkb10_v2.csv:feature,okved2.csv:feature,oksm.csv:feature,okpdtr.csv:feature --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume",
+      "why": "ОКВЭД 2 names from codes on the pretrained model, with МКБ-10, ОКСМ and ОКПДТР beside it and the iris anchor; 5.8 h conservative. Converts first; the other card waits for the copy"
     },
     {
       "model": "ai-sage/GigaChat-20B-A3B-instruct",
-      "extra": "--plan exposure_2 --only-cells iris.csv:row,mkb10_v2.csv:feature,okved2.csv:feature,oksm.csv:feature --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10 --stop-if-malformed --resume",
+      "extra": "--plan exposure_2 --only-cells iris.csv:row,mkb10_v2.csv:feature,okved2.csv:feature,oksm.csv:feature,okpdtr.csv:feature --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume",
       "why": "the same cells, same seed, on the other card: the instruct side of the pair, as for YandexGPT"
     },
     {
       "model": "ai-sage/GigaChat-20B-A3B-base",
-      "extra": "--plan exposure_1 --only-cells iris.csv:header,iris.csv:row,mkb10_v2.csv:header,mkb10_v2.csv:row,cardio_train.csv:header,cardio_train.csv:row --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10 --stop-if-malformed --resume --start-before-hours 7",
+      "extra": "--plan exposure_1 --only-cells iris.csv:header,iris.csv:row,mkb10_v2.csv:header,mkb10_v2.csv:row,cardio_train.csv:header,cardio_train.csv:row --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume --start-before-hours 8",
       "why": "the МКБ-10 rows (the far bin) and the cardio anchor on the pretrained model; 4.0 h conservative. Converts again: the first copy was deleted once the model was on its card"
     },
     {
       "model": "ai-sage/GigaChat-20B-A3B-instruct",
-      "extra": "--plan exposure_1 --only-cells iris.csv:header,iris.csv:row,mkb10_v2.csv:header,mkb10_v2.csv:row,cardio_train.csv:header,cardio_train.csv:row --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10 --stop-if-malformed --resume --start-before-hours 7",
+      "extra": "--plan exposure_1 --only-cells iris.csv:header,iris.csv:row,mkb10_v2.csv:header,mkb10_v2.csv:row,cardio_train.csv:header,cardio_train.csv:row --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume --start-before-hours 8",
       "why": "the same for the instruct model; whichever card is free first takes it"
     }
   ]

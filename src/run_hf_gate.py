@@ -246,6 +246,29 @@ def instrument_check(csv_path, seed=42, num_queries=10):
     return checks
 
 
+def cell_pricer(model, tokenizer):
+    """Seconds a cell may take by the planning figure of src/price_plan.py, or None.
+
+    The same bound every session is planned with (`--validate` replays every run
+    against it; none has exceeded it), computed here from the frozen CSV and this
+    model's own tokenizer. Without a tokenizer (a mock) there is nothing to price.
+    """
+    if tokenizer is None:
+        print("[session] --finish-by-hours: no tokenizer (mock run), cells are not priced")
+        return None
+    from price_plan import COST, FAMILY, SAFETY, UNMEASURED, per_query, shapes
+    cost = COST[FAMILY.get(model, UNMEASURED)]
+
+    def price(csv_name, test, queries):
+        try:
+            n_in, n_out = shapes(csv_name, test, tokenizer)
+        except Exception as e:  # noqa: BLE001 — a missing price must not stop a measurement
+            print(f"[session] could not price {csv_name} {test}: {type(e).__name__}: {e}")
+            return None
+        return SAFETY * queries * per_query(cost, n_in, n_out)
+    return price
+
+
 def load_finished_cells(out_dir, signature):
     """Cells already measured by an earlier run of this exact configuration.
 
@@ -421,6 +444,11 @@ def main():
     ap.add_argument("--start-before-hours", type=float, default=None,
                     help="do not start this run at all if the session has already run "
                          "this long: for runs queued as a fallback behind uncertain ones")
+    ap.add_argument("--finish-by-hours", type=float, default=None,
+                    help="start a cell only if its conservative price (src/price_plan.py: "
+                         "this model's cost family, its own tokenizer, every answer at its "
+                         "budget, x SAFETY) ends before this hour of the session; a long "
+                         "cell is skipped and listed rather than cut off by the host's limit")
     ap.add_argument("--stop-if-malformed", action="store_true",
                     help="start no new cell once iris row completion has come back "
                          "under the FAIL_ADAPTER share of well-formed answers: for a "
@@ -438,9 +466,12 @@ def main():
         return 0
     deadline = (session_start + args.stop_after_hours * 3600
                 if args.stop_after_hours is not None else None)
+    finish_by = (session_start + args.finish_by_hours * 3600
+                 if args.finish_by_hours is not None else None)
     session_clock = {"source": clock_source, "hours_at_start": round(elapsed, 3),
                      "stop_after_hours": args.stop_after_hours,
-                     "start_before_hours": args.start_before_hours}
+                     "start_before_hours": args.start_before_hours,
+                     "finish_by_hours": args.finish_by_hours}
 
     tabmem.config.print_prompts = False
     tabmem.config.print_responses = False
@@ -641,10 +672,16 @@ def main():
     print(f"\n[run] plan '{args.plan}', variant '{args.variant}', prompts "
           f"'{args.language}', {len(plan)} cells")
     not_started, stop_reasons, halted = [], set(), None
+    price = cell_pricer(args.model, getattr(llm, "tokenizer", None)) if finish_by else None
     for csv_name, test, num_queries in plan:
         if (test, csv_name) not in done:
             stop = halted or (f"the session has run {args.stop_after_hours} h"
                               if deadline is not None and time.time() > deadline else None)
+            if not stop and price is not None:
+                seconds = price(csv_name, test, num_queries)
+                if seconds is not None and time.time() + seconds > finish_by:
+                    stop = (f"its conservative price, {seconds / 60:.0f} min, would end after "
+                            f"{args.finish_by_hours} h of the session")
             if stop:
                 not_started.append(f"{csv_name}:{test}")
                 stop_reasons.add(stop)
