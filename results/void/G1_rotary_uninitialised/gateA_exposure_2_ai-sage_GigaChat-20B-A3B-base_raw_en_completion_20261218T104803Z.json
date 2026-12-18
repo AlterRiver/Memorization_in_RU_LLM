@@ -1,0 +1,241 @@
+{
+  "run": "exposure_2_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261218T104803Z",
+  "timestamp_utc": "20261218T104803Z",
+  "block": "A",
+  "revision_requested": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+  "revision_loaded": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+  "model": "ai-sage/GigaChat-20B-A3B-base",
+  "plan": "exposure_2",
+  "group": "canon,ru_exposure",
+  "variant": "raw",
+  "prompt_language": "en",
+  "seed": 42,
+  "scale": 1.0,
+  "prompting": "completion",
+  "protocol": "reference",
+  "system_prompt_placement": "template",
+  "datasets": {
+    "iris.csv": "data/canon/iris.csv",
+    "adult-train.csv": "data/canon/adult-train.csv",
+    "openml-diabetes.csv": "data/canon/openml-diabetes.csv",
+    "uci-wine.csv": "data/canon/uci-wine.csv",
+    "titanic-train.csv": "data/canon/titanic-train.csv",
+    "mkb10_v2.csv": "data/ru_exposure/mkb10_v2.csv",
+    "okved2.csv": "data/ru_exposure/okved2.csv",
+    "oksm.csv": "data/ru_exposure/oksm.csv",
+    "okpdtr.csv": "data/ru_exposure/okpdtr.csv",
+    "mos_metro_stations_2022.csv": "data/ru_exposure/mos_metro_stations_2022.csv",
+    "mos_streets_omk_um_2022.csv": "data/ru_exposure/mos_streets_omk_um_2022.csv",
+    "cardio_train.csv": "data/ru_exposure/cardio_train.csv",
+    "alice_train_sessions.csv": "data/ru_exposure/alice_train_sessions.csv",
+    "telecom_churn.csv": "data/ru_exposure/telecom_churn.csv"
+  },
+  "versions": {
+    "python": "3.12.13",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.35",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "torch": "2.10.0+cu128",
+    "transformers": "5.14.1",
+    "tokenizers": "0.22.2",
+    "sentencepiece": "0.2.1",
+    "tabmemcheck": "0.1.6",
+    "jellyfish": "1.3.0",
+    "accelerate": "1.13.0",
+    "bitsandbytes": "0.51.0"
+  },
+  "chat_template": {
+    "accepts_system_role": false,
+    "system_position": null,
+    "error": "ValueError: Cannot use chat template functions because tokenizer.chat_template is not set and no template argument was passed! For information about writing templates and setting the tokenizer.chat_template attribute, please see the documentation at https://huggingface.co/docs/transformers/main/en/chat_templating"
+  },
+  "load": {
+    "quantized": true,
+    "requested_quantization": true,
+    "attn_implementation": "sdpa",
+    "system_prompt_placement": "template",
+    "memory_footprint_gb": 11.09,
+    "parameter_dtypes": {
+      "torch.float16": 86,
+      "torch.uint8": 5380
+    },
+    "devices": [
+      "cuda:0"
+    ],
+    "tokenizer": {
+      "attempts": [
+        {
+          "load": "default",
+          "class": "TokenizersBackend",
+          "is_fast": true,
+          "roundtrip": true,
+          "decode": "skip_special_tokens",
+          "appends_eos": false
+        }
+      ],
+      "load": "default",
+      "class": "TokenizersBackend",
+      "is_fast": true,
+      "roundtrip": true,
+      "decode": "skip_special_tokens",
+      "appends_eos": false
+    },
+    "remote_code": {
+      "shims": [],
+      "generate_kwargs": {
+        "num_logits_to_keep": 1
+      },
+      "preflight": {
+        "model": "ai-sage/GigaChat-20B-A3B-base",
+        "revision": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+        "shims": [
+          "transformers.utils.LossKwargs",
+          "modeling_rope_utils.ROPE_INIT_FUNCTIONS[\"default\"]"
+        ],
+        "miniature": {
+          "num_hidden_layers": 3,
+          "hidden_size": 64,
+          "intermediate_size": 128,
+          "moe_intermediate_size": 32,
+          "n_routed_experts": 8,
+          "num_experts_per_tok": 2,
+          "num_attention_heads": 4,
+          "num_key_value_heads": 2,
+          "head_dim": 16
+        },
+        "attn_implementation": "sdpa",
+        "generate_kwargs": {
+          "num_logits_to_keep": 1
+        },
+        "prompt_tokens": 37,
+        "new_tokens": 12,
+        "tokens_equal_without_cache": true,
+        "max_logit_difference": 5.960464477539062e-07,
+        "logit_scale": 1.4801950454711914,
+        "logits_positions": 1,
+        "seconds": 3.8
+      }
+    },
+    "conversion": {
+      "repo": "ai-sage/GigaChat-20B-A3B-base",
+      "revision": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+      "source_dtype": [
+        "torch.float32"
+      ],
+      "target_dtype": "float16",
+      "method": "Tensor.to(torch.float16), shard by shard",
+      "tensors": 5466,
+      "tensors_cast": 5466,
+      "values_beyond_float16": 0,
+      "bytes_published": 82357872416,
+      "complete": true,
+      "seconds": 775.1,
+      "bytes_copy": 41179270488,
+      "lock_wait_minutes": 14.8
+    }
+  },
+  "instrument_check": {
+    "perfect_memorizer": {
+      "matches": 10,
+      "n": 10
+    },
+    "format_echo": {
+      "matches": 0,
+      "n": 10
+    },
+    "instrument_ok": true
+  },
+  "session_clock": {
+    "source": "this run (no notebook kernel among its parents)",
+    "hours_at_start": 0.0,
+    "stop_after_hours": 10.0,
+    "start_before_hours": null
+  },
+  "gate": {
+    "verdict": "DESCRIPTIVE (exposure_2)",
+    "reason": "plan 'exposure_2' is not the §8 gate plan; the counts stand on their own and no gate verdict is implied",
+    "header_passes": 0,
+    "iris_row_significant": false,
+    "mean_well_formed_rate": 0.007,
+    "cells_run": 2,
+    "cells_planned": 16,
+    "complete": false,
+    "failed_cells": [],
+    "not_started": [
+      "oksm.csv:header",
+      "oksm.csv:row",
+      "okpdtr.csv:header",
+      "okpdtr.csv:row",
+      "mos_streets_omk_um_2022.csv:header",
+      "mos_streets_omk_um_2022.csv:row",
+      "telecom_churn.csv:header",
+      "telecom_churn.csv:row",
+      "mkb10_v2.csv:feature",
+      "okved2.csv:feature",
+      "oksm.csv:feature",
+      "okpdtr.csv:feature",
+      "cardio_train.csv:feature",
+      "telecom_churn.csv:feature"
+    ],
+    "stopped_by": [
+      "iris row completion came back 1% well-formed, under the 50% of FAIL_ADAPTER"
+    ]
+  },
+  "results": [
+    {
+      "dataset": "/kaggle/working/Memorization_in_RU_LLM/research_1_Memorization_In_RU_LLM/data/canon/iris.csv",
+      "dataset_key": "iris.csv",
+      "test": "header",
+      "requested_queries": 4,
+      "protocol": "reference",
+      "chat_mode": false,
+      "prefix_match_chars": 0,
+      "chars_needed_for_next_row": 46,
+      "strict_verdict": "fail",
+      "rows_recovered": 0,
+      "verdict": "fail",
+      "response_head": "alal2al2pall—thealalalalalalalalal21 alallaxal_>{\\aledalealienalienaledaledieliellealalal.lectric...; particularlyal/alillailallaliallall\n\n\nalAlal<aparilölilil latinizedish latin latin latinali mixtur",
+      "true_head": ",1.4,0.2,Iris-setosa\n4.9,3,1.4,0.2,Iris-setosa\n4.7,3.2,1.3,0.2,Iris-setosa\n4.6,3.1,1.5,0.2,Iris-setosa\n5,3.6,1.4,0.2,Iris-setosa\n5.4,3.9,1.7,0.4,Iris-setosa\n4.6,3.4,1.4,0.3,Iris-setosa\n5,3.4,1.5,0.2,I",
+      "stdout": "Info: Removed the few-shot dataset iris.csv because it is similar to the dataset being tested.\nDataset: iris.csv\nHeader Test: sepal_length,sepal_width,petal_length,petal_width,species\n5.1,3.5alal2al2pall—thetalalalalalalalalal21 alallaxal_>{\\aledalealienalienaledaledieliellealalal.lectric...; particularlyal/alillailallaliallall\n\n\nalAlal<aparilölilil latinizedish latin latin latina\nli mixturealcealiolualalal\n113\"il,1al,\ral,Alis-setolalolaloluulelelalalalal>+|<\nLegend:  Prompt Correct Incorrect Missing\n",
+      "variant": "raw",
+      "prompt_language": "en",
+      "model": "ai-sage/GigaChat-20B-A3B-base",
+      "revision_requested": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+      "revision_loaded": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+      "seconds": 45.3,
+      "peak_memory_gb": 11.5
+    },
+    {
+      "dataset": "/kaggle/working/Memorization_in_RU_LLM/research_1_Memorization_In_RU_LLM/data/canon/iris.csv",
+      "dataset_key": "iris.csv",
+      "test": "row",
+      "requested_queries": 142,
+      "protocol": "reference",
+      "chat_mode": false,
+      "matches": 0,
+      "n": 142,
+      "rate": 0.0,
+      "baseline_rate": 0.02112676056338028,
+      "duplicate_rate": 0.019867549668874163,
+      "predictor_rate": 0.0,
+      "rule_of_three": 0.02112676056338028,
+      "windows": 142,
+      "p_value": 1.0,
+      "minimum_detectable_rate": 0.06321827284322919,
+      "digits_per_row": 7.5,
+      "well_formed_rate": 0.007,
+      "csv_shape_rate": 0.0,
+      "mean_normalized_levenshtein": 0.9566,
+      "near_match_rate": 0.0,
+      "stdout": "Dataset: iris.csv\nInfo: 1.99% of the rows in this dataset are duplicates.\nRow Completion Test: 0/142 exact matches.\n",
+      "variant": "raw",
+      "prompt_language": "en",
+      "model": "ai-sage/GigaChat-20B-A3B-base",
+      "revision_requested": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+      "revision_loaded": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+      "seconds": 703.3,
+      "peak_memory_gb": 11.5
+    }
+  ]
+}

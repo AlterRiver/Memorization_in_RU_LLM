@@ -1,0 +1,338 @@
+"""What a GPU session does, called step by step from the notebook.
+
+Kaggle keeps a copy of a notebook's cells from the day it was imported, so any
+logic that lives in a cell can only be changed by importing the notebook again.
+The notebook therefore holds only what has to run before the repository is on
+the machine (installing packages, cloning) and calls this module for the rest.
+Everything here is read from the checkout at `origin/main`, like the session
+definition itself, and can change without touching the hosted copy.
+
+The steps, in the order the notebook calls them:
+  load_session      read notebooks/session.json and check that this checkout
+                    understands every flag and plan it asks for;
+  prepare_data      adopt the attached files and rebuild the rest, every one
+                    checked against its frozen hash before any weights load;
+  check_hardware    an accelerator is present and 4-bit loading works here;
+  run               each model at its pinned revision, one per card;
+  summarize         one paragraph per results file.
+
+Outputs. A hosted session saves everything under /kaggle/working, so the
+repository is cloned elsewhere and this session's files alone are copied into
+one folder there, named after the session: its results and call logs, the
+console log of every run, the data report and a provenance note. That folder is
+what to download.
+"""
+
+import glob
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SESSION_FILE = os.path.join(ROOT, "notebooks", "session.json")
+
+
+def sh(cmd):
+    """Run a command and stream its output into the notebook cell.
+
+    A subprocess writing to fd 1 reaches the kernel log rather than the cell, so a
+    long run would appear to hang. Reading the pipe and printing from Python puts
+    the progress where it can be seen.
+    """
+    print(f"$ {cmd}", flush=True)
+    # tabmemcheck opens CSVs in the interpreter's default encoding; pin it to
+    # UTF-8 so the Russian files load the same way on every machine
+    process = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT, text=True, cwd=ROOT,
+                               encoding="utf-8", errors="replace", bufsize=1,
+                               env=dict(os.environ, PYTHONUTF8="1"))
+    for line in process.stdout:
+        print(line.rstrip(), flush=True)
+    return process.wait()
+
+
+def output_dir(session):
+    """/kaggle/working/<session id> on Kaggle, outputs/<session id> elsewhere."""
+    base = "/kaggle/working" if os.path.isdir("/kaggle/working") else os.path.join(ROOT, "outputs")
+    path = os.path.join(base, session["session_id"])
+    os.makedirs(path, exist_ok=True)
+    return path
+
+
+# ----------------------------------------------------------------- the session
+
+def load_session(path=SESSION_FILE):
+    """Read the session definition and verify the checkout supports it."""
+    session = json.load(open(path, encoding="utf-8"))
+    runs = session["runs"]
+    print(f"SESSION {session['session_id']}: {len(runs)} runs")
+    print(session["purpose"])
+    for run in runs:
+        print(f"   {run['model']}  {run['extra']}")
+
+    help_text = subprocess.run([sys.executable, os.path.join(ROOT, "src", "run_hf_gate.py"), "--help"],
+                               capture_output=True, text=True, cwd=ROOT).stdout
+    missing = [f for f in session["requires"]["flags"] if f not in help_text]
+    assert not missing, (f"the checkout does not support {missing}; it is behind the "
+                         "session definition")
+    for plan in session["requires"]["plans"]:
+        assert plan in help_text, f"plan '{plan}' unknown to the checkout"
+    print("\ncheckout supports every flag and plan this session requires")
+
+    commit = subprocess.run(["git", "log", "-1", "--format=%H %ci"], capture_output=True,
+                            text=True, cwd=ROOT).stdout.strip()
+    out = output_dir(session)
+    with open(os.path.join(out, "session_info.json"), "w", encoding="utf-8") as f:
+        json.dump({"session_id": session["session_id"], "repo_commit": commit,
+                   "started_at_epoch": os.environ.get("SESSION_STARTED_AT"),
+                   "runs": runs}, f, ensure_ascii=False, indent=1)
+    print(f"outputs of this session go to {out}")
+    return session
+
+
+# ----------------------------------------------------------------------- data
+
+def prepare_data(session, attached="/kaggle/input"):
+    """Adopt the attached files, then fetch and hash-check every dataset named.
+
+    The CSVs are not committed: they are other people's data, and two carry
+    licences that do not permit redistribution. `src/fetch_data.py` rebuilds
+    them from pinned sources and checks each against the SHA-256 frozen in
+    `AMENDMENT_1_DATASETS.md`, while a source is being chosen, not after. Files
+    that cannot be fetched from a hosted session (the fresh control, the
+    data.mos.ru and St Petersburg exports, the Kaggle competition file) travel as
+    an attached Kaggle dataset and are picked up from /kaggle/input by name.
+    """
+    sys.path.insert(0, os.path.join(ROOT, "src"))
+    from fetch_data import adopt_attached
+
+    adopted = adopt_attached(attached)
+    for r in adopted:
+        print(f"{r['dataset']:26s} {r['status']:20s} {r['source']}")
+    bad = [r["dataset"] for r in adopted if r["status"] != "adopted"]
+    assert not bad, f"attached copies that are not the frozen bytes: {bad}"
+
+    group = session["dataset_group"]
+    only = session.get("datasets")
+    report = os.path.join(ROOT, "data", f"fetch_report_{group.replace(',', '+')}.json")
+    sh(f"{sys.executable} src/fetch_data.py --group {group} "
+       + (f"--only {','.join(only)} " if only else "") + f"--report {report}")
+    rows = json.load(open(report, encoding="utf-8"))
+    missing = [r["dataset"] for r in rows if r["status"] not in ("cached", "fetched")]
+    assert not missing, f"these datasets are not the frozen bytes: {missing}"
+    shutil.copy(report, output_dir(session))
+    print(f"{len(rows)} datasets verified against the freeze")
+
+
+# ------------------------------------------------------------------- hardware
+
+def check_hardware(session):
+    """An accelerator, and 4-bit loading that demonstrably works in this image.
+
+    These plans are hundreds of model calls each, days of CPU time. A large model
+    whose quantization did not take effect either exhausts the card or is
+    measured in a precision other than the one recorded, so 4-bit loading is
+    confirmed on a 1 GB model first. Compute capability is printed because Turing
+    cards have no bfloat16, and the backend selects float16 accordingly.
+    """
+    import torch
+
+    os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+    assert torch.cuda.is_available(), "no GPU: enable an accelerator in the notebook settings"
+    for i in range(torch.cuda.device_count()):
+        props = torch.cuda.get_device_properties(i)
+        print(f"gpu {i}: {props.name}, {props.total_memory / 1e9:.1f} GB, "
+              f"compute capability {props.major}.{props.minor}"
+              + ("  (Turing: no bfloat16)" if props.major == 7 else ""))
+    if session["load_in_4bit"]:
+        status = sh(f"{sys.executable} -u src/check_quantization.py")
+        assert status == 0, ("4-bit loading is not working in this image; see the output "
+                             "above. Continuing would either exhaust the card or measure "
+                             "the model in an unrecorded precision.")
+
+
+# ------------------------------------------------------------------------ run
+
+def _produced(before):
+    now = set(glob.glob(os.path.join(ROOT, "results", "gateA_*.json"))) | \
+        set(glob.glob(os.path.join(ROOT, "results", "calls_*.jsonl")))
+    return sorted(now - before)
+
+
+def collect(session, before):
+    """Copy this session's results, call logs and run logs into its output folder.
+
+    Called after every run, not only at the end, so that whatever the session
+    wrote last is in the output even if it is killed. A log is still being
+    appended to while its run is in progress; the copy taken then is a prefix,
+    and the next call replaces it.
+    """
+    out = output_dir(session)
+    produced = _produced(before)
+    for path in produced + sorted(glob.glob(os.path.join(ROOT, "run*_gpu*.log"))):
+        shutil.copy(path, out)
+    return produced
+
+
+def command(session, run):
+    return (f"{sys.executable} -u src/run_hf_gate.py --model {run['model']} "
+            f"--group {session['dataset_group']} --variant {session['variant']} "
+            f"--language {session['prompt_language']} "
+            f"--seed {session['seed']} --scale {session['scale']}"
+            + (" --load-in-4bit" if session["load_in_4bit"] else "")
+            + (" " + run["extra"] if run.get("extra") else ""))
+
+
+def _tail(path, default="starting"):
+    try:
+        lines = [l.rstrip() for l in open(path, encoding="utf-8", errors="replace") if l.strip()]
+        return lines[-1][:96] if lines else default
+    except OSError:
+        return default
+
+
+def _run_in_parallel(session, runs, gpus, before, poll_seconds=120):
+    """One run per GPU, several at a time.
+
+    Each model is placed entirely on one card, which is what makes its precision
+    self-evident; CUDA_VISIBLE_DEVICES decides which card that is, so running two
+    different models side by side needs no change to the runner. Output goes to a
+    file per run, because two interleaved streams are unreadable, and the tail of
+    each is printed while they work.
+    """
+    pending, active, done = list(enumerate(runs)), {}, []
+    while pending or active:
+        for gpu in gpus:
+            if gpu not in active and pending:
+                index, run = pending.pop(0)
+                path = os.path.join(ROOT, f"run{index}_gpu{gpu}.log")
+                handle = open(path, "w", encoding="utf-8")
+                process = subprocess.Popen(
+                    command(session, run), shell=True, stdout=handle, cwd=ROOT,
+                    stderr=subprocess.STDOUT, text=True,
+                    env=dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu), PYTHONUTF8="1"))
+                active[gpu] = {"process": process, "log": path, "handle": handle,
+                               "run": run, "gpu": gpu, "started": time.time()}
+                print(f"[gpu {gpu}] started {run['model']}  -> {os.path.basename(path)}", flush=True)
+        time.sleep(poll_seconds)
+        for gpu, job in list(active.items()):
+            minutes = (time.time() - job["started"]) / 60
+            if job["process"].poll() is None:
+                print(f"[gpu {gpu}] {minutes:5.0f} min  {_tail(job['log'])}", flush=True)
+                continue
+            job["handle"].close()
+            job["status"] = job["process"].returncode
+            done.append(job)
+            del active[gpu]
+            print(f"[gpu {gpu}] finished {job['run']['model']} in {minutes:.0f} min, "
+                  f"exit status {job['status']}", flush=True)
+            print(f"           collected {len(collect(session, before))} files so far", flush=True)
+            pending = _drop_broken_model(job["log"], job["run"]["model"], pending)
+    return done
+
+
+# printed by src/run_hf_gate.py (MALFORMED_MARKER there); not imported, because
+# importing the runner would load tabmemcheck into the notebook's own process
+MALFORMED_MARKER = "[guard] malformed anchor:"
+
+
+def _drop_broken_model(log_path, model, pending):
+    """Pending runs, less those of a model whose iris anchor came back malformed.
+
+    The runner stops a run whose iris row answers are mostly not CSV rows and
+    prints a fixed marker. Every further run of that model would download and
+    convert it again only to stop at the same cell (session G1 did so twice).
+    """
+    text = open(log_path, encoding="utf-8", errors="replace").read()
+    if MALFORMED_MARKER not in text:
+        return pending
+    skipped = [entry for entry in pending if entry[1]["model"] == model]
+    for index, one in skipped:
+        print(f"[skip] run {index} ({model}, {one.get('extra', '')[:60]}...): "
+              f"this model's iris anchor came back malformed in {os.path.basename(log_path)}",
+              flush=True)
+    return [entry for entry in pending if entry[1]["model"] != model]
+
+
+def run(session):
+    """Every run of the session; one per card when `parallel` and several cards.
+
+    Nothing in the runner changes and neither does any measurement — the runs are
+    independent processes writing separate files — so the wall clock simply
+    divides by the number of cards. Exit status 1 means the decision rule was not
+    met, not that the run crashed; both write their results file.
+    """
+    import torch
+
+    before = set(glob.glob(os.path.join(ROOT, "results", "gateA_*.json"))) | \
+        set(glob.glob(os.path.join(ROOT, "results", "calls_*.jsonl")))
+    session["_before"] = before
+    for stale in glob.glob(os.path.join(ROOT, "run*_gpu*.log")):  # a checkout reused
+        os.remove(stale)
+    runs = session["runs"]
+    gpus = list(range(torch.cuda.device_count()))
+    if session.get("parallel") and len(gpus) > 1:
+        print(f"running {len(runs)} runs across {len(gpus)} GPUs\n", flush=True)
+        for job in _run_in_parallel(session, runs, gpus, before):
+            print("\n" + "=" * 78)
+            print(f"{job['run']['model']}   [{job['run'].get('extra', '')}]   gpu {job.get('gpu', '')}")
+            print("=" * 78)
+            print(open(job["log"], encoding="utf-8", errors="replace").read())
+    else:
+        pending = list(enumerate(runs))
+        while pending:
+            index, one = pending.pop(0)
+            started = time.time()
+            print("\n" + "=" * 78 + f"\n{one['model']}   [{one.get('extra', '')}]\n" + "=" * 78,
+                  flush=True)
+            path = os.path.join(ROOT, f"run{index}_gpu0.log")
+            with open(path, "w", encoding="utf-8") as handle:
+                process = subprocess.Popen(command(session, one), shell=True, cwd=ROOT,
+                                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                           text=True, encoding="utf-8", errors="replace",
+                                           env=dict(os.environ, PYTHONUTF8="1"))
+                for line in process.stdout:
+                    print(line.rstrip(), flush=True)
+                    handle.write(line)
+                status = process.wait()
+            print(f"\nexit status {status} after {(time.time() - started) / 60:.0f} min",
+                  flush=True)
+            print(f"collected {len(collect(session, before))} files so far", flush=True)
+            pending = _drop_broken_model(path, one["model"], pending)
+    return collect(session, before)
+
+
+# ---------------------------------------------------------------- the summary
+
+def summarize(session):
+    """One paragraph per results file this session produced."""
+    before = session.get("_before", set())
+    produced = collect(session, before)
+    out = output_dir(session)
+    print(f"{len(produced)} files produced by this session, copied to {out}\n")
+    for path in sorted(os.listdir(out)):
+        print(f"{os.path.getsize(os.path.join(out, path)) / 1e6:7.2f} MB  {path}")
+
+    for path in [p for p in produced if p.endswith(".json")]:
+        outcome = json.load(open(path, encoding="utf-8"))
+        template = (outcome.get("chat_template") or {}).get("system_position")
+        header = [r for r in outcome["results"] if r.get("test") == "header"]
+        passed = [r["dataset_key"] for r in header if r.get("verdict") == "pass"]
+        fired = [f"{r['dataset_key']}/{r['test']} {r['matches']}/{r['n']}"
+                 for r in outcome["results"] if r.get("matches")]
+        print(f"\n{outcome['model']}  [{outcome.get('plan')}, {outcome.get('prompting')}]")
+        print(f"   revision   : {outcome['revision_loaded']}")
+        print(f"   template   : system prompt {template}")
+        print(f"   loaded     : {json.dumps(outcome.get('load', {}), ensure_ascii=False)[:110]}")
+        print(f"   verdict    : {outcome['gate']['verdict']} — {outcome['gate']['reason']}")
+        if not outcome["gate"].get("complete", True):
+            print(f"   INCOMPLETE : {outcome['gate']['cells_run']}/"
+                  f"{outcome['gate']['cells_planned']} cells ran"
+                  + (f"; stopped by: {outcome['gate'].get('stopped_by')}"
+                     if outcome["gate"].get("stopped_by") else ""))
+        print(f"   header pass: {len(passed)}/{len(header)} {passed}")
+        print(f"   non-zero   : {fired or 'nothing'}")
+    print(f"\nDownload the folder {out}: it holds everything this session produced.")

@@ -36,3 +36,6 @@ data/*/*.zip
 
 # AI working notes (not part of the research record)
 AI/
+
+# console logs of the runs, beside the checkout root; copied to the session output
+run*_gpu*.log

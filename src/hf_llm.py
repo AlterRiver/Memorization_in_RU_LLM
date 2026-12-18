@@ -171,31 +171,95 @@ def logits_kwargs_for(model) -> dict:
     return {}
 
 
+def non_persistent_buffers(model) -> list:
+    """Names of the buffers a checkpoint does not carry (`persistent=False`)."""
+    names = []
+    for module_name, module in model.named_modules():
+        for buffer_name in getattr(module, "_non_persistent_buffers_set", ()):
+            names.append(f"{module_name}.{buffer_name}" if module_name else buffer_name)
+    return names
+
+
+def restore_rotary_buffers(model) -> dict:
+    """Recompute the rotary frequencies a meta-device load leaves as uninitialised memory.
+
+    transformers 5 builds a model on the meta device and fills it from the
+    checkpoint. A buffer registered with `persistent=False` is in no checkpoint:
+    the loader gives it `torch.empty_like` storage and relies on the model's
+    `_init_weights` to compute it. The native classes do (a branch for every
+    rotary embedding); remote code written for 4.4x has its own `_init_weights`
+    that knows only Linear and Embedding, so its `inv_freq` stays whatever the
+    allocator returned. Session G1 measured GigaChat in that state: every
+    position scrambled, every answer noise (LOG.md 2026-12-18). Reproduced here
+    on a model of our own with the same two properties.
+
+    Every module of the 4.4x pattern (an `inv_freq` buffer computed in
+    `__init__` by `self.rope_init_fn(self.config, device, **self.rope_kwargs)`)
+    gets the value its own `__init__` would have computed, and each is checked
+    against the textbook formula from the configuration. Returns a report;
+    raises if a recomputed value disagrees with the formula.
+    """
+    restored, worst = [], 0.0
+    for name, module in model.named_modules():
+        if "inv_freq" not in getattr(module, "_non_persistent_buffers_set", ()):
+            continue
+        if not (hasattr(module, "rope_init_fn") and hasattr(module, "config")):
+            continue
+        device = module.inv_freq.device
+        inv_freq, scaling = module.rope_init_fn(module.config, device, **getattr(module, "rope_kwargs", {}))
+        module.register_buffer("inv_freq", inv_freq.to(device), persistent=False)
+        module.original_inv_freq = module.inv_freq
+        module.attention_scaling = scaling
+        config = module.config
+        parameters = getattr(config, "rope_parameters", None) or {}
+        theta = parameters.get("rope_theta", getattr(config, "rope_theta", None))
+        dim = getattr(config, "head_dim", None) or config.hidden_size // config.num_attention_heads
+        if theta is not None and getattr(module, "rope_type", "default") == "default":
+            expected = 1.0 / (theta ** (torch.arange(0, dim, 2, dtype=torch.float64) / dim))
+            worst = max(worst, float(((module.inv_freq.double().cpu() - expected).abs()
+                                      / expected).max()))
+        restored.append(f"{name}.inv_freq" if name else "inv_freq")
+    if worst > 1e-6:
+        raise RuntimeError(f"recomputed rotary frequencies differ from the formula by {worst:.3g}")
+    return {"restored": len(restored), "max_relative_error": worst,
+            "non_persistent_buffers": len(non_persistent_buffers(model))}
+
+
 def preflight(model_name, revision, trust_remote_code=False, new_tokens=12, seed=0):
     """Run a model's code end to end on a miniature, before any weights are downloaded.
 
     GigaChat's float32 checkpoint is 82 GB per model, and its own modelling code
-    has never run under transformers 5.14.1 in this study; a failure found
-    after the download costs the better part of an hour of a session per run.
-    This takes the pinned revision's configuration, code and tokenizer (a few
-    megabytes), builds the same architecture at toy size with random weights in
-    float32 on the CPU — routing, rotary base, vocabulary and the dense first
-    layer are the checkpoint's own — and generates greedily through the same
-    call `_generate` makes.
+    is not native to transformers 5.14.1; a failure found after the download
+    costs the better part of an hour per run. This takes the pinned revision's
+    configuration, code and tokenizer (a few megabytes), builds the same
+    architecture at toy size with random weights in float32 on the CPU —
+    routing, rotary base, vocabulary and the dense first layer are the
+    checkpoint's own — writes it to disk as a checkpoint and loads it back with
+    `from_pretrained`, the path the real weights take, then generates greedily
+    through the same call `_generate` makes.
 
     It checks what a reading of the code cannot:
       - the code imports and the model builds under the installed version, with
         the shims of `apply_remote_code_shims`;
-      - every step of generation with the key-value cache gives the logits a
-        pass over the whole sequence without a cache gives. A cache the remote
-        code fills in a way the installed `generate` does not expect would not
+      - the model loaded from disk computes what the model in memory computes.
+        Session G1 passed a check built without this step and then measured a
+        model whose rotary frequencies were never computed: building in memory
+        and loading from a checkpoint are different code paths in transformers
+        5, and only the second is the one a run takes;
+      - every step of generation with the key-value cache gives the logits of
+        a pass over the whole sequence without a cache. A cache the remote code
+        fills in a way the installed `generate` does not expect would not
         crash; it would return fluent nonsense, every count would be zero, and
         the zero would read as "no memorization";
       - the logits are limited to the last position when the code asks for
         `num_logits_to_keep`.
     Raises on any failure; returns a report for the results file.
     """
+    import glob
+    import shutil
+    import tempfile
     from huggingface_hub import snapshot_download
+    from safetensors.torch import save_file
     from transformers import AutoConfig
 
     started = time.time()
@@ -206,10 +270,10 @@ def preflight(model_name, revision, trust_remote_code=False, new_tokens=12, seed
     overrides = {k: v for k, v in MINIATURE.items() if getattr(present, k, None) is not None}
     config = AutoConfig.from_pretrained(local, trust_remote_code=trust_remote_code, **overrides)
     config.use_cache = True
-    attention, model = None, None
+    attention, memory = None, None
     for attention in ("sdpa", "eager"):  # the order HFLLM asks for
         try:
-            model = AutoModelForCausalLM.from_config(
+            memory = AutoModelForCausalLM.from_config(
                 config, trust_remote_code=trust_remote_code, attn_implementation=attention)
             break
         except (ValueError, ImportError):
@@ -218,13 +282,30 @@ def preflight(model_name, revision, trust_remote_code=False, new_tokens=12, seed
     # float32, not float64: the dtype paths of the code (casts in the router,
     # the norms, the rotary tables) are then the ones a float16 run takes, so a
     # failure here is one the real run would meet
-    model = model.to(torch.float32).eval()
+    memory = memory.to(torch.float32).eval()
     generator = torch.Generator().manual_seed(seed)
     with torch.no_grad():
-        for p in model.parameters():
+        for p in memory.parameters():
             # the initialiser's scale (0.006) leaves logits too flat to tell a
             # wrong cache from a right one
             p.copy_(torch.randn(p.shape, generator=generator, dtype=p.dtype) * 0.2)
+
+    # the miniature as a checkpoint: its configuration, the code beside it, and
+    # every persistent tensor; then loaded the way the run loads the real one
+    folder = tempfile.mkdtemp(prefix="memorization-preflight-")
+    try:
+        config.save_pretrained(folder)
+        for code in glob.glob(os.path.join(local, "*.py")):
+            shutil.copy(code, folder)
+        save_file({k: v.detach().clone().contiguous() for k, v in memory.state_dict().items()},
+                  os.path.join(folder, "model.safetensors"), metadata={"format": "pt"})
+        model = AutoModelForCausalLM.from_pretrained(
+            folder, trust_remote_code=trust_remote_code, dtype=torch.float32,
+            attn_implementation=attention).eval()
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+    buffers = restore_rotary_buffers(model) if trust_remote_code else {}
+
     tokenizer = AutoTokenizer.from_pretrained(local, trust_remote_code=trust_remote_code)
     encoded = tokenizer("sepal_length,sepal_width,petal_length,petal_width,species\n"
                         "5.1,3.5,1.4,0.2,Iris-setosa\n", return_tensors="pt")
@@ -241,23 +322,28 @@ def preflight(model_name, revision, trust_remote_code=False, new_tokens=12, seed
         # the logits each cached step produced, against one forward pass over
         # the whole sequence without a cache: tokens alone are a blunt test,
         # because at toy size the current token dominates the residual stream
-        # and a cache that is half wrong can leave every argmax unchanged
-        stepwise = torch.stack([step[0] for step in generated.logits])
+        # and a cache that is half wrong can leave every argmax unchanged.
         # use_cache=False on direct calls: 4.4x-era code asked for a cache
         # without being given one converts it to the legacy tuple format on
         # return, and 5.x's DynamicCache no longer has `to_legacy_cache`.
         # generate always passes a Cache object, so the runs never take that path
+        stepwise = torch.stack([step[0] for step in generated.logits])
         context = cached[:, :-1]
-        whole = model(input_ids=context, attention_mask=torch.ones_like(context),
-                      use_cache=False).logits[0, prompt_length - 1:]
+        mask = torch.ones_like(context)
+        whole = model(input_ids=context, attention_mask=mask, use_cache=False).logits
+        in_memory = memory(input_ids=context, attention_mask=mask, use_cache=False).logits
         logits = model(**encoded, use_cache=False, **extra).logits
+    scale = float(in_memory.abs().max())
+    reload_difference = float((whole - in_memory).abs().max())
+    whole = whole[0, prompt_length - 1:]
     difference = float((stepwise - whole).abs().max())
-    scale = float(whole.abs().max())
     report = {
         "model": model_name, "revision": revision, "shims": shims,
         "miniature": overrides, "attn_implementation": attention,
         "generate_kwargs": extra, "prompt_tokens": int(prompt_length),
         "new_tokens": int(cached.shape[1] - prompt_length),
+        "reload_max_logit_difference": reload_difference,
+        "buffers": buffers,
         "tokens_equal_without_cache": bool(torch.equal(cached, uncached)),
         "max_logit_difference": difference, "logit_scale": scale,
         "logits_positions": int(logits.shape[1]),
@@ -268,9 +354,18 @@ def preflight(model_name, revision, trust_remote_code=False, new_tokens=12, seed
     # Measured 2026-12-13 on ten miniatures of two native architectures (Llama,
     # Qwen2) at logit scale 1.3-2.3: a correct cache agrees to at most 1.1e-6;
     # cached values off by 0.1% disagree by 7e-4 or more, by 1% by 7e-3 or
-    # more. The threshold sits between, 1e-4 of the scale. Tokens are
-    # reported, not tested: a near-tie may break either way within rounding.
-    if difference > 1e-4 * max(1.0, scale):
+    # more. The threshold sits between, 1e-4 of the scale; the reload is held
+    # to the same. Tokens are reported, not tested: a near-tie may break
+    # either way within rounding.
+    tolerance = 1e-4 * max(1.0, scale)
+    if reload_difference > tolerance:
+        raise RuntimeError(
+            "preflight: the miniature loaded from disk computes different logits from the "
+            f"same miniature in memory (largest difference {reload_difference:.3g} at scale "
+            f"{scale:.3g}); a tensor the checkpoint does not carry was left uninitialised or "
+            f"re-initialised by the loader (non-persistent buffers: "
+            f"{non_persistent_buffers(model)[:6]}...)")
+    if difference > tolerance:
         raise RuntimeError(
             "preflight: generation with the key-value cache disagrees with generation without "
             f"it (largest logit difference {difference:.3g} at scale {scale:.3g}; tokens "
@@ -376,7 +471,10 @@ class HFLLM(tabmemcheck.LLM_Interface):
             self.tokenizer, self.load_report["tokenizer"].get("decode") == "control_ids_only")
         kwargs = {"revision": source_revision}
         if self.trust_remote_code:
-            kwargs["trust_remote_code"] = True
+            # and the loader's own account of which tensors it did not find: a
+            # parameter missing from the checkpoint is filled by the model's
+            # _init_weights, i.e. random, and would be measured as if trained
+            kwargs.update(trust_remote_code=True, output_loading_info=True)
         requested_dtype = self.dtype if self.dtype is not None else "auto"
         if self.quantization_config is not None:
             # `device_map` decides where the loader *plans* to put each module,
@@ -423,9 +521,22 @@ class HFLLM(tabmemcheck.LLM_Interface):
                     raise
                 print(f"[model] {attention} attention unavailable ({e}); "
                       "falling back to eager, which needs far more memory")
+        loading = None
+        if isinstance(self.model, tuple):  # output_loading_info
+            self.model, info = self.model
+            loading = {k: sorted(map(str, v))[:20] for k, v in info.items() if v}
+            if info.get("missing_keys"):
+                raise RuntimeError(
+                    f"{len(info['missing_keys'])} parameters are not in the checkpoint and were "
+                    f"initialised at random, e.g. {sorted(info['missing_keys'])[:5]}. Refusing to "
+                    "measure a model that is partly untrained.")
         if self.quantization_config is None and not self.device_map:
             self.model = self.model.to(self.device)
         self.model.eval()
+        # remote code under transformers 5: the rotary frequencies are not in the
+        # checkpoint and its own _init_weights does not compute them
+        # (`restore_rotary_buffers`); native classes compute their own
+        buffers = restore_rotary_buffers(self.model) if self.trust_remote_code else None
         self.loaded_revision = getattr(self.model.config, "_commit_hash", None)
         if self.weights_dir and self.conversion:
             # a local copy carries no commit of its own: the revision is the one
@@ -444,7 +555,9 @@ class HFLLM(tabmemcheck.LLM_Interface):
         self.load_report = {**self._describe_load(), "tokenizer": self.load_report.get("tokenizer")}
         if self.trust_remote_code:
             self.load_report["remote_code"] = {"shims": shims,
-                                               "generate_kwargs": dict(self._logits_kwargs)}
+                                               "generate_kwargs": dict(self._logits_kwargs),
+                                               "buffers": buffers,
+                                               "loading_info": loading}
         if self.conversion:
             self.load_report["conversion"] = {k: v for k, v in self.conversion.items()
                                               if k != "shards"}

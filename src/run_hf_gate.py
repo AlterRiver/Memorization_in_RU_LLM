@@ -152,9 +152,12 @@ def session_started_at():
     sessions are planned at no more than ten hours by a conservative estimate
     (`AMENDMENT_9` §7), but a model that was never measured (GigaChat) is
     priced by assumption, so the runner also guards the clock itself. The
-    kernel is found among this process's parents through /proc; nothing in the
-    notebook has to pass a time. `SESSION_STARTED_AT` (epoch seconds)
-    overrides, for testing. Returns (epoch seconds, what it was taken from).
+    notebook sets `SESSION_STARTED_AT` (epoch seconds) in its first cell, and
+    that wins. Without it the kernel is looked for among this process's parents
+    through /proc: session G1 showed the hosted kernel's command line need not
+    name ipykernel or jupyter (it found neither, and the guard counted from the
+    run's own start), so a launcher of any name counts. Returns (epoch seconds,
+    what it was taken from).
     """
     if os.environ.get("SESSION_STARTED_AT"):
         return float(os.environ["SESSION_STARTED_AT"]), "SESSION_STARTED_AT"
@@ -167,7 +170,8 @@ def session_started_at():
             fields = stat[stat.rfind(")") + 2:].split()
             parent, start = int(fields[1]), int(fields[19])
             command = open(f"/proc/{pid}/cmdline", "rb").read().replace(b"\0", b" ").decode(errors="replace")
-            if "ipykernel" in command or "jupyter" in command:
+            if any(marker in command for marker in ("ipykernel", "jupyter", "kernel_launcher",
+                                                    "colab", "papermill")):
                 return boot + start / ticks, f"notebook kernel, pid {pid}"
             pid = parent
     except (OSError, ValueError, IndexError, StopIteration):
@@ -271,6 +275,7 @@ def load_finished_cells(out_dir, signature):
 # verdict is FAIL_ADAPTER: the chat template, the decoding or truncation is
 # diagnosed before the model is.
 MALFORMED = 0.5
+MALFORMED_MARKER = "[guard] malformed anchor:"
 
 
 def gate_verdict(results, instrument):
@@ -695,6 +700,10 @@ def main():
                 and r["well_formed_rate"] < MALFORMED):
             halted = (f"iris row completion came back {r['well_formed_rate']:.0%} well-formed, "
                       f"under the {MALFORMED:.0%} of FAIL_ADAPTER")
+            # A fixed marker for src/session_driver.py, which then starts no
+            # further run of this model: each would download it again to fail
+            # the same way (session G1).
+            print(f"{MALFORMED_MARKER} {halted}", flush=True)
         snapshot({"verdict": "IN_PROGRESS", "reason": "the run has not finished",
                   "complete": False, "cells_run": len(results),
                   "cells_planned": len(plan), "failed_cells": []})

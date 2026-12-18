@@ -359,16 +359,41 @@ session itself is `notebooks/session.json`.
       H4a on the Nemo pair; H3 closes under its own precondition
       (`AMENDMENT_6` §5) unless GigaChat brings three positive datasets; E3 is
       proposed for withdrawal by amendment (no registry file is positive).
-- [ ] **Session G1** (`notebooks/session.json`, prepared 2026-12-13): GigaChat
-      base and instruct, `exposure_2` then `probe`, one model per card, own
-      code with a preflight on a miniature, float16 copy of the float32
-      checkpoint, 10 h guard, stop on a malformed iris anchor. Needs the
-      ru_exposure CSVs and the secrets `GITHUB_TOKEN` and `HF_TOKEN`; the
-      notebook is re-imported once (new repository).
-- [ ] **G2**: GigaChat `exposure_1`, plus any G1 cells not started (same
-      `dataset_group` and flags, `--resume`). Regenerate the joint H2e family.
-- [ ] **G3**: GigaChat `ru_probe`; closes condition 1 of the H2 refutation and
-      the H2 family. Regenerate it.
+- [x] **Session G1** (2026-12-18): **void.** GigaChat's rotary frequencies
+      were uninitialised memory after the meta-device load of its own code,
+      and every answer was noise. `--stop-if-malformed` stopped each run
+      after the iris anchor, so the session cost about 1.5 h.
+      - Fixed: `hf_llm.restore_rotary_buffers`, a preflight that reloads
+        through `from_pretrained`, and a refusal on missing keys.
+      - Measured: 0.21 s per token, about 3× Nemo; `price_plan`
+        `gigachat-moe`.
+      - Files: `results/void/G1_rotary_uninitialised/` (README). Details in
+        LOG.md 2026-12-18.
+- [x] Repository flattened to the root; history re-authored; the notebook
+      became a bootstrap for `src/session_driver.py`. Outputs now go to
+      `/kaggle/working/<session_id>`, with the checkout outside it. The
+      notebook is re-imported once more.
+- [ ] **Session G1b** (`notebooks/session.json`, 2026-12-18): GigaChat base
+      and instruct, one per card, two runs each:
+      1. `exposure_2` subset: iris row; feature on mkb10_v2, okved2, oksm.
+      2. `exposure_1` subset: iris, mkb10_v2 and cardio_train, header and
+         row.
+
+      These are the cells that separate YandexGPT from every other model
+      (МКБ-10 far bin, ОКВЭД 2 names from codes). The later card is 9.6 h
+      conservative. After it:
+      - regenerate the joint H2e family, `prefix_baseline`,
+        `sequence_recall` and `classifier_diagnostics` with GigaChat;
+      - add a part to `RESULTS_EXPOSURE.md`;
+      - add the instruct name to `family_holm.ADAPTED_MARKERS` if needed.
+- [ ] **Author decides the GigaChat scope**, recorded in an amendment
+      before the G1b data are read:
+      - core: G2 = `probe` + the remaining `exposure_2` feature cells, then
+        `ru_probe` on base only or not at all;
+      - full: about six more sessions.
+
+      `ru_probe` is 21 h per model. The cells left out (okved2 row, alice,
+      metro, rows of the four `exposure_2` files) separate no model so far.
 - [ ] **D1**: H4a, chat prompting in Russian on the Nemo pair against the chat-EN
       probe runs of 2026-08-24/27; check the H4 implementation against §6 of
       the preregistration first. Exploratory in the same session: the Nemo
@@ -419,8 +444,10 @@ session itself is `notebooks/session.json`.
       `num_logits_to_keep`, and a preflight that runs the code on a
       miniature and checks the key-value cache before any weights are
       downloaded.
-- [ ] GigaChat smoke test at full size on a T4: the first cells of session G1
-      (memory, speed, answer shape). (The YandexGPT licence is read, 2026-09-24.)
+- [x] GigaChat smoke test at full size on a T4 (session G1, 2026-12-18):
+      memory 11.5 GB at the peak, 0.21 s per token. The answer shape was
+      broken by the uninitialised rotary buffers, now fixed; G1b is the
+      first valid measurement.
 - [ ] Write the block C1 results document (`src/report_run.py`,
       `src/prefix_baseline.py`, `src/compare_pair.py`, E2 table).
 - [x] First token on the Russian datasets: the library's own pre-check (the

@@ -27,9 +27,16 @@ TODO.md             roadmap, one block per session
 paper.md            paper draft, grown incrementally
 src/                adapted tests and experiment code
 data/               dataset registry with provenance and hashes; files are refetched by script
-notebooks/          the GPU session driver and the session definition it reads
-results/            raw call logs and per-run outputs backing every reported number
+notebooks/          the Kaggle notebook (a bootstrap) and session.json, the session it runs
+results/            raw call logs and per-run outputs backing every reported number;
+                    results/void/ keeps runs that measured nothing, with the reason
 ```
+
+A GPU session is defined in `notebooks/session.json` and carried out by
+`src/session_driver.py`, both read from the checkout at `main`: the notebook on
+Kaggle only installs, clones the repository outside `/kaggle/working`, and calls
+the driver. Everything a session produces is copied into
+`/kaggle/working/<session_id>`, the one folder to download.
 
 Every new amendment goes to `amendments/`, every new results document to `reports/`;
 the root holds only the documents that frame the study.
