@@ -56,10 +56,10 @@ GROUP_NAME = {"control": "Western and multilingual", "adapted": "Russian adaptat
 
 CANON = [("iris.csv", "Iris"), ("uci-wine.csv", "Wine"), ("openml-diabetes.csv", "Diabetes"),
          ("titanic-train.csv", "Titanic"), ("adult-train.csv", "Adult")]
-RU_OPEN = [("hflabs_city.csv", "Cities (HFLabs)"), ("govdomains.csv", "Gov. domains"),
+RU_OPEN = [("hflabs_city.csv", "City reference (HFLabs)"), ("govdomains.csv", "Federal domains"),
            ("mos_zemelnye_uchastki.csv", "Moscow land plots"),
            ("mos_torgovye_obekty.csv", "Moscow retail sites"),
-           ("russian_retail.csv", "Retail sales"),
+           ("russian_retail.csv", "Retail chains"),
            ("trudvsem_vacancies_2026.csv", "Vacancies 2026 (fresh)")]
 RU_EXPOSED = [("mkb10_v2.csv", "ICD-10 (Russian ed.)"), ("okved2.csv", "OKVED 2 industries"),
               ("oksm.csv", "OKSM countries"), ("okpdtr.csv", "OKPDTR occupations"),
@@ -111,7 +111,7 @@ def row_cells():
             cells[(model, dataset)] = {
                 "library": cell.get("matches"), "n_library": cell.get("n"),
                 "matches": rules.get("matches"), "n": rules.get("n"), "p": rules.get("p"),
-                "source": os.path.relpath(path, ROOT)}
+                "p0": cell.get("null", {}).get("p0"), "source": os.path.relpath(path, ROOT)}
     return cells
 
 
