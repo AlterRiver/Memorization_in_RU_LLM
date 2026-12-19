@@ -94,8 +94,8 @@
   "score_last": {
     "why": "Every GigaChat log of this session, and of G2 if its results are committed: the H2 rows (with the fresh control, which travels only as an attached file), the canon rows, and the last two feature cells. Started only before 11.3 h and stopped at 11.7 h.",
     "commands": [
-      "{py} src/prefix_baseline.py results/calls_ru_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_*.jsonl --group canon,ru_pre_cutoff,fresh_control --out {out}/prefix_baseline_ru_probe_gigachat.json",
-      "{py} src/prefix_baseline.py results/calls_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_*.jsonl results/calls_probe_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_*.jsonl --group canon --out {out}/prefix_baseline_probe_gigachat.json",
+      "{py} src/prefix_baseline.py $(ls results/calls_ru_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_*.jsonl 2>/dev/null) --group canon,ru_pre_cutoff,fresh_control --out {out}/prefix_baseline_ru_probe_gigachat.json",
+      "{py} src/prefix_baseline.py $(ls results/calls_probe_ai-sage_GigaChat-20B-A3B-*_raw_en_completion_*.jsonl 2>/dev/null) --group canon --out {out}/prefix_baseline_probe_gigachat.json",
       "{py} src/classifier_diagnostics.py --e2 $(ls results/calls_exposure_2_ai-sage_GigaChat-20B-A3B-*_completion_*.jsonl | grep -v 20261218T153825Z) --out {out}/classifier_diagnostics_exposure_gigachat_cardio_telecom.json"
     ]
   }
