@@ -5,7 +5,7 @@ bibliography: paper/references.bib
 ---
 
 <!--
-DRAFT v0.3, 2026-12-18.
+DRAFT v0.4, 2026-12-19.
 - Every number in this file is produced by `python src/paper_tables.py`
   (output in paper/numbers.json, paper/tables/, paper/figures/) or quoted
   from a report in reports/ that names its source file in results/.
@@ -246,7 +246,7 @@ every model's Iris verdict is reported on those 103.
 | Russian adaptation | T-lite-it-1.0 | 7B | continued pretraining of Qwen2.5-7B |
 | Russian adaptation | ruadapt-Qwen2.5-7B [@tikhomirov2024ruadapt] | 7B | extended vocabulary, Qwen2.5-7B |
 | Russian, from scratch | YandexGPT-5-Lite-8B, pretrain and instruct | 8B | base and instruction-tuned |
-| Russian, from scratch | GigaChat-20B-A3B, base and instruct [@gigachat2025] | 20B MoE, 3B active | ⟦G⟧ |
+| Russian, from scratch | GigaChat-20B-A3B, base and instruct [@gigachat2025] | 20B MoE, 3B active | base and instruction-tuned |
 
 *Table 1. Models. Revisions are pinned in `models.lock`.*
 
@@ -339,11 +339,13 @@ difficulty than with memorization [@grushina2026tablens].
 Figure 1 summarizes every verdict; the subsections below take its three
 blocks of columns in turn.
 
-![**Figure 1.** Verdicts for every model and table. Labels give the share of
-Iris or classifier rows reproduced after the near-duplicate rules. H: the
-header test passes but no random row is reproduced. F: positive by feature
-completion. OLMo, the method control, ran the canon only. ⟦G: GigaChat rows
-after G3.⟧](paper/figures/verdict_map.png)
+![**Figure 1.** Verdicts for every model and table. Dark cells are
+positive, light cells were tested and are negative, hatched cells were
+tested but most answers did not have the table's shape, and empty cells
+were not run. Labels give the share of rows reproduced after the
+near-duplicate rules ("0": none). H: the header test passes but no random
+row is reproduced. F: positive by feature completion. OLMo, the method
+control, ran the canon only. ⟦G: GigaChat rows after G2–G3.⟧](paper/figures/verdict_map.png)
 
 ### 5.1 The Western canon: Iris, and the first rows of Diabetes
 
@@ -358,11 +360,12 @@ after G3.⟧](paper/figures/verdict_map.png)
 | ruadapt-Qwen 7B | 50 | 4 × 10^−55^ | Iris, Diabetes |
 | YandexGPT-5 Lite base | 52 | 2 × 10^−58^ | Iris |
 | YandexGPT-5 Lite instruct | 37 | 4 × 10^−35^ | Iris |
-| GigaChat-20B-A3B base / instruct | ⟦G⟧ | ⟦G⟧ | ⟦G⟧ |
+| GigaChat-20B-A3B base | 46 | 1 × 10^−48^ | Iris |
+| GigaChat-20B-A3B instruct | 34 | 5 × 10^−31^ | Iris |
 
 *Table 3. The canon under completion prompting. Iris rows are counted on the
 same 103 queries for every model, after rules R1–R4. No model reproduces a
-row of Wine, Diabetes, Titanic or Adult.*
+row of Wine, Diabetes, Titanic or Adult (GigaChat: ⟦G⟧, session G2).*
 
 Eight of nine models reproduce random Iris rows, at rates from 9% to 65% of
 queries. The exception, Llama-3.1-8B, passes the header test on Iris but
@@ -483,7 +486,8 @@ fixed for GigaChat before its first valid run. ⟦G: GigaChat bars.⟧](paper/fi
 | Vikhr-Nemo 12B | adaptation | 3 | 7 |
 | T-lite 7B | adaptation | 1 | 10 |
 | ruadapt-Qwen 7B | adaptation | 0 | 4 |
-| GigaChat-20B-A3B base / instruct | from scratch | ⟦G⟧ | ⟦G⟧ |
+| GigaChat-20B-A3B base | from scratch | ⟦G⟧ | **29** (p = 1 × 10^−8^) |
+| GigaChat-20B-A3B instruct | from scratch | ⟦G⟧ | **26** (p = 5 × 10^−7^) |
 
 *Table 6. Classifier content. The p-values for names from codes are against
 the lookup baseline. The six other models together name 7 of 726 far
@@ -521,8 +525,13 @@ trained from scratch whose weights are open. Before its first valid
 measurement we fixed two readings and their thresholds [@amend10]: holding
 classifiers as text is a property of training from scratch on Russian (a),
 or it is a property of YandexGPT alone (b). Reading (a) requires at least 14
-of 250 names from codes and at least 4 of 121 far rubrics. ⟦G: result and
-reading.⟧
+of 250 names from codes and at least 4 of 121 far rubrics. The first
+criterion is met by both members: GigaChat names 29 and 26 of 250 rubrics
+from their codes (p = 1 × 10^−8^ and 5 × 10^−7^ against the lookup
+baseline), close to YandexGPT's 32 and 28 and above every other model's
+3–12. Its Iris anchor is also close to YandexGPT's (46 and 34 of 103,
+against 52 and 37), with the base model again ahead of the instruct model.
+⟦G: far bin and reading.⟧
 
 ## 6 Lessons for memorization audits
 

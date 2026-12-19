@@ -9,3 +9,5 @@
 | ruadapt-Qwen 7B | Russian adaptations | 76 | 50/103 | 4e-55 | Iris, Diabetes | 0 |
 | YandexGPT-5 Lite 8B base | Russian, trained from scratch | 76 | 52/103 | 2e-58 | Iris | 0 |
 | YandexGPT-5 Lite 8B instruct | Russian, trained from scratch | 53 | 37/103 | 4e-35 | Iris | 0 |
+| GigaChat 20B-A3B base | Russian, trained from scratch | 66 | 46/103 | 1e-48 | Iris | 0 |
+| GigaChat 20B-A3B instruct | Russian, trained from scratch | 53 | 34/103 | 5e-31 | Iris | 0 |

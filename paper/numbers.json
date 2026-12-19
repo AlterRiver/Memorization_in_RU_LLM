@@ -187,7 +187,7 @@
   ],
   "GigaChat 20B-A3B base | iris.csv": [
    "positive",
-   "H"
+   "45%"
   ],
   "GigaChat 20B-A3B base | uci-wine.csv": [
    "not run",
@@ -207,7 +207,7 @@
   ],
   "GigaChat 20B-A3B instruct | iris.csv": [
    "positive",
-   "H"
+   "33%"
   ],
   "GigaChat 20B-A3B instruct | uci-wine.csv": [
    "not run",
@@ -985,6 +985,28 @@
    "iris_after": 37,
    "iris_n_after": 103,
    "iris_p": 3.5033337129568883e-35,
+   "header_passes": [
+    "Iris"
+   ],
+   "positive_canon_files": 1,
+   "other_canon_row_matches": 0
+  },
+  "GigaChat 20B-A3B base": {
+   "iris_library": 66,
+   "iris_after": 46,
+   "iris_n_after": 103,
+   "iris_p": 1.1821650162823391e-48,
+   "header_passes": [
+    "Iris"
+   ],
+   "positive_canon_files": 1,
+   "other_canon_row_matches": 0
+  },
+  "GigaChat 20B-A3B instruct": {
+   "iris_library": 53,
+   "iris_after": 34,
+   "iris_n_after": 103,
+   "iris_p": 5.194968327197269e-31,
    "header_passes": [
     "Iris"
    ],
