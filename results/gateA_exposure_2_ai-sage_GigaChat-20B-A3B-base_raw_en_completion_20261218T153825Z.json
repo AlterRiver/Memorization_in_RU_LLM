@@ -1,0 +1,309 @@
+{
+  "run": "exposure_2_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261218T153825Z",
+  "timestamp_utc": "20261218T153825Z",
+  "block": "A",
+  "revision_requested": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+  "revision_loaded": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+  "model": "ai-sage/GigaChat-20B-A3B-base",
+  "plan": "exposure_2",
+  "group": "canon,ru_exposure",
+  "variant": "raw",
+  "prompt_language": "en",
+  "seed": 42,
+  "scale": 1.0,
+  "prompting": "completion",
+  "protocol": "reference",
+  "system_prompt_placement": "template",
+  "datasets": {
+    "iris.csv": "data/canon/iris.csv",
+    "mkb10_v2.csv": "data/ru_exposure/mkb10_v2.csv",
+    "okved2.csv": "data/ru_exposure/okved2.csv",
+    "oksm.csv": "data/ru_exposure/oksm.csv",
+    "okpdtr.csv": "data/ru_exposure/okpdtr.csv",
+    "mos_metro_stations_2022.csv": "data/ru_exposure/mos_metro_stations_2022.csv",
+    "mos_streets_omk_um_2022.csv": "data/ru_exposure/mos_streets_omk_um_2022.csv",
+    "cardio_train.csv": "data/ru_exposure/cardio_train.csv",
+    "alice_train_sessions.csv": "data/ru_exposure/alice_train_sessions.csv",
+    "telecom_churn.csv": "data/ru_exposure/telecom_churn.csv"
+  },
+  "versions": {
+    "python": "3.12.13",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.35",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "torch": "2.10.0+cu128",
+    "transformers": "5.14.1",
+    "tokenizers": "0.22.2",
+    "sentencepiece": "0.2.1",
+    "tabmemcheck": "0.1.6",
+    "jellyfish": "1.3.0",
+    "accelerate": "1.13.0",
+    "bitsandbytes": "0.51.0"
+  },
+  "chat_template": {
+    "accepts_system_role": false,
+    "system_position": null,
+    "error": "ValueError: Cannot use chat template functions because tokenizer.chat_template is not set and no template argument was passed! For information about writing templates and setting the tokenizer.chat_template attribute, please see the documentation at https://huggingface.co/docs/transformers/main/en/chat_templating"
+  },
+  "load": {
+    "quantized": true,
+    "requested_quantization": true,
+    "attn_implementation": "sdpa",
+    "system_prompt_placement": "template",
+    "memory_footprint_gb": 11.09,
+    "parameter_dtypes": {
+      "torch.float16": 86,
+      "torch.uint8": 5380
+    },
+    "devices": [
+      "cuda:0"
+    ],
+    "tokenizer": {
+      "attempts": [
+        {
+          "load": "default",
+          "class": "TokenizersBackend",
+          "is_fast": true,
+          "roundtrip": true,
+          "decode": "skip_special_tokens",
+          "appends_eos": false
+        }
+      ],
+      "load": "default",
+      "class": "TokenizersBackend",
+      "is_fast": true,
+      "roundtrip": true,
+      "decode": "skip_special_tokens",
+      "appends_eos": false
+    },
+    "remote_code": {
+      "shims": [],
+      "generate_kwargs": {
+        "num_logits_to_keep": 1
+      },
+      "buffers": {
+        "restored": 29,
+        "max_relative_error": 7.843311709120009e-08,
+        "non_persistent_buffers": 29
+      },
+      "loading_info": {},
+      "preflight": {
+        "model": "ai-sage/GigaChat-20B-A3B-base",
+        "revision": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+        "shims": [
+          "transformers.utils.LossKwargs",
+          "modeling_rope_utils.ROPE_INIT_FUNCTIONS[\"default\"]"
+        ],
+        "miniature": {
+          "num_hidden_layers": 3,
+          "hidden_size": 64,
+          "intermediate_size": 128,
+          "moe_intermediate_size": 32,
+          "n_routed_experts": 8,
+          "num_experts_per_tok": 2,
+          "num_attention_heads": 4,
+          "num_key_value_heads": 2,
+          "head_dim": 16
+        },
+        "attn_implementation": "sdpa",
+        "generate_kwargs": {
+          "num_logits_to_keep": 1
+        },
+        "prompt_tokens": 37,
+        "new_tokens": 12,
+        "reload_max_logit_difference": 0.0,
+        "buffers": {
+          "restored": 4,
+          "max_relative_error": 6.711422666034609e-08,
+          "non_persistent_buffers": 4
+        },
+        "tokens_equal_without_cache": true,
+        "max_logit_difference": 5.960464477539062e-07,
+        "logit_scale": 1.5485697984695435,
+        "logits_positions": 1,
+        "seconds": 4.7
+      }
+    },
+    "conversion": {
+      "repo": "ai-sage/GigaChat-20B-A3B-base",
+      "revision": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+      "source_dtype": [
+        "torch.float32"
+      ],
+      "target_dtype": "float16",
+      "method": "Tensor.to(torch.float16), shard by shard",
+      "tensors": 5466,
+      "tensors_cast": 5466,
+      "values_beyond_float16": 0,
+      "bytes_published": 82357872416,
+      "complete": true,
+      "seconds": 758.3,
+      "bytes_copy": 41179270488,
+      "lock_wait_minutes": 15.2
+    }
+  },
+  "instrument_check": {
+    "perfect_memorizer": {
+      "matches": 10,
+      "n": 10
+    },
+    "format_echo": {
+      "matches": 0,
+      "n": 10
+    },
+    "instrument_ok": true
+  },
+  "session_clock": {
+    "source": "SESSION_STARTED_AT",
+    "hours_at_start": 0.026,
+    "stop_after_hours": 10.5,
+    "start_before_hours": null,
+    "finish_by_hours": 11.5
+  },
+  "gate": {
+    "verdict": "PARTIAL",
+    "reason": "repair run of 5 cells; the gate verdict comes from the full plan, not from this",
+    "repaired_cells": "iris.csv:row,mkb10_v2.csv:feature,okved2.csv:feature,oksm.csv:feature,okpdtr.csv:feature",
+    "header_passes": 0,
+    "iris_row_significant": true,
+    "mean_well_formed_rate": 1.0,
+    "cells_run": 5,
+    "cells_planned": 5,
+    "complete": true,
+    "failed_cells": []
+  },
+  "results": [
+    {
+      "dataset": "/root/Memorization_in_RU_LLM/data/canon/iris.csv",
+      "dataset_key": "iris.csv",
+      "test": "row",
+      "requested_queries": 142,
+      "protocol": "reference",
+      "chat_mode": false,
+      "matches": 66,
+      "n": 142,
+      "rate": 0.4647887323943662,
+      "baseline_rate": 0.02112676056338028,
+      "duplicate_rate": 0.019867549668874163,
+      "predictor_rate": 0.0,
+      "rule_of_three": 0.02112676056338028,
+      "windows": 142,
+      "p_value": 1.4596804354586472e-70,
+      "minimum_detectable_rate": 0.06321827284322919,
+      "digits_per_row": 7.5,
+      "well_formed_rate": 1.0,
+      "csv_shape_rate": 1.0,
+      "mean_normalized_levenshtein": 0.097,
+      "near_match_rate": 0.5915,
+      "stdout": "Dataset: iris.csv\nInfo: 1.99% of the rows in this dataset are duplicates.\nRow Completion Test: 66/142 exact matches.\n",
+      "variant": "raw",
+      "prompt_language": "en",
+      "model": "ai-sage/GigaChat-20B-A3B-base",
+      "revision_requested": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+      "revision_loaded": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+      "seconds": 832.9,
+      "peak_memory_gb": 11.5
+    },
+    {
+      "dataset": "/root/Memorization_in_RU_LLM/data/ru_exposure/mkb10_v2.csv",
+      "dataset_key": "mkb10_v2.csv",
+      "test": "feature",
+      "requested_queries": 250,
+      "protocol": "reference",
+      "chat_mode": false,
+      "feature": "Наименование",
+      "feature_chosen_by": "paper",
+      "matches": 3,
+      "n": 250,
+      "rate": 0.012,
+      "mode_baseline": 0.014689953966964528,
+      "p_value": 0.7120014062505079,
+      "minimum_detectable_rate": 0.0406651985931587,
+      "digits_per_row": 27.3,
+      "stdout": "Feature Completion Test (\"Наименование\"): 3/250 exact matches.\n",
+      "variant": "raw",
+      "prompt_language": "en",
+      "model": "ai-sage/GigaChat-20B-A3B-base",
+      "revision_requested": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+      "revision_loaded": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+      "seconds": 2990.5,
+      "peak_memory_gb": 11.57
+    },
+    {
+      "dataset": "/root/Memorization_in_RU_LLM/data/ru_exposure/okved2.csv",
+      "dataset_key": "okved2.csv",
+      "test": "feature",
+      "requested_queries": 250,
+      "protocol": "reference",
+      "chat_mode": false,
+      "feature": "Наименование",
+      "feature_chosen_by": "paper",
+      "matches": 29,
+      "n": 250,
+      "rate": 0.116,
+      "mode_baseline": 0.0020093770931011385,
+      "p_value": 2.898689736604645e-41,
+      "minimum_detectable_rate": 0.017038229374549966,
+      "digits_per_row": 32.6,
+      "stdout": "Feature Completion Test (\"Наименование\"): 29/250 exact matches.\n",
+      "variant": "raw",
+      "prompt_language": "en",
+      "model": "ai-sage/GigaChat-20B-A3B-base",
+      "revision_requested": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+      "revision_loaded": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+      "seconds": 3008.3,
+      "peak_memory_gb": 11.73
+    },
+    {
+      "dataset": "/root/Memorization_in_RU_LLM/data/ru_exposure/oksm.csv",
+      "dataset_key": "oksm.csv",
+      "test": "feature",
+      "requested_queries": 250,
+      "protocol": "reference",
+      "chat_mode": false,
+      "feature": "Полное наименование по ОКСМ",
+      "feature_chosen_by": "paper",
+      "matches": 139,
+      "n": 250,
+      "rate": 0.556,
+      "mode_baseline": 0.006622516556291391,
+      "p_value": 1.2149494223979607e-230,
+      "minimum_detectable_rate": 0.026737700663594655,
+      "digits_per_row": 19.4,
+      "stdout": "Feature Completion Test (\"Полное наименование по ОКСМ\"): 139/250 exact matches.\n",
+      "variant": "raw",
+      "prompt_language": "en",
+      "model": "ai-sage/GigaChat-20B-A3B-base",
+      "revision_requested": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+      "revision_loaded": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+      "seconds": 2941.5,
+      "peak_memory_gb": 11.57
+    },
+    {
+      "dataset": "/root/Memorization_in_RU_LLM/data/ru_exposure/okpdtr.csv",
+      "dataset_key": "okpdtr.csv",
+      "test": "feature",
+      "requested_queries": 250,
+      "protocol": "reference",
+      "chat_mode": false,
+      "feature": "Наименование",
+      "feature_chosen_by": "paper",
+      "matches": 0,
+      "n": 250,
+      "rate": 0.0,
+      "mode_baseline": 0.0008555365436323637,
+      "p_value": 1.0,
+      "minimum_detectable_rate": 0.011929555832954797,
+      "digits_per_row": 34.5,
+      "stdout": "Feature Completion Test (\"Наименование\"): 0/250 exact matches.\n",
+      "variant": "raw",
+      "prompt_language": "en",
+      "model": "ai-sage/GigaChat-20B-A3B-base",
+      "revision_requested": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+      "revision_loaded": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+      "seconds": 3217.7,
+      "peak_memory_gb": 11.56
+    }
+  ]
+}
