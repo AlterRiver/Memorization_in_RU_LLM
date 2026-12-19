@@ -384,29 +384,22 @@ session itself is `notebooks/session.json`.
       - the cells that separate no model are not run;
       - an exploratory prediction (§4): ОКВЭД 2 ≥ 14/250 and МКБ-10 far bin
         ≥ 4/121 for at least one member.
-- [ ] **Session G1b** (`notebooks/session.json`): GigaChat base and instruct,
-      one per card, two runs each, about 11.0 h for the later card:
-      1. `exposure_2`: iris row; feature on mkb10_v2, okved2, oksm, okpdtr.
-      2. `exposure_1`: iris, mkb10_v2 and cardio_train, header and row.
-
-      After it:
-      - regenerate the joint H2e family, `prefix_baseline`,
-        `sequence_recall` (far bin) and `classifier_diagnostics`;
-      - evaluate `AMENDMENT_10` §4;
-      - add a part to `RESULTS_EXPOSURE.md`;
-      - commit the results into `results/` (the G3 `exposure_2` run resumes
-        from them).
-- [ ] **G2**: GigaChat base `ru_probe`, in two subsets on the two cards:
-      - iris header and row, plus hflabs_city and govdomains (9.3 h);
-      - iris row, plus mos_zemelnye_uchastki and trudvsem (8.1 h).
-- [ ] **G3**:
-      - base `ru_probe`: iris row and mos_torgovye_obekty (4.2 h);
-      - `probe` on both members (3.9 h each);
-      - `exposure_2` feature on cardio_train and telecom_churn, both
-        members (2.7 h each).
-
-      Then the H2 family with GigaChat. If base is not negative on an
-      `AMENDMENT_1` file, instruct runs that file (`AMENDMENT_10` §3).
+- [x] **Session G1b** (2026-12-18, 7 h 02 min): valid. Iris 46/103 and
+      34/103; ОКВЭД 2 names 29 and 26 of 250, so criterion 1 of
+      `AMENDMENT_10` §4 is met (`RESULTS_EXPOSURE.md` Part XV).
+- [ ] **Score G1b against its CSVs.** The St Petersburg portal is not
+      reachable from outside Russia. The far bin, R1–R4 on МКБ-10/cardio,
+      `classifier_diagnostics` and the joint H2e family wait for either
+      the four CSVs here, or the `score_first` step of the next session
+      (`RESULTS_EXPOSURE.md` §80).
+- [ ] **Session G2** (running, from commit `ccdac4f`; `AMENDMENT_12`):
+      the three base `ru_probe` subsets, then `probe` on both members, then
+      the `exposure_2` features on cardio_train and telecom_churn. Whatever
+      it does not reach is listed as not started.
+- [ ] **G3**: what G2 did not reach, with `--resume`; `score_first` scores
+      G1b and G2 from the frozen CSVs. Then the H2 family with GigaChat. If
+      base is not negative on an `AMENDMENT_1` file, instruct runs that file
+      (`AMENDMENT_10` §3).
 - [ ] **D1**: H4a, chat prompting in Russian on the Nemo pair against the chat-EN
       probe runs of 2026-08-24/27; check the H4 implementation against §6 of
       the preregistration first. Exploratory in the same session: the Nemo
