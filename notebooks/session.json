@@ -1,18 +1,24 @@
 {
   "_what": "The runs this GPU session performs. The notebook reads this file from the repository checkout, so the experiment is defined in version control rather than in a notebook copy.",
   "_rule": "To change what runs: edit this file, commit, push. The notebook needs no changes.",
-  "session_id": "2026-12-18-block-C-G1b-gigachat-classifiers",
-  "purpose": "Session G1b (scope: amendments/AMENDMENT_10_GIGACHAT_SCOPE.md): GigaChat-20B-A3B base and instruct again, after G1 measured a model with uninitialised rotary frequencies (results/void/G1_rotary_uninitialised/README.md). The loader now recomputes them and checks them against the formula, and the preflight reloads its miniature through from_pretrained, the path that hid the fault. The cells are those that separated YandexGPT from all six other models (reports/RESULTS_EXPOSURE.md §69-70): ОКВЭД 2 names from codes (28-32/250 against 3-12) and the МКБ-10 rows, whose far bin is 18/121 against 0-3. AMENDMENT_10 §4 states before this run what GigaChat must show for that to be a property of training from scratch on Russian rather than of one model. Each card runs one model: first exposure_2 (iris row anchor; feature completion on mkb10_v2, okved2, oksm, okpdtr), then exposure_1 (iris header and row; header and row on mkb10_v2 and cardio_train). Conservative prices with src/price_plan.py (gigachat-moe family, 0.21 s per token as measured in G1): 5.8 h and 4.0 h, plus two downloads with float16 copies at about 0.3 h each and up to 0.25 h of waiting for the other card's copy before each: about 11.0 h for the later card, under the 11 h ceiling of AMENDMENT_10 §2. Guards: a cell starts only if its conservative price ends before 11.5 h of session (the host stops at 12); no cell starts after 10.5 h; the exposure_1 runs do not start after 8 h; a run stops after the iris row if under half of its answers are CSV rows, and then the driver starts no further run of that model. Cells not started are completed later by the same commands with --resume.",
-  "dataset_group": "canon,ru_exposure",
+  "session_id": "2026-12-19-block-C-G2-gigachat-h2-canon",
+  "purpose": "Session G2 (scope: amendments/AMENDMENT_10_GIGACHAT_SCOPE.md; packing: amendments/AMENDMENT_12_SESSION_PACKING.md). GigaChat-20B-A3B, after G1b measured the pair validly (iris row 66/142 and 53/142, header pass on both). In priority order: H2 on the base model (ru_probe in three subsets: hflabs_city and govdomains; mos_zemelnye_uchastki and the fresh control trudvsem_vacancies_2026; mos_torgovye_obekty), then H1 row completion on the canon for both members (probe), then the last two exposure_2 feature cells (cardio_train, telecom_churn) for both. Conservative prices (src/price_plan.py, gigachat-moe; G1b ran at 0.59-0.95 of them per cell, 0.64 overall): 9.3, 8.1, 4.2, 3.9, 3.9, 2.7 and 2.7 h, plus about 0.3 h per run to download and convert and up to 0.25 h of waiting for the other card's copy. That is more than two cards hold, on purpose (AMENDMENT_12): the queue is in priority order, the first free card takes the next run, a run does not start if its main cells could not finish, and a cell starts only if its conservative price ends before 11.5 h. Expected at G1b's pace: the three ru_probe runs and the base probe finish, about 10.5 h of session; what is not reached is listed as not started and runs in G3 with the same command (--resume).",
+  "dataset_group": "canon,ru_pre_cutoff,fresh_control,ru_exposure",
   "datasets": [
     "iris",
-    "mkb10_v2",
-    "okved2",
-    "oksm",
-    "okpdtr",
-    "cardio_train"
+    "uci-wine",
+    "openml-diabetes",
+    "titanic-train",
+    "adult-train",
+    "hflabs_city",
+    "govdomains",
+    "mos_zemelnye_uchastki",
+    "mos_torgovye_obekty",
+    "trudvsem_vacancies_2026",
+    "cardio_train",
+    "telecom_churn"
   ],
-  "attached_input": "The Kaggle dataset with the nine ru_exposure CSVs, as in G1 (the five this session uses are hash-checked before any weights load). Two Kaggle secrets: GITHUB_TOKEN (the repository is private; a fine-grained token with read-only access to its contents) and HF_TOKEN (each of the four runs downloads 82.4 GB). The notebook has to be imported once more: it now clones the repository outside /kaggle/working and copies the session's results into /kaggle/working/<session_id>, the only folder to download.",
+  "attached_input": "Two attached Kaggle datasets: the one with the ru_exposure CSVs, as in G1b (cardio_train comes from it), and the one with trudvsem_vacancies_2026.csv, the fresh control, as in session B8. Everything else is fetched from pinned sources and hash-checked before any weights load; a missing file stops the session in its first minutes, not later. Secrets GITHUB_TOKEN and HF_TOKEN, as in G1b. The notebook is unchanged since G1b: no re-import.",
   "variant": "raw",
   "prompt_language": "en",
   "load_in_4bit": true,
@@ -35,31 +41,47 @@
       "--stop-if-malformed"
     ],
     "plans": [
-      "exposure_2",
-      "exposure_1"
+      "ru_probe",
+      "probe",
+      "exposure_2"
     ],
     "note": "verified against the checkout before any weights are downloaded"
   },
   "runs": [
     {
       "model": "ai-sage/GigaChat-20B-A3B-base",
-      "extra": "--plan exposure_2 --only-cells iris.csv:row,mkb10_v2.csv:feature,okved2.csv:feature,oksm.csv:feature,okpdtr.csv:feature --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume",
-      "why": "ОКВЭД 2 names from codes on the pretrained model, with МКБ-10, ОКСМ and ОКПДТР beside it and the iris anchor; 5.8 h conservative. Converts first; the other card waits for the copy"
-    },
-    {
-      "model": "ai-sage/GigaChat-20B-A3B-instruct",
-      "extra": "--plan exposure_2 --only-cells iris.csv:row,mkb10_v2.csv:feature,okved2.csv:feature,oksm.csv:feature,okpdtr.csv:feature --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume",
-      "why": "the same cells, same seed, on the other card: the instruct side of the pair, as for YandexGPT"
+      "extra": "--plan ru_probe --group canon,ru_pre_cutoff,fresh_control --only-cells iris.csv:header,iris.csv:row,hflabs_city.csv:header,hflabs_city.csv:row,govdomains.csv:header,govdomains.csv:row --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume",
+      "why": "H2, base model, first subset: the iris anchor (header and row), then hflabs_city and govdomains; 9.3 h conservative. Converts first; the other card waits for the copy"
     },
     {
       "model": "ai-sage/GigaChat-20B-A3B-base",
-      "extra": "--plan exposure_1 --only-cells iris.csv:header,iris.csv:row,mkb10_v2.csv:header,mkb10_v2.csv:row,cardio_train.csv:header,cardio_train.csv:row --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume --start-before-hours 8",
-      "why": "the МКБ-10 rows (the far bin) and the cardio anchor on the pretrained model; 4.0 h conservative. Converts again: the first copy was deleted once the model was on its card"
+      "extra": "--plan ru_probe --group canon,ru_pre_cutoff,fresh_control --only-cells iris.csv:row,mos_zemelnye_uchastki.csv:header,mos_zemelnye_uchastki.csv:row,trudvsem_vacancies_2026.csv:header,trudvsem_vacancies_2026.csv:row --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume",
+      "why": "H2, base model, second subset, on the other card: the iris row anchor, Moscow land plots and the fresh control (published after the cutoff; a positive there would void the instrument, PREREGISTRATION.md §4); 8.1 h conservative"
+    },
+    {
+      "model": "ai-sage/GigaChat-20B-A3B-base",
+      "extra": "--plan ru_probe --group canon,ru_pre_cutoff,fresh_control --only-cells iris.csv:row,mos_torgovye_obekty.csv:header,mos_torgovye_obekty.csv:row --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume --start-before-hours 6.8",
+      "why": "H2, base model, last file: Moscow retail sites with the iris row anchor; 4.2 h conservative. Not started after 6.8 h, when its row cell could no longer finish"
+    },
+    {
+      "model": "ai-sage/GigaChat-20B-A3B-base",
+      "extra": "--plan probe --group canon,ru_exposure --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume --start-before-hours 8",
+      "why": "H1, base model: row completion on the five canon files (iris, wine, diabetes, titanic, adult); 3.9 h conservative. Not started after 8 h, when titanic could no longer finish"
     },
     {
       "model": "ai-sage/GigaChat-20B-A3B-instruct",
-      "extra": "--plan exposure_1 --only-cells iris.csv:header,iris.csv:row,mkb10_v2.csv:header,mkb10_v2.csv:row,cardio_train.csv:header,cardio_train.csv:row --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume --start-before-hours 8",
-      "why": "the same for the instruct model; whichever card is free first takes it"
+      "extra": "--plan probe --group canon,ru_exposure --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume --start-before-hours 8",
+      "why": "H1, instruct model: the same five cells, as for every other pair"
+    },
+    {
+      "model": "ai-sage/GigaChat-20B-A3B-instruct",
+      "extra": "--plan exposure_2 --group canon,ru_exposure --only-cells iris.csv:row,cardio_train.csv:feature,telecom_churn.csv:feature --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume --start-before-hours 9.7",
+      "why": "the last two exposure_2 feature cells, instruct model; the iris row is resumed from G1b (same configuration), so 2.7 h conservative. Lowest priority: on all eight models these cells are negative or inconclusive"
+    },
+    {
+      "model": "ai-sage/GigaChat-20B-A3B-base",
+      "extra": "--plan exposure_2 --group canon,ru_exposure --only-cells iris.csv:row,cardio_train.csv:feature,telecom_churn.csv:feature --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume --start-before-hours 9.7",
+      "why": "the same two cells for the base model"
     }
   ]
 }
