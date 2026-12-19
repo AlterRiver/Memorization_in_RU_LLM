@@ -579,7 +579,7 @@ should carry the contrast.
 
 ## 7 Deviations from the preregistration
 
-All eleven amendments are dated and in the repository. Each was committed
+All thirteen amendments are dated and in the repository. Each was committed
 before the data it governs, except where Table 8 says otherwise.
 
 | amendment | what changed | why |
@@ -595,6 +595,8 @@ before the data it governs, except where Table 8 says otherwise.
 | 9 | nine high-exposure Russian tables (H2e) | single-source files all negative; chosen before any was run |
 | 10 | GigaChat scope and prediction | a three-times-slower model; written before valid data |
 | 11 | H3 not testable at 80% power; second fresh control withdrawn | see below; written after blocks B and C |
+| 12 | a session may queue more runs than it can finish | scheduling only; no measurement affected |
+| 13 | H4 withdrawn | see below; written after blocks B and C |
 
 *Table 8. Amendments to the preregistration.*
 
@@ -603,9 +605,12 @@ accuracy by memorization, requires three seen datasets per model; only
 Qwen2.5-7B has three, two of them seen only by their first rows, and the
 preregistered power analysis, run on the authors' own effect sizes, gives at
 most 8% power in that case [@amend11]. H4, the effect of prompt language,
-has no form under the completion probe. ⟦Decision pending: one chat-mode
-session, or withdrawal.⟧ The second, construction-matched fresh control
-could only have invalidated positive H2 cells, and there are none. Finally,
+has no form under the completion probe. Under chat prompting, the English
+runs of the Mistral-Nemo pair, its planned test bed, are non-zero on one
+cell per model (Iris, 13 and 19 of 142), which leaves its cell-level tests
+nothing to compare; it is withdrawn [@amend13]. The second,
+construction-matched fresh control could only have invalidated positive H2
+cells, and there are none. Finally,
 we ran one serialization variant and one seed instead of four and three:
 verbatim memorization is defined on the published bytes, and greedy decoding
 at pinned revisions proved deterministic (§6.1).
