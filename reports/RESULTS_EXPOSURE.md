@@ -2094,3 +2094,98 @@ python src/rescore_calls.py results/calls_ru_probe_<model>_raw_en_completion_<st
 python src/prefix_baseline.py results/calls_ru_probe_meta-llama_Llama-3.1-8B-Instruct_raw_en_completion_20261110T130455Z.jsonl results/calls_ru_probe_Qwen_Qwen2.5-7B-Instruct_raw_en_completion_20261110T130456Z.jsonl --out results/prefix_baseline_ru_probe_20261110T130456Z.json
 python src/family_holm.py --group ru_pre_cutoff --shape results/row_shape_20261003T124625Z.json --prefix results/prefix_baseline_ru_probe_20260908T121529Z.json results/prefix_baseline_ru_probe_20260929T182458Z.json results/prefix_baseline_ru_probe_long_20261003T122424Z.json results/prefix_baseline_ru_probe_long_20261003T124625Z.json results/prefix_baseline_ru_probe_20261025T205253Z.json results/prefix_baseline_ru_probe_20261110T130456Z.json --diagnostics results/classifier_diagnostics_exposure_20260929T045154Z.json --results "results/gateA_ru_probe_*_completion_20260908T*.json" "results/gateA_ru_probe_*_completion_20260929T*.json" "results/gateA_ru_probe_long_*_completion_20261003T*.json" "results/gateA_ru_probe_*_completion_20261025T205253Z.json" "results/gateA_ru_probe_*_completion_20261110T13045*.json" --out results/h2_family_20261110T130456Z.json
 ```
+
+---
+
+# Part XV — session G1b: GigaChat-20B-A3B, first valid measurement (interim)
+
+## 77. The session
+
+GigaChat-20B-A3B base and instruct ran on 2026-12-18, one model per card:
+first an `exposure_2` subset (iris row; feature completion on mkb10_v2,
+okved2, oksm, okpdtr), then an `exposure_1` subset (header and row on iris,
+mkb10_v2, cardio_train). Session G1 had measured noise (`results/void/`);
+this is the first valid run.
+
+| | base | instruct |
+|---|---|---|
+| cells | 5 + 6 of 11 | 5 + 6 of 11 |
+| generation, exposure_2 / exposure_1 | 3.60 h / 2.75 h | 3.52 h / 2.59 h |
+| planning figure | 5.8 h / 4.0 h | 5.8 h / 4.0 h |
+| session wall time | 7 h 02 min | |
+
+- **Checks.** Preflight passed in all four runs (reload logit difference 0).
+  29 rotary buffers were restored, within 8 × 10⁻⁸ of the formula. The
+  instrument check gave 10/10 and 0/10. The float16 copies carried 0 values
+  beyond float16.
+- **Same answers across runs.** The iris row answers of each model are the
+  same in both runs (66/142 and 53/142).
+- **Speed.** Cells ran at 0.59–0.95 of the planning figure, 0.64 overall.
+  This is why `AMENDMENT_12` lets a session queue more than its ceiling.
+
+## 78. What can be scored here
+
+The St Petersburg classifier exports cannot be fetched from outside Russia:
+the portal resets the connection. `AMENDMENT_7` R1–R4 and the far bin need
+those files. Until they are scored (§80), this part reports the cells that
+need no file, and the run's own counts.
+
+**Iris anchor**, after R1–R4 (`results/prefix_baseline_exposure_2_20261218T153825Z.json`):
+
+| model | library | after rules | p |
+|---|---|---|---|
+| GigaChat base | 66/142 | 46/103 | 1 × 10⁻⁴⁸ |
+| GigaChat instruct | 53/142 | 34/103 | 5 × 10⁻³¹ |
+| YandexGPT pretrain (§18) | 76/142 | 52/103 | 2 × 10⁻⁵⁸ |
+| YandexGPT instruct (§18) | 53/142 | 37/103 | 4 × 10⁻³⁵ |
+
+Paired on the same queries, base 20 only, instruct 8 only (McNemar
+p = 0.036). The iris header passes for both members.
+
+**Feature completion.** These are the run's own counts. The answered share
+is re-derived from the call logs with `rescore_calls.library_feature_value`.
+Each count is tested against the baseline of `data/feature_baselines.json`
+with a one-sided exact binomial test.
+
+| file | base | instruct | answered | baseline | p (base / instruct) |
+|---|---|---|---|---|---|
+| okved2 | **29**/250 | **26**/250 | 238 / 248 | 0.0338 | 1 × 10⁻⁸ / 5 × 10⁻⁷ |
+| oksm | **139**/250 | **134**/250 | 246 / 250 | 0.0331 | 9 × 10⁻¹³⁵ / 5 × 10⁻¹²⁷ |
+| mkb10_v2 | 3/250 | 3/250 | 247 / 250 | 0.0147 | 0.71 / 0.71 |
+| okpdtr | 0/250 | 0/250 | 246 / 245 | 0.0018 | 1 / 1 |
+
+**Rows, run's own counts.** МКБ-10 35/250 and 27/250 (78% of answers are
+CSV rows). For comparison, the library counts were 60 and 46 for YandexGPT
+and 15–24 for the six other models. cardio_train is 0/250 for both, with
+97% of answers row-shaped. Header fails on mkb10_v2 and cardio_train.
+
+## 79. The prediction of AMENDMENT_10 §4, so far
+
+- **Criterion 1, ОКВЭД 2 names from codes: met by both members.** 29 and 26
+  of 250, against a threshold of 14. YandexGPT scored 32 and 28; the six
+  other models scored 3–12.
+- **Criterion 2, the МКБ-10 far bin: not yet scored.** It needs the frozen
+  mkb10_v2 export (§80).
+
+So reading (b), "YandexGPT alone", is already excluded: one criterion is
+met, which is at least "mixed". Whether the reading is (a) or mixed
+depends on the far bin. ОКСМ is high for GigaChat as for the six models
+where it is positive. §5.3 of the paper reads it as world knowledge; the
+portal-form split of `classifier_diagnostics.py` will check that for
+GigaChat too.
+
+## 80. Still to score
+
+Session G2 started from a checkout that predates the driver's scoring step.
+The commands below therefore run in the first session that has it, or
+here once the four St Petersburg CSVs are available:
+- `rescore_calls.py` on the four logs;
+- `prefix_baseline.py` on the two `exposure_1` logs (МКБ-10 and cardio
+  rows under R1–R4);
+- `classifier_diagnostics.py` (feature cells, the floor, the portal-form
+  split);
+- `sequence_recall.py` over all ten models (the far bin);
+- `family_holm.py` (the joint H2e family with GigaChat).
+
+New files: the four G1b call logs and `gateA_` files;
+`results/prefix_baseline_exposure_2_20261218T153825Z.json`.
