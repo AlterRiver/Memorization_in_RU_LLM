@@ -5,10 +5,18 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 python src/paper_tables.py
-pandoc paper.md --citeproc --standalone --embed-resources \
-  --css paper/build/style.css --metadata link-citations=true \
+python src/paper_appendix.py
+# a line "<!-- include: paper/tables/x.md -->" in paper.md is replaced by that file
+python - <<'PY'
+import re
+text = open("paper.md", encoding="utf-8").read()
+text = re.sub(r"<!-- include: (\S+) -->", lambda m: open(m.group(1), encoding="utf-8").read().rstrip(), text)
+open("paper/build/paper_full.md", "w", encoding="utf-8").write(text)
+PY
+pandoc paper/build/paper_full.md --citeproc --standalone --embed-resources \
+  --resource-path=. --css paper/build/style.css --metadata link-citations=true \
   -o paper/build/paper.html
-pandoc paper.md --citeproc -o paper/build/paper.docx
+pandoc paper/build/paper_full.md --citeproc --resource-path=. -o paper/build/paper.docx
 if node -e "require('playwright')" 2>/dev/null; then
   node -e "
 const { chromium } = require('playwright');

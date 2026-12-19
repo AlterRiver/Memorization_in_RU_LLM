@@ -41,3 +41,4 @@ AI/
 run*_gpu*.log
 paper/build/paper.html
 paper/build/paper.docx
+paper/build/paper_full.md

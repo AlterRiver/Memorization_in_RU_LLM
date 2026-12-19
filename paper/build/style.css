@@ -14,3 +14,5 @@ blockquote { color: #333; border-left: 3px solid #ccc; margin-left: 0; padding-l
 #refs { font-size: 9pt; }
 #refs div { margin-bottom: 0.35em; }
 @page { size: A4; margin: 20mm 18mm; }
+h2[id^="appendix"] ~ table { font-size: 7.5pt; }
+h2[id^="appendix"] ~ table th, h2[id^="appendix"] ~ table td { padding: 2px 4px; }
