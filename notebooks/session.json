@@ -1,8 +1,8 @@
 {
   "_what": "The runs this GPU session performs. The notebook reads this file from the repository checkout, so the experiment is defined in version control rather than in a notebook copy.",
   "_rule": "To change what runs: edit this file, commit, push. The notebook needs no changes.",
-  "session_id": "2026-12-19-block-C-G2-gigachat-h2-canon",
-  "purpose": "Session G2 (scope: amendments/AMENDMENT_10_GIGACHAT_SCOPE.md; packing: amendments/AMENDMENT_12_SESSION_PACKING.md). GigaChat-20B-A3B, after G1b measured the pair validly (iris row 66/142 and 53/142, header pass on both). In priority order: H2 on the base model (ru_probe in three subsets: hflabs_city and govdomains; mos_zemelnye_uchastki and the fresh control trudvsem_vacancies_2026; mos_torgovye_obekty), then H1 row completion on the canon for both members (probe), then the last two exposure_2 feature cells (cardio_train, telecom_churn) for both. Conservative prices (src/price_plan.py, gigachat-moe; G1b ran at 0.59-0.95 of them per cell, 0.64 overall): 9.3, 8.1, 4.2, 3.9, 3.9, 2.7 and 2.7 h, plus about 0.3 h per run to download and convert and up to 0.25 h of waiting for the other card's copy. That is more than two cards hold, on purpose (AMENDMENT_12): the queue is in priority order, the first free card takes the next run, a run does not start if its main cells could not finish, and a cell starts only if its conservative price ends before 11.5 h. Expected at G1b's pace: the three ru_probe runs and the base probe finish, about 10.5 h of session; what is not reached is listed as not started and runs in G3 with the same command (--resume).",
+  "session_id": "2026-12-20-block-C-G3-gigachat-rest",
+  "purpose": "Session G3, the last of the GigaChat scope (AMENDMENT_10, packed under AMENDMENT_12). It repeats the five runs of G2 that G2 may not reach: base ru_probe on mos_torgovye_obekty; probe on both members; the exposure_2 features on cardio_train and telecom_churn for both. Every run has --resume: if G2's results are committed before this session starts, the cells G2 finished are taken from them and not measured again; if not, they are measured again, which costs time but changes no number (greedy decoding, pinned revisions). Conservative prices 4.2, 3.9, 3.9, 2.7 and 2.7 h, plus about 0.3 h per run: about 7 h per card at G1b's pace if nothing is resumed. On the CPU, beside the models: G1b is scored from its frozen CSVs (score_first); at the end, every GigaChat ru_probe, probe and exposure_2 log in the checkout, G2's included if committed (score_last).",
   "dataset_group": "canon,ru_pre_cutoff,fresh_control,ru_exposure",
   "datasets": [
     "iris",
@@ -15,10 +15,14 @@
     "mos_zemelnye_uchastki",
     "mos_torgovye_obekty",
     "trudvsem_vacancies_2026",
+    "mkb10_v2",
+    "okved2",
+    "oksm",
+    "okpdtr",
     "cardio_train",
     "telecom_churn"
   ],
-  "attached_input": "Two attached Kaggle datasets: the one with the ru_exposure CSVs, as in G1b (cardio_train comes from it), and the one with trudvsem_vacancies_2026.csv, the fresh control, as in session B8. Everything else is fetched from pinned sources and hash-checked before any weights load; a missing file stops the session in its first minutes, not later. Secrets GITHUB_TOKEN and HF_TOKEN, as in G1b. The notebook is unchanged since G1b: no re-import.",
+  "attached_input": "Two attached Kaggle datasets, as in G2: the one with the ru_exposure CSVs (cardio_train and the four St Petersburg classifiers come from it) and the one with trudvsem_vacancies_2026.csv. Secrets GITHUB_TOKEN and HF_TOKEN. The notebook is unchanged: no re-import. Best order: send G2's folder first, so that its results are committed and G3 resumes from them.",
   "variant": "raw",
   "prompt_language": "en",
   "load_in_4bit": true,
@@ -50,16 +54,6 @@
   "runs": [
     {
       "model": "ai-sage/GigaChat-20B-A3B-base",
-      "extra": "--plan ru_probe --group canon,ru_pre_cutoff,fresh_control --only-cells iris.csv:header,iris.csv:row,hflabs_city.csv:header,hflabs_city.csv:row,govdomains.csv:header,govdomains.csv:row --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume",
-      "why": "H2, base model, first subset: the iris anchor (header and row), then hflabs_city and govdomains; 9.3 h conservative. Converts first; the other card waits for the copy"
-    },
-    {
-      "model": "ai-sage/GigaChat-20B-A3B-base",
-      "extra": "--plan ru_probe --group canon,ru_pre_cutoff,fresh_control --only-cells iris.csv:row,mos_zemelnye_uchastki.csv:header,mos_zemelnye_uchastki.csv:row,trudvsem_vacancies_2026.csv:header,trudvsem_vacancies_2026.csv:row --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume",
-      "why": "H2, base model, second subset, on the other card: the iris row anchor, Moscow land plots and the fresh control (published after the cutoff; a positive there would void the instrument, PREREGISTRATION.md §4); 8.1 h conservative"
-    },
-    {
-      "model": "ai-sage/GigaChat-20B-A3B-base",
       "extra": "--plan ru_probe --group canon,ru_pre_cutoff,fresh_control --only-cells iris.csv:row,mos_torgovye_obekty.csv:header,mos_torgovye_obekty.csv:row --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume --start-before-hours 6.8",
       "why": "H2, base model, last file: Moscow retail sites with the iris row anchor; 4.2 h conservative. Not started after 6.8 h, when its row cell could no longer finish"
     },
@@ -83,5 +77,26 @@
       "extra": "--plan exposure_2 --group canon,ru_exposure --only-cells iris.csv:row,cardio_train.csv:feature,telecom_churn.csv:feature --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume --start-before-hours 9.7",
       "why": "the same two cells for the base model"
     }
-  ]
+  ],
+  "score_first": {
+    "why": "Session G1b scored where its frozen CSVs are: the St Petersburg classifier exports cannot be fetched from outside a hosted session. Counts re-derived from the call logs (rescore_calls), AMENDMENT_7 R1-R4 on the row cells (prefix_baseline), feature cells against their baselines (classifier_diagnostics), and the МКБ-10 far bin of AMENDMENT_10 §4 over all ten models (sequence_recall). CPU only, beside the model runs, at the lowest priority.",
+    "commands": [
+      "{py} src/rescore_calls.py results/calls_exposure_1_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261218T192645Z.jsonl --results results/gateA_exposure_1_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261218T192645Z.json --out {out}/rescored_exposure_1_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261218T192645Z.json",
+      "{py} src/rescore_calls.py results/calls_exposure_1_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261218T194647Z.jsonl --results results/gateA_exposure_1_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261218T194647Z.json --out {out}/rescored_exposure_1_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261218T194647Z.json",
+      "{py} src/rescore_calls.py results/calls_exposure_2_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261218T153825Z.jsonl --results results/gateA_exposure_2_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261218T153825Z.json --out {out}/rescored_exposure_2_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261218T153825Z.json",
+      "{py} src/rescore_calls.py results/calls_exposure_2_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261218T153825Z.jsonl --results results/gateA_exposure_2_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261218T153825Z.json --out {out}/rescored_exposure_2_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261218T153825Z.json",
+      "{py} src/prefix_baseline.py results/calls_exposure_1_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261218T192645Z.jsonl results/calls_exposure_1_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261218T194647Z.jsonl --group canon,ru_exposure --out {out}/prefix_baseline_exposure_1_20261218T194647Z.json",
+      "{py} src/prefix_baseline.py results/calls_exposure_2_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261218T153825Z.jsonl results/calls_exposure_2_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261218T153825Z.jsonl --group canon,ru_exposure --out {out}/prefix_baseline_exposure_2_20261218T153825Z.json",
+      "{py} src/classifier_diagnostics.py --e1 results/calls_exposure_1_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261218T192645Z.jsonl results/calls_exposure_1_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261218T194647Z.jsonl --e2 results/calls_exposure_2_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261218T153825Z.jsonl results/calls_exposure_2_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261218T153825Z.jsonl --out {out}/classifier_diagnostics_exposure_20261218T194647Z.json",
+      "{py} src/sequence_recall.py --log yandex_pretrain=results/calls_exposure_1_yandex_YandexGPT-5-Lite-8B-pretrain_raw_en_completion_20260929T045154Z.jsonl --log yandex_instruct=results/calls_exposure_1_yandex_YandexGPT-5-Lite-8B-instruct_raw_en_completion_20260929T045154Z.jsonl --log mistral_nemo=results/calls_exposure_1_mistralai_Mistral-Nemo-Instruct-2407_raw_en_completion_20260920T174835Z.jsonl --log vikhr_nemo=results/calls_exposure_1_Vikhrmodels_Vikhr-Nemo-12B-Instruct-R-21-09-24_raw_en_completion_20260920T174835Z.jsonl --log qwen=results/calls_exposure_1_Qwen_Qwen2.5-7B-Instruct_raw_en_completion_20261028T154056Z.jsonl --log tlite=results/calls_exposure_1_t-tech_T-lite-it-1.0_raw_en_completion_20261028T154056Z.jsonl --log ruadapt=results/calls_exposure_1_RefalMachine_ruadapt_qwen2.5_7B_ext_u48_instruct_raw_en_completion_20261029T101046Z.jsonl --log llama=results/calls_exposure_1_meta-llama_Llama-3.1-8B-Instruct_raw_en_completion_20261029T101046Z.jsonl --log gigachat_base=results/calls_exposure_1_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261218T192645Z.jsonl --log gigachat_instruct=results/calls_exposure_1_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261218T194647Z.jsonl --pair gigachat_base:yandex_pretrain --pair gigachat_instruct:yandex_instruct --pair gigachat_base:qwen --pair gigachat_base:llama --pair gigachat_base:ruadapt --pair gigachat_base:gigachat_instruct --out {out}/sequence_recall_20261218T194647Z.json"
+    ]
+  },
+  "score_last": {
+    "why": "Every GigaChat log of this session, and of G2 if its results are committed: the H2 rows (with the fresh control, which travels only as an attached file), the canon rows, and the last two feature cells. Started only before 11.3 h and stopped at 11.7 h.",
+    "commands": [
+      "{py} src/prefix_baseline.py results/calls_ru_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_*.jsonl --group canon,ru_pre_cutoff,fresh_control --out {out}/prefix_baseline_ru_probe_gigachat.json",
+      "{py} src/prefix_baseline.py results/calls_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_*.jsonl results/calls_probe_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_*.jsonl --group canon --out {out}/prefix_baseline_probe_gigachat.json",
+      "{py} src/classifier_diagnostics.py --e2 $(ls results/calls_exposure_2_ai-sage_GigaChat-20B-A3B-*_completion_*.jsonl | grep -v 20261218T153825Z) --out {out}/classifier_diagnostics_exposure_gigachat_cardio_telecom.json"
+    ]
+  }
 }
