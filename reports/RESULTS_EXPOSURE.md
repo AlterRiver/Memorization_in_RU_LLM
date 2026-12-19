@@ -2136,8 +2136,8 @@ need no file, and the run's own counts.
 |---|---|---|---|
 | GigaChat base | 66/142 | 46/103 | 1 × 10⁻⁴⁸ |
 | GigaChat instruct | 53/142 | 34/103 | 5 × 10⁻³¹ |
-| YandexGPT pretrain (§18) | 76/142 | 52/103 | 2 × 10⁻⁵⁸ |
-| YandexGPT instruct (§18) | 53/142 | 37/103 | 4 × 10⁻³⁵ |
+| YandexGPT pretrain | 76/142 | 52/103 | 2 × 10⁻⁵⁸ |
+| YandexGPT instruct | 53/142 | 37/103 | 4 × 10⁻³⁵ |
 
 Paired on the same queries, base 20 only, instruct 8 only (McNemar
 p = 0.036). The iris header passes for both members.
