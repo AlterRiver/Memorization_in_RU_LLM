@@ -13,7 +13,10 @@ The steps, in the order the notebook calls them:
   prepare_data      adopt the attached files and rebuild the rest, every one
                     checked against its frozen hash before any weights load;
   check_hardware    an accelerator is present and 4-bit loading works here;
-  run               each model at its pinned revision, one per card;
+  run               each model at its pinned revision, one per card; the
+                    session's CPU scoring commands, if it lists any, run
+                    beside the models (`score_first`) and after them
+                    (`score_last`);
   summarize         one paragraph per results file.
 
 Outputs. A hosted session saves everything under /kaggle/working, so the
@@ -26,6 +29,7 @@ what to download.
 import glob
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -177,6 +181,66 @@ def collect(session, before):
     return produced
 
 
+# ------------------------------------------------------------------ scoring
+
+def session_hours():
+    """Hours since the notebook started, or None without the clock."""
+    try:
+        return (time.time() - float(os.environ["SESSION_STARTED_AT"])) / 3600
+    except (KeyError, ValueError):
+        return None
+
+
+def start_scoring(session, key):
+    """Start the session's CPU scoring commands for `key`, in the background.
+
+    The St Petersburg and data.mos.ru exports and the fresh control cannot be
+    fetched from outside a hosted session, so the scripts that need the frozen
+    CSVs (src/prefix_baseline.py, classifier_diagnostics.py, sequence_recall.py,
+    rescore_calls.py) run here, where the session has just hash-checked them.
+    Each command is a string in notebooks/session.json; `{py}` is this
+    interpreter and `{out}` the session's output folder, where every scored file
+    is written. The commands run one after another at the lowest priority, a
+    failing one does not stop the next, and nothing here can stop a model run.
+    """
+    commands = (session.get(key) or {}).get("commands") or []
+    if not commands:
+        return None
+    out = output_dir(session)
+    lines = []
+    for raw in commands:
+        cmd = raw.format(py=sys.executable, out=out)
+        lines.append(f"echo {shlex.quote('$ ' + cmd)}; nice -n 19 {cmd}; echo \"[exit $?]\"; echo")
+    log = open(os.path.join(out, f"{key}.log"), "w", encoding="utf-8")
+    process = subprocess.Popen("\n".join(lines), shell=True, cwd=ROOT, stdout=log,
+                               stderr=subprocess.STDOUT, text=True, start_new_session=True,
+                               env=dict(os.environ, PYTHONUTF8="1"))
+    print(f"[score] {key}: {len(commands)} commands started in the background -> {key}.log",
+          flush=True)
+    return {"process": process, "log": log, "key": key}
+
+
+def finish_scoring(job, until_hours):
+    """Wait for a scoring job, but not past `until_hours` of session."""
+    if job is None:
+        return
+    while job["process"].poll() is None:
+        hours = session_hours()
+        if hours is not None and hours > until_hours:
+            try:  # the whole group: the shell and the command it is running
+                os.killpg(job["process"].pid, 9)
+            except OSError:
+                job["process"].kill()
+            job["process"].wait(timeout=30)
+            job["log"].write(f"\n[stopped at {hours:.2f} h of session: scoring may not run past "
+                             f"{until_hours} h]\n")
+            print(f"[score] {job['key']}: stopped at {hours:.2f} h", flush=True)
+            break
+        time.sleep(30)
+    job["log"].close()
+    print(f"[score] {job['key']}: finished, exit status {job['process'].returncode}", flush=True)
+
+
 def command(session, run):
     return (f"{sys.executable} -u src/run_hf_gate.py --model {run['model']} "
             f"--group {session['dataset_group']} --variant {session['variant']} "
@@ -272,6 +336,11 @@ def run(session):
     session["_before"] = before
     for stale in glob.glob(os.path.join(ROOT, "run*_gpu*.log")):  # a checkout reused
         os.remove(stale)
+    try:
+        scoring = start_scoring(session, "score_first")
+    except Exception as e:  # noqa: BLE001 — scoring must never stop a measurement
+        print(f"[score] score_first not started: {type(e).__name__}: {e}", flush=True)
+        scoring = None
     runs = session["runs"]
     gpus = list(range(torch.cuda.device_count()))
     if session.get("parallel") and len(gpus) > 1:
@@ -302,6 +371,15 @@ def run(session):
                   flush=True)
             print(f"collected {len(collect(session, before))} files so far", flush=True)
             pending = _drop_broken_model(path, one["model"], pending)
+    try:
+        finish_scoring(scoring, until_hours=11.6)
+        hours = session_hours()
+        if session.get("score_last") and (hours is None or hours < 11.3):
+            finish_scoring(start_scoring(session, "score_last"), until_hours=11.7)
+        elif session.get("score_last"):
+            print(f"[score] score_last not started: {hours:.2f} h of session", flush=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"[score] {type(e).__name__}: {e}", flush=True)
     return collect(session, before)
 
 
