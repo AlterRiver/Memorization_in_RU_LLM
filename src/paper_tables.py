@@ -149,6 +149,14 @@ def library_zero(model, dataset):
 
 # ---------------------------------------------------------------- the verdicts
 
+def share(k, n):
+    """The label of a scored cell: the share of queries reproduced, "0" for none."""
+    if not k or not n:
+        return "0"
+    pct = 100 * k / n
+    return "<1%" if pct < 0.5 else f"{pct:.0f}%"
+
+
 def canon_verdict(row, header):
     """The verbatim verdict of PREREGISTRATION.md §5 on a canon file."""
     if row is None and header is None:
@@ -182,9 +190,11 @@ def build(figures=True):
             mark = ""
             if verdict == "positive":
                 if row and row.get("p") is not None and row["p"] < 0.05:
-                    mark = f"{100 * row['matches'] / row['n']:.0f}%"
+                    mark = share(row["matches"], row["n"])
                 else:
                     mark = "H"
+            elif verdict == "negative":
+                mark = share((row or {}).get("matches"), (row or {}).get("n"))
             grid[(model, dataset)] = (verdict, mark)
     family_cells = defaultdict(list)
     for cell in h2["cells"] + h2e["cells"]:
@@ -207,14 +217,18 @@ def build(figures=True):
                 row_pos = [c for c in pos if c["test"] == "row"]
                 if row_pos:
                     k, n = map(int, row_pos[0]["count"].split("/"))
-                    mark = f"{100 * k / n:.0f}%"
+                    mark = share(k, n)
                 else:
                     mark = "F"
                 grid[(model, dataset)] = ("positive", mark)
             elif all(v == "inconclusive" for v in verdicts):
                 grid[(model, dataset)] = ("inconclusive", "")
             else:
-                grid[(model, dataset)] = ("negative", "")
+                # the row cell's share where there is one, else the feature cell's
+                scored = [c for c in cells if c["verdict"].lower() != "inconclusive" and "/" in c.get("count", "")]
+                scored.sort(key=lambda c: c["test"] != "row")
+                k, n = map(int, scored[0]["count"].split("/")) if scored else (0, 0)
+                grid[(model, dataset)] = ("negative", share(k, n))
     numbers["map"] = {f"{LABEL[m]} | {d}": list(v) for (m, d), v in grid.items()}
 
     # ---- H1: the canon
@@ -373,7 +387,7 @@ def write_table(name, lines):
 # -------------------------------------------------------------------- figures
 
 INK, INK2, SURFACE = "#191919", "#666666", "#ffffff"
-POSITIVE, NEGATIVE, INCONCLUSIVE = "#2b3a55", "#e6e6e6", "#ffffff"
+POSITIVE, NEGATIVE, INCONCLUSIVE = "#2b3a55", "#d6dde8", "#ffffff"
 GROUP_COLOR = {"control": "#257de0", "adapted": "#f47230", "scratch": "#00b894"}
 
 
@@ -402,13 +416,15 @@ def figure_map(grid):
             face = {"positive": POSITIVE, "negative": NEGATIVE, "inconclusive": INCONCLUSIVE,
                     "not run": SURFACE}.get(verdict, NEGATIVE)
             ax.add_patch(Rectangle((x0 + 0.04, y + 0.06), 0.92, 0.88, facecolor=face,
-                                   edgecolor="#bdbdbd" if verdict in ("inconclusive",) else SURFACE,
-                                   hatch="////" if verdict == "inconclusive" else None, linewidth=0.6))
+                                   edgecolor="#bdbdbd" if verdict in ("inconclusive", "not run") else SURFACE,
+                                   hatch="////" if verdict == "inconclusive" else None,
+                                   linestyle=(0, (2, 2)) if verdict == "not run" else "-", linewidth=0.6))
             if verdict == "not run":
                 ax.text(x0 + 0.5, y + 0.5, "–", ha="center", va="center", color=INK2, fontsize=8)
             elif mark:
-                ax.text(x0 + 0.5, y + 0.5, mark, ha="center", va="center", color=SURFACE,
-                        fontsize=7.5, fontweight="bold")
+                ax.text(x0 + 0.5, y + 0.5, mark, ha="center", va="center",
+                        color=SURFACE if verdict == "positive" else INK, fontsize=7.5,
+                        fontweight="bold" if verdict == "positive" else "normal")
     ax.set_xlim(-0.2, xs[-1] + 1.2)
     ax.set_ylim(-0.2, len(models) + 1.6)
     ax.set_yticks([len(models) - 1 - i + 0.5 for i in range(len(models))])
@@ -434,12 +450,13 @@ def figure_map(grid):
     for side in ("top", "right", "left", "bottom"):
         ax.spines[side].set_visible(False)
     ax.tick_params(length=0)
-    legend = [Patch(facecolor=POSITIVE, label="positive (label: rows reproduced after the rules; "
-                                              "H = header test only; F = feature completion)"),
-              Patch(facecolor=NEGATIVE, label="negative"),
+    legend = [Patch(facecolor=POSITIVE, label="positive: significant after the rules (label: share of rows "
+                                              "reproduced; H = header test; F = feature completion)"),
+              Patch(facecolor=NEGATIVE, label="negative: tested, not significant (label: share reproduced, "
+                                              "0 = none)"),
               Patch(facecolor=INCONCLUSIVE, edgecolor="#bdbdbd", hatch="////",
-                    label="inconclusive (most answers not in the table's shape)"),
-              Patch(facecolor=SURFACE, edgecolor="#bdbdbd", label="not run")]
+                    label="inconclusive: tested, most answers not in the table's shape"),
+              Patch(facecolor=SURFACE, edgecolor="#bdbdbd", linestyle=(0, (2, 2)), label="not run")]
     legend += [Patch(facecolor=GROUP_COLOR[g], label=GROUP_NAME[g]) for g in ("control", "adapted", "scratch")]
     ax.legend(handles=legend, loc="upper center", bbox_to_anchor=(0.5, -0.42), ncol=2, frameon=False,
               fontsize=7.5)

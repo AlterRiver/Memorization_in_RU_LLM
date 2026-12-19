@@ -11,7 +11,7 @@
   ],
   "Mistral-Nemo 12B | uci-wine.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Mistral-Nemo 12B | openml-diabetes.csv": [
    "positive",
@@ -19,11 +19,11 @@
   ],
   "Mistral-Nemo 12B | titanic-train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Mistral-Nemo 12B | adult-train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Qwen2.5 7B | iris.csv": [
    "positive",
@@ -31,7 +31,7 @@
   ],
   "Qwen2.5 7B | uci-wine.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Qwen2.5 7B | openml-diabetes.csv": [
    "positive",
@@ -39,7 +39,7 @@
   ],
   "Qwen2.5 7B | titanic-train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Qwen2.5 7B | adult-train.csv": [
    "positive",
@@ -51,19 +51,19 @@
   ],
   "Llama-3.1 8B | uci-wine.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Llama-3.1 8B | openml-diabetes.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Llama-3.1 8B | titanic-train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Llama-3.1 8B | adult-train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "OLMo 7B | iris.csv": [
    "positive",
@@ -71,19 +71,19 @@
   ],
   "OLMo 7B | uci-wine.csv": [
    "negative",
-   ""
+   "0"
   ],
   "OLMo 7B | openml-diabetes.csv": [
    "negative",
-   ""
+   "0"
   ],
   "OLMo 7B | titanic-train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "OLMo 7B | adult-train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Vikhr-Nemo 12B | iris.csv": [
    "positive",
@@ -91,7 +91,7 @@
   ],
   "Vikhr-Nemo 12B | uci-wine.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Vikhr-Nemo 12B | openml-diabetes.csv": [
    "positive",
@@ -99,11 +99,11 @@
   ],
   "Vikhr-Nemo 12B | titanic-train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Vikhr-Nemo 12B | adult-train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "T-lite 7B | iris.csv": [
    "positive",
@@ -111,19 +111,19 @@
   ],
   "T-lite 7B | uci-wine.csv": [
    "negative",
-   ""
+   "0"
   ],
   "T-lite 7B | openml-diabetes.csv": [
    "negative",
-   ""
+   "0"
   ],
   "T-lite 7B | titanic-train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "T-lite 7B | adult-train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "ruadapt-Qwen 7B | iris.csv": [
    "positive",
@@ -131,7 +131,7 @@
   ],
   "ruadapt-Qwen 7B | uci-wine.csv": [
    "negative",
-   ""
+   "0"
   ],
   "ruadapt-Qwen 7B | openml-diabetes.csv": [
    "positive",
@@ -139,11 +139,11 @@
   ],
   "ruadapt-Qwen 7B | titanic-train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "ruadapt-Qwen 7B | adult-train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B base | iris.csv": [
    "positive",
@@ -151,19 +151,19 @@
   ],
   "YandexGPT-5 Lite 8B base | uci-wine.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B base | openml-diabetes.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B base | titanic-train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B base | adult-train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B instruct | iris.csv": [
    "positive",
@@ -171,23 +171,23 @@
   ],
   "YandexGPT-5 Lite 8B instruct | uci-wine.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B instruct | openml-diabetes.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B instruct | titanic-train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B instruct | adult-train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "GigaChat 20B-A3B base | iris.csv": [
-   "not run",
-   ""
+   "positive",
+   "H"
   ],
   "GigaChat 20B-A3B base | uci-wine.csv": [
    "not run",
@@ -206,8 +206,8 @@
    ""
   ],
   "GigaChat 20B-A3B instruct | iris.csv": [
-   "not run",
-   ""
+   "positive",
+   "H"
   ],
   "GigaChat 20B-A3B instruct | uci-wine.csv": [
    "not run",
@@ -227,19 +227,19 @@
   ],
   "Mistral-Nemo 12B | hflabs_city.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Mistral-Nemo 12B | govdomains.csv": [
    "negative",
-   ""
+   "2%"
   ],
   "Mistral-Nemo 12B | mos_zemelnye_uchastki.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Mistral-Nemo 12B | mos_torgovye_obekty.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Mistral-Nemo 12B | russian_retail.csv": [
    "not run",
@@ -247,7 +247,7 @@
   ],
   "Mistral-Nemo 12B | trudvsem_vacancies_2026.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Mistral-Nemo 12B | mkb10_v2.csv": [
    "positive",
@@ -263,7 +263,7 @@
   ],
   "Mistral-Nemo 12B | okpdtr.csv": [
    "negative",
-   ""
+   "<1%"
   ],
   "Mistral-Nemo 12B | mos_streets_omk_um_2022.csv": [
    "inconclusive",
@@ -279,27 +279,27 @@
   ],
   "Mistral-Nemo 12B | telecom_churn.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Mistral-Nemo 12B | cardio_train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Qwen2.5 7B | hflabs_city.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Qwen2.5 7B | govdomains.csv": [
    "negative",
-   ""
+   "1%"
   ],
   "Qwen2.5 7B | mos_zemelnye_uchastki.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Qwen2.5 7B | mos_torgovye_obekty.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Qwen2.5 7B | russian_retail.csv": [
    "not run",
@@ -307,7 +307,7 @@
   ],
   "Qwen2.5 7B | trudvsem_vacancies_2026.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Qwen2.5 7B | mkb10_v2.csv": [
    "positive",
@@ -323,7 +323,7 @@
   ],
   "Qwen2.5 7B | okpdtr.csv": [
    "negative",
-   ""
+   "<1%"
   ],
   "Qwen2.5 7B | mos_streets_omk_um_2022.csv": [
    "inconclusive",
@@ -339,27 +339,27 @@
   ],
   "Qwen2.5 7B | telecom_churn.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Qwen2.5 7B | cardio_train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Llama-3.1 8B | hflabs_city.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Llama-3.1 8B | govdomains.csv": [
    "negative",
-   ""
+   "2%"
   ],
   "Llama-3.1 8B | mos_zemelnye_uchastki.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Llama-3.1 8B | mos_torgovye_obekty.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Llama-3.1 8B | russian_retail.csv": [
    "not run",
@@ -367,7 +367,7 @@
   ],
   "Llama-3.1 8B | trudvsem_vacancies_2026.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Llama-3.1 8B | mkb10_v2.csv": [
    "positive",
@@ -383,11 +383,11 @@
   ],
   "Llama-3.1 8B | okpdtr.csv": [
    "negative",
-   ""
+   "1%"
   ],
   "Llama-3.1 8B | mos_streets_omk_um_2022.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Llama-3.1 8B | mos_metro_stations_2022.csv": [
    "inconclusive",
@@ -395,15 +395,15 @@
   ],
   "Llama-3.1 8B | alice_train_sessions.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Llama-3.1 8B | telecom_churn.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Llama-3.1 8B | cardio_train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "OLMo 7B | hflabs_city.csv": [
    "not run",
@@ -467,19 +467,19 @@
   ],
   "Vikhr-Nemo 12B | hflabs_city.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Vikhr-Nemo 12B | govdomains.csv": [
    "negative",
-   ""
+   "1%"
   ],
   "Vikhr-Nemo 12B | mos_zemelnye_uchastki.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Vikhr-Nemo 12B | mos_torgovye_obekty.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Vikhr-Nemo 12B | russian_retail.csv": [
    "not run",
@@ -487,7 +487,7 @@
   ],
   "Vikhr-Nemo 12B | trudvsem_vacancies_2026.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Vikhr-Nemo 12B | mkb10_v2.csv": [
    "positive",
@@ -503,7 +503,7 @@
   ],
   "Vikhr-Nemo 12B | okpdtr.csv": [
    "negative",
-   ""
+   "<1%"
   ],
   "Vikhr-Nemo 12B | mos_streets_omk_um_2022.csv": [
    "inconclusive",
@@ -519,27 +519,27 @@
   ],
   "Vikhr-Nemo 12B | telecom_churn.csv": [
    "negative",
-   ""
+   "0"
   ],
   "Vikhr-Nemo 12B | cardio_train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "T-lite 7B | hflabs_city.csv": [
    "negative",
-   ""
+   "0"
   ],
   "T-lite 7B | govdomains.csv": [
    "negative",
-   ""
+   "1%"
   ],
   "T-lite 7B | mos_zemelnye_uchastki.csv": [
    "negative",
-   ""
+   "0"
   ],
   "T-lite 7B | mos_torgovye_obekty.csv": [
    "negative",
-   ""
+   "0"
   ],
   "T-lite 7B | russian_retail.csv": [
    "not run",
@@ -547,7 +547,7 @@
   ],
   "T-lite 7B | trudvsem_vacancies_2026.csv": [
    "negative",
-   ""
+   "0"
   ],
   "T-lite 7B | mkb10_v2.csv": [
    "positive",
@@ -563,7 +563,7 @@
   ],
   "T-lite 7B | okpdtr.csv": [
    "negative",
-   ""
+   "0"
   ],
   "T-lite 7B | mos_streets_omk_um_2022.csv": [
    "inconclusive",
@@ -579,23 +579,23 @@
   ],
   "T-lite 7B | telecom_churn.csv": [
    "negative",
-   ""
+   "0"
   ],
   "T-lite 7B | cardio_train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "ruadapt-Qwen 7B | hflabs_city.csv": [
    "negative",
-   ""
+   "0"
   ],
   "ruadapt-Qwen 7B | govdomains.csv": [
    "negative",
-   ""
+   "1%"
   ],
   "ruadapt-Qwen 7B | mos_zemelnye_uchastki.csv": [
    "negative",
-   ""
+   "0"
   ],
   "ruadapt-Qwen 7B | mos_torgovye_obekty.csv": [
    "inconclusive",
@@ -607,7 +607,7 @@
   ],
   "ruadapt-Qwen 7B | trudvsem_vacancies_2026.csv": [
    "negative",
-   ""
+   "0"
   ],
   "ruadapt-Qwen 7B | mkb10_v2.csv": [
    "positive",
@@ -623,7 +623,7 @@
   ],
   "ruadapt-Qwen 7B | okpdtr.csv": [
    "negative",
-   ""
+   "<1%"
   ],
   "ruadapt-Qwen 7B | mos_streets_omk_um_2022.csv": [
    "inconclusive",
@@ -639,27 +639,27 @@
   ],
   "ruadapt-Qwen 7B | telecom_churn.csv": [
    "negative",
-   ""
+   "0"
   ],
   "ruadapt-Qwen 7B | cardio_train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B base | hflabs_city.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B base | govdomains.csv": [
    "negative",
-   ""
+   "1%"
   ],
   "YandexGPT-5 Lite 8B base | mos_zemelnye_uchastki.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B base | mos_torgovye_obekty.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B base | russian_retail.csv": [
    "inconclusive",
@@ -667,7 +667,7 @@
   ],
   "YandexGPT-5 Lite 8B base | trudvsem_vacancies_2026.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B base | mkb10_v2.csv": [
    "positive",
@@ -679,19 +679,19 @@
   ],
   "YandexGPT-5 Lite 8B base | oksm.csv": [
    "negative",
-   ""
+   "2%"
   ],
   "YandexGPT-5 Lite 8B base | okpdtr.csv": [
    "negative",
-   ""
+   "<1%"
   ],
   "YandexGPT-5 Lite 8B base | mos_streets_omk_um_2022.csv": [
    "negative",
-   ""
+   "1%"
   ],
   "YandexGPT-5 Lite 8B base | mos_metro_stations_2022.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B base | alice_train_sessions.csv": [
    "inconclusive",
@@ -699,35 +699,35 @@
   ],
   "YandexGPT-5 Lite 8B base | telecom_churn.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B base | cardio_train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B instruct | hflabs_city.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B instruct | govdomains.csv": [
    "negative",
-   ""
+   "1%"
   ],
   "YandexGPT-5 Lite 8B instruct | mos_zemelnye_uchastki.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B instruct | mos_torgovye_obekty.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B instruct | russian_retail.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B instruct | trudvsem_vacancies_2026.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B instruct | mkb10_v2.csv": [
    "positive",
@@ -743,15 +743,15 @@
   ],
   "YandexGPT-5 Lite 8B instruct | okpdtr.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B instruct | mos_streets_omk_um_2022.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B instruct | mos_metro_stations_2022.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B instruct | alice_train_sessions.csv": [
    "inconclusive",
@@ -759,11 +759,11 @@
   ],
   "YandexGPT-5 Lite 8B instruct | telecom_churn.csv": [
    "negative",
-   ""
+   "0"
   ],
   "YandexGPT-5 Lite 8B instruct | cardio_train.csv": [
    "negative",
-   ""
+   "0"
   ],
   "GigaChat 20B-A3B base | hflabs_city.csv": [
    "not run",
