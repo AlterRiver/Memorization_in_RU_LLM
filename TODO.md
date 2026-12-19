@@ -483,14 +483,10 @@ session itself is `notebooks/session.json`.
 
 ## Block D — H4: prompt language
 
-- [ ] H4a runs under chat prompting only — the completion probe has no instruction
-      to translate (`AMENDMENT_6` §4). Every cell positive under either probe, plus
-      the full canon, is re-run under Russian instructions.
-- [ ] Number-format normalisation before string comparison (Ward's caveat) — without
-      it a decimal-comma artefact masquerades as a language effect.
-- [ ] McNemar over paired verdicts; Wilcoxon over per-cell rates.
-- [ ] Exploratory arbiter: on `obfuscated` probes an instruction-driven gap should
-      collapse.
+- [x] Withdrawn, H4a and H4b (`AMENDMENT_13`, 2026-12-19, author's
+      decision). Under chat prompting the Nemo pair's English runs are
+      non-zero on one cell each (Iris 13 and 19 of 142), so the cell-level
+      tests have nothing to compare.
 
 ## Block E — H3: few-shot inflation
 
@@ -520,7 +516,7 @@ Still to obtain before the final text:
       paragraph, §5.3 replication paragraph, conclusion. Add GigaChat to
       the MODELS list's data in `src/paper_tables.py` (it is already
       listed) and rebuild.
-- [ ] D1 (H4a) or its withdrawal (author's decision) → AMENDMENT_12.
+- [x] H4 withdrawn (`AMENDMENT_13`).
 - [x] E3 withdrawn and H3 closed (`AMENDMENT_11`).
 - [ ] E2 corpus-composition table, verified personally (delegated
       2026-09-09). Not cited in the draft; add only if verified.
