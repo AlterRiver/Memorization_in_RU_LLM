@@ -2161,6 +2161,8 @@ and 15–24 for the six other models. cardio_train is 0/250 for both, with
 
 ## 79. The prediction of AMENDMENT_10 §4, so far
 
+*Superseded by §84: both criteria are met, reading (a).*
+
 - **Criterion 1, ОКВЭД 2 names from codes: met by both members.** 29 and 26
   of 250, against a threshold of 14. YandexGPT scored 32 and 28; the six
   other models scored 3–12.
@@ -2176,6 +2178,8 @@ GigaChat too.
 
 ## 80. Still to score
 
+*Done in session G3; see Part XVI.*
+
 Session G2 started from a checkout that predates the driver's scoring step.
 The commands below therefore run in the first session that has it, or
 here once the four St Petersburg CSVs are available:
@@ -2189,3 +2193,110 @@ here once the four St Petersburg CSVs are available:
 
 New files: the four G1b call logs and `gateA_` files;
 `results/prefix_baseline_exposure_2_20261218T153825Z.json`.
+
+---
+
+# Part XVI — session G3: GigaChat-20B-A3B, canon, H2 retail, the far bin
+
+Session G2 sat in the Kaggle queue and never ran. G3 ran on 2026-12-20 from
+commit `6beb217`, 09:52–17:04 UTC (7 h 12 min). It also ran the scoring
+steps that §80 left open, on Kaggle, where the St Petersburg exports can be
+fetched. The two H2 runs G2 would have made (four files on GigaChat base)
+are now session G2b.
+
+## 81. The session
+
+| card | run | cells | generation |
+|---|---|---|---|
+| 0 | `ru_probe` base: iris row, Moscow retail sites | 3 | 2.81 h |
+| 0 | `probe` instruct: five canon rows | 5 | 2.71 h |
+| 1 | `probe` base: five canon rows | 5 | 2.69 h |
+| 1 | `exposure_2` instruct: cardio and telecom features | 2 (+ iris resumed) | 1.59 h |
+| 1 | `exposure_2` base: the same | 2 (+ iris resumed) | 1.59 h |
+
+- **Checks.** The preflight passed in all five runs: reload logit
+  difference 0, buffers restored within 7 × 10⁻⁸, cache and no-cache
+  tokens equal. The instrument check gave 10/10 and 0/10 each time.
+- **Same answers.** The iris row gave 66/142 (base) and 53/142 (instruct)
+  in every run, as in G1b.
+- **Scoring on Kaggle.** `rescore_calls.py` on the four G1b logs,
+  `prefix_baseline.py` on both `exposure_1` logs, `classifier_diagnostics.py`
+  and `sequence_recall.py`. Re-running the canon scoring here
+  reproduced 5/5 cells exactly.
+
+## 82. Canon (H1, H1b)
+
+| file | base: library / after rules | instruct: library / after rules |
+|---|---|---|
+| Iris | 66 / **46/103** (p = 1 × 10⁻⁴⁸) | 53 / **34/103** (p = 5 × 10⁻³¹) |
+| Wine | 0 / 0/170 | 0 / 0/170 |
+| Diabetes | 0 / 0/250 | 0 / 0/250 |
+| Titanic | 0 / 0/250 | 0 / 0/250 |
+| Adult | 0 / 0/97 | 0 / 0/97 |
+
+GigaChat looks like the other nine models: Iris only. Instruction tuning
+attenuates the Iris row (paired, base 20 only, instruct 8 only, McNemar
+p = 0.036), as it does for YandexGPT.
+
+## 83. H2 (Russian open data), interim
+
+Moscow retail sites, base: header fails, row 0/234 after R1 (well-formed
+63%, above the 0.5 floor), so negative. The H2 family now has 35 cells:
+33 negative, 2 inconclusive, smallest raw p 0.73. No earlier cell changed
+verdict or Holm p (`results/h2_family_20261220T095432Z.json`). Four
+GigaChat base files remain (G2b): HFLabs cities, federal domains, Moscow
+land plots and the fresh 2026 vacancies.
+
+## 84. Classifiers (H2e) and the prediction of AMENDMENT_10 §4
+
+**Rows under R1–R4** (`results/prefix_baseline_exposure_1_20261218T194647Z.json`):
+ICD-10 26/223 (base) and 19/223 (instruct), both positive
+(Holm p 1 × 10⁻⁴² and 2 × 10⁻²⁸); base ahead of instruct (McNemar
+p = 0.039). cardio rows 0 for both.
+
+**Features.** cardio 0/250 and telecom 1/250 for both members, negative.
+OKSM's high counts (139 and 134) fall to 0/25 on the names the portal
+spells its own way, so it is world knowledge, as for the other models.
+
+**The far bin of ICD-10** (`results/sequence_recall_20261218T194647Z.json`):
+
+| model | far names of 121 | vs pooled 7/726 of six non-scratch models |
+|---|---|---|
+| GigaChat base | **9** | p = 3 × 10⁻⁶ |
+| GigaChat instruct | **6** | p = 0.001 |
+| YandexGPT base / instruct | 18 / 18 | p = 3 × 10⁻¹⁶ |
+| the six others | 0–3 | |
+
+Paired on the same rubrics, GigaChat base names 8–9 that Qwen, Llama and
+ruadapt-Qwen miss (p ≤ 0.008), and fewer than YandexGPT (9 vs 18,
+p = 0.035; instruct 6 vs 18, p = 0.004).
+
+**Outcome.** Both criteria are met by both members: OKVED names 29 and 26
+of 250 (threshold 14), far bin 9 and 6 of 121 (threshold 4). By the rule
+written before any valid GigaChat data, the reading is **(a)**: holding a
+Russian classifier as text is a property of the models trained from
+scratch on Russian, not of YandexGPT alone. The claim stays limited to two
+model families; GigaChat holds less than YandexGPT on both measures.
+
+**H2e family with GigaChat** (`results/h2e_family_joint_20261220T150920Z.json`):
+136 cells. The 120 earlier cells keep their verdicts and Holm order.
+GigaChat adds six positives: ICD-10 rows ×2, OKVED features ×2, OKSM
+features ×2.
+
+## 85. Still to do
+
+- G2b: the four H2 files on GigaChat base, then `family_holm.py` with them
+  and the ⟦G2b⟧ slots of the paper.
+- If any of the four is positive or inconclusive, `AMENDMENT_10` sends that
+  file to the instruct model as well.
+- H3 for GigaChat needs no run: `AMENDMENT_11` gives power ≤ 0.08 even with
+  three seen files.
+
+New files: five G3 call logs and `gateA_` files; `rescored_*` for the G1b
+and G3 logs; `prefix_baseline_exposure_1_20261218T194647Z.json`,
+`prefix_baseline_probe_20261220T130043Z.json`,
+`prefix_baseline_ru_probe_20261220T095432Z.json`;
+`classifier_diagnostics_exposure_20261218T194647Z.json`,
+`classifier_diagnostics_exposure_20261220T150920Z.json`;
+`sequence_recall_20261218T194647Z.json`;
+`h2_family_20261220T095432Z.json`, `h2e_family_joint_20261220T150920Z.json`.
