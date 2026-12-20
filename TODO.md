@@ -387,20 +387,19 @@ session itself is `notebooks/session.json`.
 - [x] **Session G1b** (2026-12-18, 7 h 02 min): valid. Iris 46/103 and
       34/103; ОКВЭД 2 names 29 and 26 of 250, so criterion 1 of
       `AMENDMENT_10` §4 is met (`RESULTS_EXPOSURE.md` Part XV).
-- [ ] **Score G1b against its CSVs.** The St Petersburg portal is not
-      reachable from outside Russia. The far bin, R1–R4 on МКБ-10/cardio,
-      `classifier_diagnostics` and the joint H2e family wait for either
-      the four CSVs here, or the `score_first` step of the next session
-      (`RESULTS_EXPOSURE.md` §80).
-- [ ] **Session G2** (running, from commit `ccdac4f`; `AMENDMENT_12`):
-      the three base `ru_probe` subsets, then `probe` on both members, then
-      the `exposure_2` features on cardio_train and telecom_churn. Whatever
-      it does not reach is listed as not started.
-- [ ] **G3**: what G2 did not reach, with `--resume`; `score_first` scores
-      G1b and G2 from the frozen CSVs. Then the H2 family with GigaChat. If
-      base is not negative on an `AMENDMENT_1` file, instruct runs that file
+- [x] **Score G1b against its CSVs** (done on Kaggle in G3, 2026-12-20;
+      `RESULTS_EXPOSURE.md` Part XVI).
+- [x] **Session G2** never ran: it sat in the Kaggle queue (2026-12-20).
+- [x] **Session G3** (2026-12-20, 7 h 12 min, valid): GigaChat canon on both
+      members (Iris only), Moscow retail sites on base (negative), cardio
+      and telecom features (negative), the far bin. `AMENDMENT_10` §4:
+      both criteria met by both members, reading (a).
+- [ ] **Session G2b** (loaded 2026-12-20): GigaChat base on HFLabs cities,
+      federal domains, Moscow land plots and the fresh 2026 vacancies.
+      Then `family_holm.py` for H2 with them, and the ⟦G2b⟧ slots of the
+      paper. If base is not negative on a file, instruct runs that file
       (`AMENDMENT_10` §3).
-- [ ] **D1**: H4a, chat prompting in Russian on the Nemo pair against the chat-EN
+- [x] ~~**D1**~~: withdrawn with H4 (`AMENDMENT_13`). Was: H4a, chat prompting in Russian on the Nemo pair against the chat-EN
       probe runs of 2026-08-24/27; check the H4 implementation against §6 of
       the preregistration first. Exploratory in the same session: the Nemo
       iris cell with the tokenizer's pre-tokenizer regex fixed
@@ -511,11 +510,11 @@ reported as not testable. For GigaChat the same script decides after G3
   (`src/power_h3.py`); the second fresh control (E3) withdrawn.
 
 Still to obtain before the final text:
-- [ ] GigaChat: G1b, G2, G3 (`AMENDMENT_10`). Then fill every ⟦G⟧ slot:
-      abstract, contributions 4, Tables 1, 3, 6, Figures 1–2, §5.2 last
-      paragraph, §5.3 replication paragraph, conclusion. Add GigaChat to
-      the MODELS list's data in `src/paper_tables.py` (it is already
-      listed) and rebuild.
+- [x] GigaChat G1b and G3 in the paper (2026-12-20): abstract,
+      contributions, Tables 1, 3, 4, 6, both figures, §5.3 replication
+      paragraph, conclusion, appendices.
+- [ ] G2b: the four H2 cells; fill the ⟦G2b⟧ slots (abstract, Figure 1
+      caption, §5.2, A.2 caption) and rebuild.
 - [x] H4 withdrawn (`AMENDMENT_13`).
 - [x] E3 withdrawn and H3 closed (`AMENDMENT_11`).
 - [ ] E2 corpus-composition table: compiled from model cards and technical
