@@ -8,3 +8,5 @@
 | T-lite 7B | Russian adaptations | 10 | 1 |
 | ruadapt-Qwen 7B | Russian adaptations | 4 | 0 |
 | Llama-3.1 8B | Western and multilingual | 3 (inc.) | 0 |
+| GigaChat 20B-A3B base | Russian, trained from scratch | 29 | 9 |
+| GigaChat 20B-A3B instruct | Russian, trained from scratch | 26 | 6 |

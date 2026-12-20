@@ -8,3 +8,5 @@
 | T-lite 7B | 13 (11) of 42 | 6 (6) of 47 | 5 (3) of 40 | 1 (1) of 121 |
 | ruadapt-Qwen 7B | 12 (12) of 42 | 5 (5) of 47 | 1 (0) of 40 | 0 (0) of 121 |
 | Llama-3.1 8B | 14 (10) of 42 | 8 (8) of 47 | 2 (2) of 40 | 0 (0) of 121 |
+| GigaChat 20B-A3B base | 17 (13) of 42 | 11 (10) of 47 | 3 (3) of 40 | 9 (9) of 121 |
+| GigaChat 20B-A3B instruct | 13 (12) of 42 | 9 (8) of 47 | 3 (2) of 40 | 6 (5) of 121 |

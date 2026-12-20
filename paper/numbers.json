@@ -1,8 +1,8 @@
 {
  "_sources": {
-  "h2_family": "results/h2_family_20261110T130456Z.json",
-  "h2e_family": "results/h2e_family_joint_20261029T101046Z.json",
-  "sequence_recall": "results/sequence_recall_20261029T101046Z.json"
+  "h2_family": "results/h2_family_20261220T095432Z.json",
+  "h2e_family": "results/h2e_family_joint_20261220T150920Z.json",
+  "sequence_recall": "results/sequence_recall_20261218T194647Z.json"
  },
  "map": {
   "Mistral-Nemo 12B | iris.csv": [
@@ -190,40 +190,40 @@
    "45%"
   ],
   "GigaChat 20B-A3B base | uci-wine.csv": [
-   "not run",
-   ""
+   "negative",
+   "0"
   ],
   "GigaChat 20B-A3B base | openml-diabetes.csv": [
-   "not run",
-   ""
+   "negative",
+   "0"
   ],
   "GigaChat 20B-A3B base | titanic-train.csv": [
-   "not run",
-   ""
+   "negative",
+   "0"
   ],
   "GigaChat 20B-A3B base | adult-train.csv": [
-   "not run",
-   ""
+   "negative",
+   "0"
   ],
   "GigaChat 20B-A3B instruct | iris.csv": [
    "positive",
    "33%"
   ],
   "GigaChat 20B-A3B instruct | uci-wine.csv": [
-   "not run",
-   ""
+   "negative",
+   "0"
   ],
   "GigaChat 20B-A3B instruct | openml-diabetes.csv": [
-   "not run",
-   ""
+   "negative",
+   "0"
   ],
   "GigaChat 20B-A3B instruct | titanic-train.csv": [
-   "not run",
-   ""
+   "negative",
+   "0"
   ],
   "GigaChat 20B-A3B instruct | adult-train.csv": [
-   "not run",
-   ""
+   "negative",
+   "0"
   ],
   "Mistral-Nemo 12B | hflabs_city.csv": [
    "negative",
@@ -778,8 +778,8 @@
    ""
   ],
   "GigaChat 20B-A3B base | mos_torgovye_obekty.csv": [
-   "not run",
-   ""
+   "negative",
+   "0"
   ],
   "GigaChat 20B-A3B base | russian_retail.csv": [
    "not run",
@@ -790,20 +790,20 @@
    ""
   ],
   "GigaChat 20B-A3B base | mkb10_v2.csv": [
-   "not run",
-   ""
+   "positive",
+   "12%"
   ],
   "GigaChat 20B-A3B base | okved2.csv": [
-   "not run",
-   ""
+   "positive",
+   "F"
   ],
   "GigaChat 20B-A3B base | oksm.csv": [
-   "not run",
-   ""
+   "positive",
+   "F"
   ],
   "GigaChat 20B-A3B base | okpdtr.csv": [
-   "not run",
-   ""
+   "negative",
+   "0"
   ],
   "GigaChat 20B-A3B base | mos_streets_omk_um_2022.csv": [
    "not run",
@@ -818,12 +818,12 @@
    ""
   ],
   "GigaChat 20B-A3B base | telecom_churn.csv": [
-   "not run",
-   ""
+   "negative",
+   "<1%"
   ],
   "GigaChat 20B-A3B base | cardio_train.csv": [
-   "not run",
-   ""
+   "negative",
+   "0"
   ],
   "GigaChat 20B-A3B instruct | hflabs_city.csv": [
    "not run",
@@ -850,20 +850,20 @@
    ""
   ],
   "GigaChat 20B-A3B instruct | mkb10_v2.csv": [
-   "not run",
-   ""
+   "positive",
+   "9%"
   ],
   "GigaChat 20B-A3B instruct | okved2.csv": [
-   "not run",
-   ""
+   "positive",
+   "F"
   ],
   "GigaChat 20B-A3B instruct | oksm.csv": [
-   "not run",
-   ""
+   "positive",
+   "F"
   ],
   "GigaChat 20B-A3B instruct | okpdtr.csv": [
-   "not run",
-   ""
+   "negative",
+   "0"
   ],
   "GigaChat 20B-A3B instruct | mos_streets_omk_um_2022.csv": [
    "not run",
@@ -878,12 +878,12 @@
    ""
   ],
   "GigaChat 20B-A3B instruct | telecom_churn.csv": [
-   "not run",
-   ""
+   "negative",
+   "<1%"
   ],
   "GigaChat 20B-A3B instruct | cardio_train.csv": [
-   "not run",
-   ""
+   "negative",
+   "0"
   ]
  },
  "h1": {
@@ -1046,17 +1046,25 @@
    "adapted_only": 7,
    "p_mcnemar": 0.008130058646202087,
    "source": "results/prefix_baseline_exposure_2_20260927T203359Z.json"
+  },
+  "GigaChat 20B-A3B base -> GigaChat 20B-A3B instruct": {
+   "n": 103,
+   "both": 26,
+   "base_only": 20,
+   "adapted_only": 8,
+   "p_mcnemar": 0.03569813817739487,
+   "source": "results/prefix_baseline_exposure_2_20261218T153825Z.json"
   }
  },
  "h2": {
-  "cells": 34,
-  "negative": 32,
+  "cells": 35,
+  "negative": 33,
   "inconclusive": 2,
   "positive": 0,
   "min_p_raw": 0.7291548047617942,
   "not_measured": 2,
-  "header_fail": 32,
-  "header_cells": 32,
+  "header_fail": 33,
+  "header_cells": 33,
   "fresh_control": {
    "Mistral-Nemo 12B": "0/207",
    "Qwen2.5 7B": "0/207",
@@ -1071,16 +1079,16 @@
  "h2e": {
   "row": {
    "inconclusive": 24,
-   "negative": 32,
-   "positive": 16
+   "negative": 34,
+   "positive": 18
   },
   "feature": {
-   "negative": 29,
+   "negative": 37,
    "inconclusive": 11,
-   "positive": 8
+   "positive": 12
   },
   "header_pass": 0,
-  "header_cells": 64
+  "header_cells": 68
  },
  "classifier_text": {
   "models": {
@@ -1163,9 +1171,177 @@
     "okved_verdict": "inconclusive",
     "okved_p_vs_baseline": 0.9911588713293568,
     "far_p_vs_pooled_others": 1.0
+   },
+   "GigaChat 20B-A3B base": {
+    "group": "scratch",
+    "far_bin": 9,
+    "far_n": 121,
+    "okved_names": 29,
+    "okved_n": 250,
+    "okved_verdict": "positive",
+    "okved_p_vs_baseline": 1.061669524961666e-08,
+    "far_p_vs_pooled_others": 3.0808457873358888e-06
+   },
+   "GigaChat 20B-A3B instruct": {
+    "group": "scratch",
+    "far_bin": 6,
+    "far_n": 121,
+    "okved_names": 26,
+    "okved_n": 250,
+    "okved_verdict": "positive",
+    "okved_p_vs_baseline": 5.117039121318444e-07,
+    "far_p_vs_pooled_others": 0.0012010709508504993
    }
   },
   "pooled_others_far": "7/726",
+  "far_bin_pairs": {
+   "YandexGPT-5 Lite 8B base vs Mistral-Nemo 12B": {
+    "n": 121,
+    "a_total": 18,
+    "b_total": 2,
+    "a_only": 16,
+    "b_only": 0,
+    "p": 3.0517578125e-05
+   },
+   "YandexGPT-5 Lite 8B instruct vs Vikhr-Nemo 12B": {
+    "n": 121,
+    "a_total": 18,
+    "b_total": 3,
+    "a_only": 15,
+    "b_only": 0,
+    "p": 6.103515625e-05
+   },
+   "YandexGPT-5 Lite 8B base vs YandexGPT-5 Lite 8B instruct": {
+    "n": 121,
+    "a_total": 18,
+    "b_total": 18,
+    "a_only": 7,
+    "b_only": 7,
+    "p": 1.0
+   },
+   "YandexGPT-5 Lite 8B base vs Qwen2.5 7B": {
+    "n": 121,
+    "a_total": 18,
+    "b_total": 1,
+    "a_only": 17,
+    "b_only": 0,
+    "p": 1.52587890625e-05
+   },
+   "YandexGPT-5 Lite 8B base vs T-lite 7B": {
+    "n": 121,
+    "a_total": 18,
+    "b_total": 1,
+    "a_only": 17,
+    "b_only": 0,
+    "p": 1.52587890625e-05
+   },
+   "Qwen2.5 7B vs T-lite 7B": {
+    "n": 121,
+    "a_total": 1,
+    "b_total": 1,
+    "a_only": 0,
+    "b_only": 0,
+    "p": 1.0
+   },
+   "Qwen2.5 7B vs Mistral-Nemo 12B": {
+    "n": 121,
+    "a_total": 1,
+    "b_total": 2,
+    "a_only": 0,
+    "b_only": 1,
+    "p": 1.0
+   },
+   "YandexGPT-5 Lite 8B base vs ruadapt-Qwen 7B": {
+    "n": 121,
+    "a_total": 18,
+    "b_total": 0,
+    "a_only": 18,
+    "b_only": 0,
+    "p": 7.62939453125e-06
+   },
+   "YandexGPT-5 Lite 8B base vs Llama-3.1 8B": {
+    "n": 121,
+    "a_total": 18,
+    "b_total": 0,
+    "a_only": 18,
+    "b_only": 0,
+    "p": 7.62939453125e-06
+   },
+   "Qwen2.5 7B vs ruadapt-Qwen 7B": {
+    "n": 121,
+    "a_total": 1,
+    "b_total": 0,
+    "a_only": 1,
+    "b_only": 0,
+    "p": 1.0
+   },
+   "Qwen2.5 7B vs Llama-3.1 8B": {
+    "n": 121,
+    "a_total": 1,
+    "b_total": 0,
+    "a_only": 1,
+    "b_only": 0,
+    "p": 1.0
+   },
+   "GigaChat 20B-A3B base vs YandexGPT-5 Lite 8B base": {
+    "n": 121,
+    "a_total": 9,
+    "b_total": 18,
+    "a_only": 3,
+    "b_only": 12,
+    "p": 0.03515625
+   },
+   "GigaChat 20B-A3B instruct vs YandexGPT-5 Lite 8B instruct": {
+    "n": 121,
+    "a_total": 6,
+    "b_total": 18,
+    "a_only": 2,
+    "b_only": 14,
+    "p": 0.004180908203125
+   },
+   "GigaChat 20B-A3B base vs Qwen2.5 7B": {
+    "n": 121,
+    "a_total": 9,
+    "b_total": 1,
+    "a_only": 8,
+    "b_only": 0,
+    "p": 0.0078125
+   },
+   "GigaChat 20B-A3B base vs Llama-3.1 8B": {
+    "n": 121,
+    "a_total": 9,
+    "b_total": 0,
+    "a_only": 9,
+    "b_only": 0,
+    "p": 0.00390625
+   },
+   "GigaChat 20B-A3B base vs ruadapt-Qwen 7B": {
+    "n": 121,
+    "a_total": 9,
+    "b_total": 0,
+    "a_only": 9,
+    "b_only": 0,
+    "p": 0.00390625
+   },
+   "GigaChat 20B-A3B base vs GigaChat 20B-A3B instruct": {
+    "n": 121,
+    "a_total": 9,
+    "b_total": 6,
+    "a_only": 4,
+    "b_only": 1,
+    "p": 0.375
+   }
+  },
+  "amendment_10_criteria": {
+   "GigaChat 20B-A3B base": {
+    "okved_criterion": true,
+    "far_bin_criterion": true
+   },
+   "GigaChat 20B-A3B instruct": {
+    "okved_criterion": true,
+    "far_bin_criterion": true
+   }
+  },
   "okved_baseline": 0.0338,
   "thresholds_amendment_10": {
    "okved": 14,
@@ -1221,27 +1397,33 @@
      "rate_at_80pct_power_holm": null
     }
    },
-   "family_cells": 34,
-   "header_fail": 32,
-   "header_cells": 32
+   "family_cells": 35,
+   "header_fail": 33,
+   "header_cells": 33
   },
   "a3": {
-   "positive": 24,
-   "cells": 120
+   "positive": 30,
+   "cells": 136
   },
   "a4": {
-   "mkb10_v2.csv": 8,
-   "okved2.csv": 8
+   "mkb10_v2.csv": {
+    "models": 10,
+    "source": "results/sequence_recall_20261218T194647Z.json"
+   },
+   "okved2.csv": {
+    "models": 8,
+    "source": "results/sequence_recall_20261029T101046Z.json"
+   }
   },
   "b": {
-   "cells": 155,
-   "shown": 50,
-   "zero_at_every_tau": 105,
+   "cells": 168,
+   "shown": 52,
+   "zero_at_every_tau": 116,
    "significant_by_tau": {
-    "0.05": 33,
-    "0.1": 28,
-    "0.2": 22,
-    "0.3": 12
+    "0.05": 35,
+    "0.1": 30,
+    "0.2": 24,
+    "0.3": 14
    },
    "change_0.05_vs_0.10": 5
   },
@@ -1255,6 +1437,8 @@
    "0.05": [
     "YaGPT b mkb10_v2.csv",
     "YaGPT i mkb10_v2.csv",
+    "Giga b mkb10_v2.csv",
+    "Giga i mkb10_v2.csv",
     "YaGPT i okved2.csv",
     "Nemo mkb10_v2.csv",
     "YaGPT b okved2.csv",
@@ -1274,7 +1458,9 @@
    "0.1": [
     "YaGPT b mkb10_v2.csv",
     "YaGPT i mkb10_v2.csv",
+    "Giga b mkb10_v2.csv",
     "YaGPT i okved2.csv",
+    "Giga i mkb10_v2.csv",
     "Qwen okved2.csv",
     "YaGPT b okved2.csv",
     "T-lite okved2.csv",
@@ -1293,9 +1479,11 @@
     "YaGPT b mkb10_v2.csv",
     "YaGPT i mkb10_v2.csv",
     "YaGPT i okved2.csv",
+    "Giga b mkb10_v2.csv",
     "Qwen okved2.csv",
     "T-lite okved2.csv",
     "YaGPT b okved2.csv",
+    "Giga i mkb10_v2.csv",
     "Nemo okved2.csv",
     "Nemo mkb10_v2.csv"
    ],
@@ -1304,6 +1492,7 @@
     "YaGPT i okved2.csv",
     "YaGPT i mkb10_v2.csv",
     "T-lite okved2.csv",
+    "Giga b mkb10_v2.csv",
     "Qwen okved2.csv",
     "YaGPT b okved2.csv"
    ]

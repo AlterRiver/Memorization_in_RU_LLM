@@ -27,6 +27,8 @@
 | ICD-10 (Russian ed.) | ruadapt-Qwen 7B | **14/240** | **9/223** | 0/167 | 0/105 |
 | ICD-10 (Russian ed.) | YandexGPT-5 Lite 8B base | **55/240** | **46/223** | **22/167** | **7/105** |
 | ICD-10 (Russian ed.) | YandexGPT-5 Lite 8B instruct | **43/240** | **34/223** | **16/167** | **5/105** |
+| ICD-10 (Russian ed.) | GigaChat 20B-A3B base | **33/240** | **26/223** | **10/167** | **4/105** |
+| ICD-10 (Russian ed.) | GigaChat 20B-A3B instruct | **24/240** | **19/223** | **6/167** | **2/105** |
 | OKVED 2 industries | Mistral-Nemo 12B | **18/246** | **16/240** | **5/207** | **2/168** |
 | OKVED 2 industries | Qwen2.5 7B | **20/246** | **19/240** | **7/207** | **4/168** |
 | OKVED 2 industries | Llama-3.1 8B | **15/246** | **13/240** | **2/207** | 0/168 |
