@@ -267,7 +267,8 @@ def build(figures=True):
     for base, adapted in (("mistralai/Mistral-Nemo-Instruct-2407", "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"),
                           ("Qwen/Qwen2.5-7B-Instruct", "t-tech/T-lite-it-1.0"),
                           ("Qwen/Qwen2.5-7B-Instruct", "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct"),
-                          ("yandex/YandexGPT-5-Lite-8B-pretrain", "yandex/YandexGPT-5-Lite-8B-instruct")):
+                          ("yandex/YandexGPT-5-Lite-8B-pretrain", "yandex/YandexGPT-5-Lite-8B-instruct"),
+                          ("ai-sage/GigaChat-20B-A3B-base", "ai-sage/GigaChat-20B-A3B-instruct")):
         found = [p for p in pairs if set(p[1]) == {base, adapted}]
         if not found:
             continue
@@ -359,7 +360,19 @@ def build(figures=True):
     pooled_k, pooled_n = sum(v["far_bin"] for v in others), sum(v["far_n"] for v in others)
     for v in text.values():
         v["far_p_vs_pooled_others"] = stats.binom.sf(v["far_bin"] - 1, v["far_n"], pooled_k / pooled_n)
+    # paired far-bin comparisons on identical prompts, the name field, from every file
+    pairs = {}
+    for path in sorted(glob.glob(os.path.join(RESULTS, "sequence_recall_*.json")), key=stamp):
+        for pr in load(path)["datasets"]["mkb10_v2.csv"].get("paired", []):
+            if pr["bin"] == FAR_BIN and pr["measure"] == "name":
+                pairs[f"{LABEL[SEQ_LABEL[pr['a']]]} vs {LABEL[SEQ_LABEL[pr['b']]]}"] = {
+                    k: pr[k] for k in ("n", "a_total", "b_total", "a_only", "b_only", "p")}
+    # AMENDMENT_10 §4: both criteria, per GigaChat member
+    replication = {label: {"okved_criterion": bool((v["okved_names"] or 0) >= 14 and v["okved_p_vs_baseline"] < 0.05),
+                           "far_bin_criterion": bool(v["far_bin"] >= 4 and v["far_p_vs_pooled_others"] < 0.05)}
+                   for label, v in text.items() if "GigaChat" in label}
     numbers["classifier_text"] = {"models": text, "pooled_others_far": f"{pooled_k}/{pooled_n}",
+                                  "far_bin_pairs": pairs, "amendment_10_criteria": replication,
                                   "okved_baseline": OKVED_BASELINE,
                                   "thresholds_amendment_10": {"okved": 14, "far_bin": 4}}
     table = ["| model | group | ОКВЭД 2 names from codes (of 250) | МКБ-10 names, far bin (of 121) |",

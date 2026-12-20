@@ -224,10 +224,25 @@ def appendix_h2e(h2e):
 
 # ------------------------------------------------------------- A.4 distance bins
 
-def appendix_bins(seq):
+def sequence_files():
+    """dataset -> the newest sequence_recall file in which that dataset has common prompts.
+
+    A file pairs only the prompts common to every log it was given; GigaChat
+    ran ICD-10 rows but not OKVED 2 rows, so the file that adds it has no
+    OKVED 2 prompts left, and OKVED 2 comes from the file before."""
     out = {}
+    for path in sorted(glob.glob(os.path.join(RESULTS, "sequence_recall_*.json")), key=stamp):
+        for dataset, entry in load(path)["datasets"].items():
+            if entry.get("common_prompts"):
+                out[dataset] = path
+    return out
+
+
+def appendix_bins():
+    out = {}
+    files = sequence_files()
     for dataset in ("mkb10_v2.csv", "okved2.csv"):
-        bins = seq["datasets"][dataset]["bins"]
+        bins = load(files[dataset])["datasets"][dataset]["bins"]
         labels = list(next(iter(bins.values())))
         table = ["| model | " + " | ".join(f"distance {b}" for b in labels) + " |",
                  "|---|" + "---|" * len(labels)]
@@ -237,7 +252,7 @@ def appendix_bins(seq):
             table.append(f"| {LABEL[model]} | " + " | ".join(
                 f"{bins[key][b]['name']} ({bins[key][b]['row']}) of {bins[key][b]['n']}" for b in labels) + " |")
         write_table(f"appendix_a4_bins_{dataset.split('.')[0]}", table)
-        out[dataset] = len(table) - 2
+        out[dataset] = {"models": len(table) - 2, "source": os.path.relpath(files[dataset], ROOT)}
     return out
 
 
@@ -302,9 +317,8 @@ def holm_by_tau(family):
 def build():
     rows, headers = row_cells(), header_verdicts()
     h2, h2e = load(latest("h2_family_*.json")), load(latest("h2e_family_joint_*.json"))
-    seq = load(latest("sequence_recall_*.json"))
     summary = {"a1": appendix_canon(rows, headers), "a2": appendix_h2(rows, h2),
-               "a3": appendix_h2e(h2e), "a4": appendix_bins(seq), "b": appendix_tau(),
+               "a3": appendix_h2e(h2e), "a4": appendix_bins(), "b": appendix_tau(),
                "b_holm_h2": holm_by_tau(h2), "b_holm_h2e": holm_by_tau(h2e)}
     path = os.path.join(ROOT, "paper", "numbers.json")
     numbers = load(path) if os.path.exists(path) else {}
