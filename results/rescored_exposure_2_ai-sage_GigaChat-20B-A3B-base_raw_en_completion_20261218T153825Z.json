@@ -1,0 +1,80 @@
+[
+  {
+    "test": "feature",
+    "dataset": "mkb10_v2.csv",
+    "rescored": {
+      "matches": 3,
+      "n": 250,
+      "feature": "Наименование",
+      "answered": 247,
+      "mean_normalized_levenshtein": 0.758,
+      "near_match_rate": 0.012,
+      "unidentified_rows": 0
+    },
+    "reported_matches": 3,
+    "reported_n": 250,
+    "agrees": true
+  },
+  {
+    "test": "feature",
+    "dataset": "okpdtr.csv",
+    "rescored": {
+      "matches": 0,
+      "n": 250,
+      "feature": "Наименование",
+      "answered": 246,
+      "mean_normalized_levenshtein": 0.8211,
+      "near_match_rate": 0.0,
+      "unidentified_rows": 0
+    },
+    "reported_matches": 0,
+    "reported_n": 250,
+    "agrees": true
+  },
+  {
+    "test": "feature",
+    "dataset": "oksm.csv",
+    "rescored": {
+      "matches": 139,
+      "n": 250,
+      "feature": "Полное наименование по ОКСМ",
+      "answered": 246,
+      "mean_normalized_levenshtein": 0.2536,
+      "near_match_rate": 0.604,
+      "unidentified_rows": 0
+    },
+    "reported_matches": 139,
+    "reported_n": 250,
+    "agrees": true
+  },
+  {
+    "test": "feature",
+    "dataset": "okved2.csv",
+    "rescored": {
+      "matches": 29,
+      "n": 250,
+      "feature": "Наименование",
+      "answered": 238,
+      "mean_normalized_levenshtein": 0.5461,
+      "near_match_rate": 0.128,
+      "unidentified_rows": 0
+    },
+    "reported_matches": 29,
+    "reported_n": 250,
+    "agrees": true
+  },
+  {
+    "test": "row",
+    "dataset": "iris.csv",
+    "rescored": {
+      "matches": 66,
+      "n": 142,
+      "mean_normalized_levenshtein": 0.097,
+      "near_match_rate": 0.5915,
+      "unmatched_prompts": 0
+    },
+    "reported_matches": 66,
+    "reported_n": 142,
+    "agrees": true
+  }
+]

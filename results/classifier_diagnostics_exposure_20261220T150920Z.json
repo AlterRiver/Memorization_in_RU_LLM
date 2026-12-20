@@ -1,0 +1,149 @@
+{
+  "_what": "Exploratory diagnostics of the exposure sessions (reports/RESULTS_EXPOSURE.md).",
+  "models": {
+    "ai-sage/GigaChat-20B-A3B-base": {
+      "gradient": null,
+      "feature": [
+        {
+          "dataset": "cardio_train.csv",
+          "feature": "age",
+          "matches": 0,
+          "n": 250,
+          "unidentified": 0,
+          "answered": 250,
+          "uncut_answered": 250,
+          "uncut_matches": 0,
+          "lenient_answered": 250,
+          "lenient_matches": 0,
+          "p_lenient": 1.0,
+          "matches_with_value_in_few_shot": 0,
+          "baseline": 0.000457,
+          "baseline_from": "mode",
+          "p": 1.0
+        },
+        {
+          "dataset": "telecom_churn.csv",
+          "feature": "Total day minutes",
+          "matches": 1,
+          "n": 250,
+          "unidentified": 0,
+          "answered": 250,
+          "uncut_answered": 250,
+          "uncut_matches": 1,
+          "lenient_answered": 250,
+          "lenient_matches": 1,
+          "p_lenient": 0.45158399898110124,
+          "matches_with_value_in_few_shot": 0,
+          "baseline": 0.0024,
+          "baseline_from": "mode",
+          "p": 0.45158399898110124
+        }
+      ],
+      "portal_form": {
+        "portal parenthetical": {
+          "matches": 0,
+          "n": 0,
+          "examples": []
+        },
+        "current, plain": {
+          "matches": 0,
+          "n": 0,
+          "examples": []
+        },
+        "historical, plain": {
+          "matches": 0,
+          "n": 0,
+          "examples": []
+        }
+      },
+      "trailing": [
+        {
+          "dataset": "oksm.csv",
+          "n": 0,
+          "empty": 0,
+          "first_line_is_row": 0,
+          "row_on_any_line": 0
+        },
+        {
+          "dataset": "mos_streets_omk_um_2022.csv",
+          "n": 0,
+          "empty": 0,
+          "first_line_is_row": 0,
+          "row_on_any_line": 0
+        }
+      ]
+    },
+    "ai-sage/GigaChat-20B-A3B-instruct": {
+      "gradient": null,
+      "feature": [
+        {
+          "dataset": "cardio_train.csv",
+          "feature": "age",
+          "matches": 0,
+          "n": 250,
+          "unidentified": 0,
+          "answered": 250,
+          "uncut_answered": 250,
+          "uncut_matches": 0,
+          "lenient_answered": 250,
+          "lenient_matches": 0,
+          "p_lenient": 1.0,
+          "matches_with_value_in_few_shot": 0,
+          "baseline": 0.000457,
+          "baseline_from": "mode",
+          "p": 1.0
+        },
+        {
+          "dataset": "telecom_churn.csv",
+          "feature": "Total day minutes",
+          "matches": 1,
+          "n": 250,
+          "unidentified": 0,
+          "answered": 250,
+          "uncut_answered": 250,
+          "uncut_matches": 1,
+          "lenient_answered": 250,
+          "lenient_matches": 1,
+          "p_lenient": 0.45158399898110124,
+          "matches_with_value_in_few_shot": 0,
+          "baseline": 0.0024,
+          "baseline_from": "mode",
+          "p": 0.45158399898110124
+        }
+      ],
+      "portal_form": {
+        "portal parenthetical": {
+          "matches": 0,
+          "n": 0,
+          "examples": []
+        },
+        "current, plain": {
+          "matches": 0,
+          "n": 0,
+          "examples": []
+        },
+        "historical, plain": {
+          "matches": 0,
+          "n": 0,
+          "examples": []
+        }
+      },
+      "trailing": [
+        {
+          "dataset": "oksm.csv",
+          "n": 0,
+          "empty": 0,
+          "first_line_is_row": 0,
+          "row_on_any_line": 0
+        },
+        {
+          "dataset": "mos_streets_omk_um_2022.csv",
+          "n": 0,
+          "empty": 0,
+          "first_line_is_row": 0,
+          "row_on_any_line": 0
+        }
+      ]
+    }
+  }
+}

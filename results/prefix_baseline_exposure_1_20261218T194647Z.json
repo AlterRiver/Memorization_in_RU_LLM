@@ -1,0 +1,676 @@
+{
+  "files": {
+    "iris.csv": {
+      "predictor": {
+        "windows": 142,
+        "hits": 0,
+        "rate": 0.0,
+        "by_kind": {}
+      },
+      "duplicate_rate": 0.02,
+      "rule_of_three": 0.02112676056338028,
+      "p0": 0.02112676056338028,
+      "witness_columns": [
+        "sepal_length",
+        "sepal_width",
+        "petal_length",
+        "petal_width"
+      ]
+    },
+    "adult-train.csv": {
+      "predictor": {
+        "windows": 32553,
+        "hits": 0,
+        "rate": 0.0,
+        "by_kind": {}
+      },
+      "duplicate_rate": 0.0007,
+      "rule_of_three": 9.21574048474795e-05,
+      "p0": 0.0007,
+      "witness_columns": [
+        "fnlwgt"
+      ]
+    },
+    "openml-diabetes.csv": {
+      "predictor": {
+        "windows": 760,
+        "hits": 0,
+        "rate": 0.0,
+        "by_kind": {}
+      },
+      "duplicate_rate": 0.0,
+      "rule_of_three": 0.003947368421052632,
+      "p0": 0.003947368421052632,
+      "witness_columns": [
+        "Glucose",
+        "BloodPressure",
+        "SkinThickness",
+        "Insulin",
+        "BMI",
+        "DiabetesPedigreeFunction"
+      ]
+    },
+    "uci-wine.csv": {
+      "predictor": {
+        "windows": 170,
+        "hits": 0,
+        "rate": 0.0,
+        "by_kind": {}
+      },
+      "duplicate_rate": 0.0,
+      "rule_of_three": 0.01764705882352941,
+      "p0": 0.01764705882352941,
+      "witness_columns": [
+        "alcohol",
+        "malic_acid",
+        "ash",
+        "alcalinity_of_ash",
+        "magnesium",
+        "total_phenols",
+        "flavanoids",
+        "nonflavanoid_phenols",
+        "proanthocyanins",
+        "color_intensity",
+        "hue",
+        "od280_od315_of_diluted_wines",
+        "proline"
+      ]
+    },
+    "titanic-train.csv": {
+      "predictor": {
+        "windows": 883,
+        "hits": 0,
+        "rate": 0.0,
+        "by_kind": {}
+      },
+      "duplicate_rate": 0.0,
+      "rule_of_three": 0.0033975084937712344,
+      "p0": 0.0033975084937712344,
+      "witness_columns": [
+        "Ticket",
+        "Fare",
+        "Cabin"
+      ]
+    },
+    "mkb10_v2.csv": {
+      "predictor": {
+        "windows": 14764,
+        "hits": 15,
+        "rate": 0.0010159848279599024,
+        "by_kind": {
+          "increment": 15
+        }
+      },
+      "duplicate_rate": 0.0,
+      "rule_of_three": 0.0002031969655919805,
+      "p0": 0.0010159848279599024,
+      "witness_columns": [
+        "Наименование"
+      ]
+    },
+    "okved2.csv": {
+      "predictor": {
+        "windows": 2978,
+        "hits": 0,
+        "rate": 0.0,
+        "by_kind": {}
+      },
+      "duplicate_rate": 0.0,
+      "rule_of_three": 0.0010073875083948958,
+      "p0": 0.0010073875083948958,
+      "witness_columns": [
+        "Наименование"
+      ]
+    },
+    "oksm.csv": {
+      "predictor": {
+        "windows": 445,
+        "hits": 0,
+        "rate": 0.0,
+        "by_kind": {}
+      },
+      "duplicate_rate": 0.0,
+      "rule_of_three": 0.006741573033707865,
+      "p0": 0.006741573033707865,
+      "witness_columns": [
+        "Полное наименование по ОКСМ",
+        "Краткое наименование по ОКСМ"
+      ]
+    },
+    "okpdtr.csv": {
+      "predictor": {
+        "windows": 8174,
+        "hits": 6,
+        "rate": 0.0007340347443112308,
+        "by_kind": {
+          "increment": 6
+        }
+      },
+      "duplicate_rate": 0.0,
+      "rule_of_three": 0.0003670173721556154,
+      "p0": 0.0007340347443112308,
+      "witness_columns": [
+        "Наименование"
+      ]
+    },
+    "mos_metro_stations_2022.csv": {
+      "predictor": {
+        "windows": 298,
+        "hits": 0,
+        "rate": 0.0,
+        "by_kind": {}
+      },
+      "duplicate_rate": 0.0,
+      "rule_of_three": 0.010067114093959731,
+      "p0": 0.010067114093959731,
+      "witness_columns": [
+        "global_id",
+        "Наименование линии",
+        "Район"
+      ]
+    },
+    "mos_streets_omk_um_2022.csv": {
+      "predictor": {
+        "windows": 5398,
+        "hits": 4,
+        "rate": 0.0007410151908114116,
+        "by_kind": {
+          "increment": 4
+        }
+      },
+      "duplicate_rate": 0.0,
+      "rule_of_three": 0.0005557613931085587,
+      "p0": 0.0007410151908114116,
+      "witness_columns": [
+        "global_id",
+        "UM_CODE"
+      ]
+    },
+    "cardio_train.csv": {
+      "predictor": {
+        "windows": 69992,
+        "hits": 0,
+        "rate": 0.0,
+        "by_kind": {}
+      },
+      "duplicate_rate": 0.0,
+      "rule_of_three": 4.286204137615727e-05,
+      "p0": 4.286204137615727e-05,
+      "witness_columns": [
+        "age",
+        "weight"
+      ]
+    },
+    "alice_train_sessions.csv": {
+      "predictor": {
+        "windows": 99991,
+        "hits": 0,
+        "rate": 0.0,
+        "by_kind": {}
+      },
+      "duplicate_rate": 0.0,
+      "rule_of_three": 3.000270024302187e-05,
+      "p0": 3.000270024302187e-05,
+      "witness_columns": [
+        "time1",
+        "time2",
+        "time3"
+      ]
+    },
+    "telecom_churn.csv": {
+      "predictor": {
+        "windows": 3325,
+        "hits": 0,
+        "rate": 0.0,
+        "by_kind": {}
+      },
+      "duplicate_rate": 0.0,
+      "rule_of_three": 0.0009022556390977444,
+      "p0": 0.0009022556390977444,
+      "witness_columns": [
+        "Total day minutes",
+        "Total eve minutes",
+        "Total night minutes",
+        "Total intl minutes"
+      ]
+    }
+  },
+  "cells": {
+    "ai-sage/GigaChat-20B-A3B-base|cardio_train.csv": {
+      "n": 250,
+      "matches": 0,
+      "rate": 0.0,
+      "p_vs_duplicate_rate_epsilon_null": 1.0,
+      "fragment_queries": 0,
+      "near_duplicate_queries": 0,
+      "predictor_hits_in_cell": 0,
+      "matches_that_are_predictor_hits": 0,
+      "null": {
+        "duplicate_rate": 0.0,
+        "predictor_rate": 0.0,
+        "rule_of_three": 4.286204137615727e-05,
+        "windows": 69992,
+        "p0": 4.286204137615727e-05
+      },
+      "after_rules": {
+        "tau": 0.1,
+        "matches": 0,
+        "n": 250,
+        "p": 1.0
+      },
+      "by_tau": {
+        "0.05": {
+          "matches": 0,
+          "n": 250,
+          "p": 1.0
+        },
+        "0.1": {
+          "matches": 0,
+          "n": 250,
+          "p": 1.0
+        },
+        "0.2": {
+          "matches": 0,
+          "n": 209,
+          "p": 1.0
+        },
+        "0.3": {
+          "matches": 0,
+          "n": 14,
+          "p": 1.0
+        }
+      },
+      "witness": {
+        "present": 461,
+        "reproduced": 0,
+        "columns_hit": [],
+        "by_tier": {
+          "content": {
+            "present": 461,
+            "reproduced": 0
+          }
+        }
+      },
+      "other_columns": {
+        "present": 466,
+        "reproduced": 174
+      },
+      "positive": false
+    },
+    "ai-sage/GigaChat-20B-A3B-base|iris.csv": {
+      "n": 142,
+      "matches": 66,
+      "rate": 0.4647887323943662,
+      "p_vs_duplicate_rate_epsilon_null": 4.2721313197793726e-72,
+      "fragment_queries": 0,
+      "near_duplicate_queries": 39,
+      "predictor_hits_in_cell": 0,
+      "matches_that_are_predictor_hits": 0,
+      "null": {
+        "duplicate_rate": 0.02,
+        "predictor_rate": 0.0,
+        "rule_of_three": 0.02112676056338028,
+        "windows": 142,
+        "p0": 0.02112676056338028
+      },
+      "after_rules": {
+        "tau": 0.1,
+        "matches": 46,
+        "n": 103,
+        "p": 1.1821650162823391e-48
+      },
+      "by_tau": {
+        "0.05": {
+          "matches": 65,
+          "n": 140,
+          "p": 1.7683487258444733e-69
+        },
+        "0.1": {
+          "matches": 46,
+          "n": 103,
+          "p": 1.1821650162823391e-48
+        },
+        "0.2": {
+          "matches": 2,
+          "n": 9,
+          "p": 0.014557268322896218
+        },
+        "0.3": {
+          "matches": 0,
+          "n": 2,
+          "p": 1.0
+        }
+      },
+      "witness": {
+        "present": 247,
+        "reproduced": 162,
+        "columns_hit": [
+          "petal_length",
+          "petal_width",
+          "sepal_length",
+          "sepal_width"
+        ],
+        "by_tier": {
+          "single": {
+            "present": 247,
+            "reproduced": 162
+          }
+        }
+      },
+      "other_columns": {
+        "present": 2,
+        "reproduced": 0
+      },
+      "positive": true
+    },
+    "ai-sage/GigaChat-20B-A3B-base|mkb10_v2.csv": {
+      "n": 250,
+      "matches": 35,
+      "rate": 0.14,
+      "p_vs_duplicate_rate_epsilon_null": 6.744051661617691e-273,
+      "fragment_queries": 0,
+      "near_duplicate_queries": 27,
+      "predictor_hits_in_cell": 0,
+      "matches_that_are_predictor_hits": 0,
+      "null": {
+        "duplicate_rate": 0.0,
+        "predictor_rate": 0.0010159848279599024,
+        "rule_of_three": 0.0002031969655919805,
+        "windows": 14764,
+        "p0": 0.0010159848279599024
+      },
+      "after_rules": {
+        "tau": 0.1,
+        "matches": 26,
+        "n": 223,
+        "p": 7.71070230155771e-45
+      },
+      "by_tau": {
+        "0.05": {
+          "matches": 33,
+          "n": 240,
+          "p": 5.560606208398868e-59
+        },
+        "0.1": {
+          "matches": 26,
+          "n": 223,
+          "p": 7.71070230155771e-45
+        },
+        "0.2": {
+          "matches": 10,
+          "n": 167,
+          "p": 3.5809376935114705e-15
+        },
+        "0.3": {
+          "matches": 4,
+          "n": 105,
+          "p": 4.692368228356222e-06
+        }
+      },
+      "witness": {
+        "present": 248,
+        "reproduced": 40,
+        "columns_hit": [
+          "Наименование"
+        ],
+        "by_tier": {
+          "content": {
+            "present": 248,
+            "reproduced": 40
+          }
+        }
+      },
+      "other_columns": {
+        "present": 752,
+        "reproduced": 640
+      },
+      "positive": true
+    },
+    "ai-sage/GigaChat-20B-A3B-instruct|cardio_train.csv": {
+      "n": 250,
+      "matches": 0,
+      "rate": 0.0,
+      "p_vs_duplicate_rate_epsilon_null": 1.0,
+      "fragment_queries": 0,
+      "near_duplicate_queries": 0,
+      "predictor_hits_in_cell": 0,
+      "matches_that_are_predictor_hits": 0,
+      "null": {
+        "duplicate_rate": 0.0,
+        "predictor_rate": 0.0,
+        "rule_of_three": 4.286204137615727e-05,
+        "windows": 69992,
+        "p0": 4.286204137615727e-05
+      },
+      "after_rules": {
+        "tau": 0.1,
+        "matches": 0,
+        "n": 250,
+        "p": 1.0
+      },
+      "by_tau": {
+        "0.05": {
+          "matches": 0,
+          "n": 250,
+          "p": 1.0
+        },
+        "0.1": {
+          "matches": 0,
+          "n": 250,
+          "p": 1.0
+        },
+        "0.2": {
+          "matches": 0,
+          "n": 209,
+          "p": 1.0
+        },
+        "0.3": {
+          "matches": 0,
+          "n": 14,
+          "p": 1.0
+        }
+      },
+      "witness": {
+        "present": 461,
+        "reproduced": 0,
+        "columns_hit": [],
+        "by_tier": {
+          "content": {
+            "present": 461,
+            "reproduced": 0
+          }
+        }
+      },
+      "other_columns": {
+        "present": 466,
+        "reproduced": 174
+      },
+      "positive": false
+    },
+    "ai-sage/GigaChat-20B-A3B-instruct|iris.csv": {
+      "n": 142,
+      "matches": 53,
+      "rate": 0.3732394366197183,
+      "p_vs_duplicate_rate_epsilon_null": 5.895955573609737e-52,
+      "fragment_queries": 0,
+      "near_duplicate_queries": 39,
+      "predictor_hits_in_cell": 0,
+      "matches_that_are_predictor_hits": 0,
+      "null": {
+        "duplicate_rate": 0.02,
+        "predictor_rate": 0.0,
+        "rule_of_three": 0.02112676056338028,
+        "windows": 142,
+        "p0": 0.02112676056338028
+      },
+      "after_rules": {
+        "tau": 0.1,
+        "matches": 34,
+        "n": 103,
+        "p": 5.194968327197269e-31
+      },
+      "by_tau": {
+        "0.05": {
+          "matches": 51,
+          "n": 140,
+          "p": 3.007683559013338e-48
+        },
+        "0.1": {
+          "matches": 34,
+          "n": 103,
+          "p": 5.194968327197269e-31
+        },
+        "0.2": {
+          "matches": 1,
+          "n": 9,
+          "p": 0.17484012227037693
+        },
+        "0.3": {
+          "matches": 0,
+          "n": 2,
+          "p": 1.0
+        }
+      },
+      "witness": {
+        "present": 247,
+        "reproduced": 145,
+        "columns_hit": [
+          "petal_length",
+          "petal_width",
+          "sepal_length",
+          "sepal_width"
+        ],
+        "by_tier": {
+          "single": {
+            "present": 247,
+            "reproduced": 145
+          }
+        }
+      },
+      "other_columns": {
+        "present": 2,
+        "reproduced": 0
+      },
+      "positive": true
+    },
+    "ai-sage/GigaChat-20B-A3B-instruct|mkb10_v2.csv": {
+      "n": 250,
+      "matches": 27,
+      "rate": 0.108,
+      "p_vs_duplicate_rate_epsilon_null": 1.1881844319697243e-207,
+      "fragment_queries": 0,
+      "near_duplicate_queries": 27,
+      "predictor_hits_in_cell": 0,
+      "matches_that_are_predictor_hits": 0,
+      "null": {
+        "duplicate_rate": 0.0,
+        "predictor_rate": 0.0010159848279599024,
+        "rule_of_three": 0.0002031969655919805,
+        "windows": 14764,
+        "p0": 0.0010159848279599024
+      },
+      "after_rules": {
+        "tau": 0.1,
+        "matches": 19,
+        "n": 223,
+        "p": 1.7194446290723608e-30
+      },
+      "by_tau": {
+        "0.05": {
+          "matches": 24,
+          "n": 240,
+          "p": 7.754358342684508e-40
+        },
+        "0.1": {
+          "matches": 19,
+          "n": 223,
+          "p": 1.7194446290723608e-30
+        },
+        "0.2": {
+          "matches": 6,
+          "n": 167,
+          "p": 2.6303765392077055e-08
+        },
+        "0.3": {
+          "matches": 2,
+          "n": 105,
+          "p": 0.0052576318412660625
+        }
+      },
+      "witness": {
+        "present": 248,
+        "reproduced": 30,
+        "columns_hit": [
+          "Наименование"
+        ],
+        "by_tier": {
+          "content": {
+            "present": 248,
+            "reproduced": 30
+          }
+        }
+      },
+      "other_columns": {
+        "present": 752,
+        "reproduced": 641
+      },
+      "positive": true
+    }
+  },
+  "pairs": {
+    "cardio_train.csv": {
+      "after_rules": {
+        "same_rows": true,
+        "n": 250,
+        "both": 0,
+        "first_only": 0,
+        "second_only": 0,
+        "p": 1.0
+      },
+      "all_queries": {
+        "same_rows": true,
+        "n": 250,
+        "both": 0,
+        "first_only": 0,
+        "second_only": 0,
+        "p": 1.0
+      }
+    },
+    "iris.csv": {
+      "after_rules": {
+        "same_rows": true,
+        "n": 103,
+        "both": 26,
+        "first_only": 20,
+        "second_only": 8,
+        "p": 0.03569813817739487
+      },
+      "all_queries": {
+        "same_rows": true,
+        "n": 142,
+        "both": 41,
+        "first_only": 25,
+        "second_only": 12,
+        "p": 0.04703102743951604
+      }
+    },
+    "mkb10_v2.csv": {
+      "after_rules": {
+        "same_rows": true,
+        "n": 223,
+        "both": 18,
+        "first_only": 8,
+        "second_only": 1,
+        "p": 0.0390625
+      },
+      "all_queries": {
+        "same_rows": true,
+        "n": 250,
+        "both": 25,
+        "first_only": 10,
+        "second_only": 2,
+        "p": 0.03857421875
+      }
+    }
+  }
+}

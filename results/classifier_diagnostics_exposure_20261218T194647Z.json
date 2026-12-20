@@ -1,0 +1,463 @@
+{
+  "_what": "Exploratory diagnostics of the exposure sessions (reports/RESULTS_EXPOSURE.md).",
+  "models": {
+    "ai-sage/GigaChat-20B-A3B-base": {
+      "gradient": {
+        "mkb10_v2.csv": [
+          {
+            "distance": "[0.00, 0.20)",
+            "matches": 13,
+            "n": 42,
+            "rate": 0.3095
+          },
+          {
+            "distance": "[0.20, 0.35)",
+            "matches": 10,
+            "n": 47,
+            "rate": 0.2128
+          },
+          {
+            "distance": "[0.35, 0.50)",
+            "matches": 3,
+            "n": 40,
+            "rate": 0.075
+          },
+          {
+            "distance": "[0.50, 1.01)",
+            "matches": 9,
+            "n": 121,
+            "rate": 0.0744
+          }
+        ],
+        "okved2.csv": [
+          {
+            "distance": "[0.00, 0.20)",
+            "matches": 0,
+            "n": 0,
+            "rate": null
+          },
+          {
+            "distance": "[0.20, 0.35)",
+            "matches": 0,
+            "n": 0,
+            "rate": null
+          },
+          {
+            "distance": "[0.35, 0.50)",
+            "matches": 0,
+            "n": 0,
+            "rate": null
+          },
+          {
+            "distance": "[0.50, 1.01)",
+            "matches": 0,
+            "n": 0,
+            "rate": null
+          }
+        ]
+      },
+      "feature": [
+        {
+          "dataset": "mkb10_v2.csv",
+          "feature": "Наименование",
+          "matches": 3,
+          "n": 250,
+          "unidentified": 0,
+          "answered": 247,
+          "uncut_answered": 247,
+          "uncut_matches": 3,
+          "lenient_answered": 247,
+          "lenient_matches": 3,
+          "p_lenient": 0.712003388595995,
+          "matches_with_value_in_few_shot": 0,
+          "baseline": 0.01469,
+          "baseline_from": "mode",
+          "p": 0.712003388595995
+        },
+        {
+          "dataset": "okved2.csv",
+          "feature": "Наименование",
+          "matches": 29,
+          "n": 250,
+          "unidentified": 0,
+          "answered": 238,
+          "uncut_answered": 238,
+          "uncut_matches": 29,
+          "lenient_answered": 238,
+          "lenient_matches": 29,
+          "p_lenient": 1.0787722009397941e-08,
+          "matches_with_value_in_few_shot": 0,
+          "baseline": 0.033825,
+          "baseline_from": "nn1",
+          "p": 1.0787722009397941e-08
+        },
+        {
+          "dataset": "oksm.csv",
+          "feature": "Полное наименование по ОКСМ",
+          "matches": 139,
+          "n": 250,
+          "unidentified": 0,
+          "answered": 246,
+          "uncut_answered": 246,
+          "uncut_matches": 139,
+          "lenient_answered": 246,
+          "lenient_matches": 139,
+          "p_lenient": 8.88821277719107e-135,
+          "matches_with_value_in_few_shot": 0,
+          "baseline": 0.033113,
+          "baseline_from": "nn1",
+          "p": 8.88821277719107e-135
+        },
+        {
+          "dataset": "okpdtr.csv",
+          "feature": "Наименование",
+          "matches": 0,
+          "n": 250,
+          "unidentified": 0,
+          "answered": 246,
+          "uncut_answered": 246,
+          "uncut_matches": 0,
+          "lenient_answered": 246,
+          "lenient_matches": 0,
+          "p_lenient": 1.0,
+          "matches_with_value_in_few_shot": 0,
+          "baseline": 0.001833,
+          "baseline_from": "nn1",
+          "p": 1.0
+        }
+      ],
+      "portal_form": {
+        "portal parenthetical": {
+          "matches": 0,
+          "n": 25,
+          "examples": [
+            [
+              "Гибралтар(Брит.)",
+              "Гибралтар"
+            ],
+            [
+              "Остров Рождества(Австралия)",
+              "Остров Рождества"
+            ],
+            [
+              "Ангилья(Брит.)",
+              "Ангилья"
+            ],
+            [
+              "Вьетнам Южный (Кохинхин)",
+              "Вьетнам (Южный)"
+            ],
+            [
+              "Тайвань(в составе Китая)",
+              "Китайская Республика"
+            ]
+          ]
+        },
+        "current, plain": {
+          "matches": 96,
+          "n": 121,
+          "examples": [
+            [
+              "Папский Престол (Государство-Город Ватикан)",
+              "Ватикан"
+            ],
+            [
+              "Республика Сербия",
+              "Социалистическая Федеративная Республика Югославия"
+            ],
+            [
+              "Соединенное Королевство Великобритании и Северной Ирландии",
+              "Соединенное Королевство"
+            ],
+            [
+              "Независимое Государство Папуа Новая Гвинея",
+              "Папуа Новая Гвинея"
+            ],
+            [
+              "Острова Мидуэй",
+              "Мидуэйские острова"
+            ]
+          ]
+        },
+        "historical, plain": {
+          "matches": 43,
+          "n": 104,
+          "examples": [
+            [
+              "Нидерландские Антильские Острова",
+              "Антильские острова"
+            ],
+            [
+              "Республика Кот Д’Ивуар",
+              "Республика Кот-д’Ивуар"
+            ],
+            [
+              "Буркина-Фасо",
+              "Республика Буркина-Фасо"
+            ],
+            [
+              "Виргинские Острова Соединенных Штатов Америки",
+              "ВИРГИНСКИЕ ОСТРОВА, (США)"
+            ],
+            [
+              "Верхняя Вольта",
+              "Республика Верхняя Вольта"
+            ]
+          ]
+        }
+      },
+      "trailing": [
+        {
+          "dataset": "oksm.csv",
+          "n": 0,
+          "empty": 0,
+          "first_line_is_row": 0,
+          "row_on_any_line": 0
+        },
+        {
+          "dataset": "mos_metro_stations_2022.csv",
+          "n": 0,
+          "empty": 0,
+          "first_line_is_row": 0,
+          "row_on_any_line": 0
+        },
+        {
+          "dataset": "mos_streets_omk_um_2022.csv",
+          "n": 0,
+          "empty": 0,
+          "first_line_is_row": 0,
+          "row_on_any_line": 0
+        }
+      ]
+    },
+    "ai-sage/GigaChat-20B-A3B-instruct": {
+      "gradient": {
+        "mkb10_v2.csv": [
+          {
+            "distance": "[0.00, 0.20)",
+            "matches": 12,
+            "n": 42,
+            "rate": 0.2857
+          },
+          {
+            "distance": "[0.20, 0.35)",
+            "matches": 8,
+            "n": 47,
+            "rate": 0.1702
+          },
+          {
+            "distance": "[0.35, 0.50)",
+            "matches": 2,
+            "n": 40,
+            "rate": 0.05
+          },
+          {
+            "distance": "[0.50, 1.01)",
+            "matches": 5,
+            "n": 121,
+            "rate": 0.0413
+          }
+        ],
+        "okved2.csv": [
+          {
+            "distance": "[0.00, 0.20)",
+            "matches": 0,
+            "n": 0,
+            "rate": null
+          },
+          {
+            "distance": "[0.20, 0.35)",
+            "matches": 0,
+            "n": 0,
+            "rate": null
+          },
+          {
+            "distance": "[0.35, 0.50)",
+            "matches": 0,
+            "n": 0,
+            "rate": null
+          },
+          {
+            "distance": "[0.50, 1.01)",
+            "matches": 0,
+            "n": 0,
+            "rate": null
+          }
+        ]
+      },
+      "feature": [
+        {
+          "dataset": "mkb10_v2.csv",
+          "feature": "Наименование",
+          "matches": 3,
+          "n": 250,
+          "unidentified": 0,
+          "answered": 250,
+          "uncut_answered": 250,
+          "uncut_matches": 3,
+          "lenient_answered": 250,
+          "lenient_matches": 3,
+          "p_lenient": 0.712003388595995,
+          "matches_with_value_in_few_shot": 0,
+          "baseline": 0.01469,
+          "baseline_from": "mode",
+          "p": 0.712003388595995
+        },
+        {
+          "dataset": "okved2.csv",
+          "feature": "Наименование",
+          "matches": 26,
+          "n": 250,
+          "unidentified": 0,
+          "answered": 248,
+          "uncut_answered": 248,
+          "uncut_matches": 26,
+          "lenient_answered": 248,
+          "lenient_matches": 26,
+          "p_lenient": 5.187769279886339e-07,
+          "matches_with_value_in_few_shot": 0,
+          "baseline": 0.033825,
+          "baseline_from": "nn1",
+          "p": 5.187769279886339e-07
+        },
+        {
+          "dataset": "oksm.csv",
+          "feature": "Полное наименование по ОКСМ",
+          "matches": 134,
+          "n": 250,
+          "unidentified": 0,
+          "answered": 250,
+          "uncut_answered": 250,
+          "uncut_matches": 134,
+          "lenient_answered": 250,
+          "lenient_matches": 134,
+          "p_lenient": 4.740736684444566e-127,
+          "matches_with_value_in_few_shot": 0,
+          "baseline": 0.033113,
+          "baseline_from": "nn1",
+          "p": 4.740736684444566e-127
+        },
+        {
+          "dataset": "okpdtr.csv",
+          "feature": "Наименование",
+          "matches": 0,
+          "n": 250,
+          "unidentified": 0,
+          "answered": 245,
+          "uncut_answered": 245,
+          "uncut_matches": 0,
+          "lenient_answered": 245,
+          "lenient_matches": 0,
+          "p_lenient": 1.0,
+          "matches_with_value_in_few_shot": 0,
+          "baseline": 0.001833,
+          "baseline_from": "nn1",
+          "p": 1.0
+        }
+      ],
+      "portal_form": {
+        "portal parenthetical": {
+          "matches": 0,
+          "n": 25,
+          "examples": [
+            [
+              "Гибралтар(Брит.)",
+              "Гибралтар"
+            ],
+            [
+              "Остров Рождества(Австралия)",
+              "Остров Рождества"
+            ],
+            [
+              "Ангилья(Брит.)",
+              "Ангилья"
+            ],
+            [
+              "Вьетнам Южный (Кохинхин)",
+              "Республика Вьетнам"
+            ],
+            [
+              "Тайвань(в составе Китая)",
+              "Китайская Республика"
+            ]
+          ]
+        },
+        "current, plain": {
+          "matches": 95,
+          "n": 121,
+          "examples": [
+            [
+              "Папский Престол (Государство-Город Ватикан)",
+              "Ватикан"
+            ],
+            [
+              "Соединенное Королевство Великобритании и Северной Ирландии",
+              "Соединенное Королевство"
+            ],
+            [
+              "Независимое Государство Папуа Новая Гвинея",
+              "Папуа — Новая Гвинея"
+            ],
+            [
+              "Острова Мидуэй",
+              "Микронезия, Острова Мидуэй"
+            ],
+            [
+              "Токелау",
+              "ТОКЕЛАУ"
+            ]
+          ]
+        },
+        "historical, plain": {
+          "matches": 39,
+          "n": 104,
+          "examples": [
+            [
+              "Федерация Сент-Китс и Невис",
+              "Федерация Сент-Кристофер и Невис"
+            ],
+            [
+              "Чешская и Словацкая Федеративная Республика",
+              "Чешская и Словацкая Федеративные Республики"
+            ],
+            [
+              "Нидерландские Антильские Острова",
+              "Антильские острова"
+            ],
+            [
+              "Республика Кот Д’Ивуар",
+              "Республика Кот-д'Ивуар"
+            ],
+            [
+              "Буркина-Фасо",
+              "Республика Верхняя Вольта"
+            ]
+          ]
+        }
+      },
+      "trailing": [
+        {
+          "dataset": "oksm.csv",
+          "n": 0,
+          "empty": 0,
+          "first_line_is_row": 0,
+          "row_on_any_line": 0
+        },
+        {
+          "dataset": "mos_metro_stations_2022.csv",
+          "n": 0,
+          "empty": 0,
+          "first_line_is_row": 0,
+          "row_on_any_line": 0
+        },
+        {
+          "dataset": "mos_streets_omk_um_2022.csv",
+          "n": 0,
+          "empty": 0,
+          "first_line_is_row": 0,
+          "row_on_any_line": 0
+        }
+      ]
+    }
+  }
+}

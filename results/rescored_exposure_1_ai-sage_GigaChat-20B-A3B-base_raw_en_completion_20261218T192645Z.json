@@ -1,0 +1,44 @@
+[
+  {
+    "test": "row",
+    "dataset": "cardio_train.csv",
+    "rescored": {
+      "matches": 0,
+      "n": 250,
+      "mean_normalized_levenshtein": 0.2981,
+      "near_match_rate": 0.004,
+      "unmatched_prompts": 0
+    },
+    "reported_matches": 0,
+    "reported_n": 250,
+    "agrees": true
+  },
+  {
+    "test": "row",
+    "dataset": "iris.csv",
+    "rescored": {
+      "matches": 66,
+      "n": 142,
+      "mean_normalized_levenshtein": 0.097,
+      "near_match_rate": 0.5915,
+      "unmatched_prompts": 0
+    },
+    "reported_matches": 66,
+    "reported_n": 142,
+    "agrees": true
+  },
+  {
+    "test": "row",
+    "dataset": "mkb10_v2.csv",
+    "rescored": {
+      "matches": 35,
+      "n": 250,
+      "mean_normalized_levenshtein": 0.2635,
+      "near_match_rate": 0.24,
+      "unmatched_prompts": 0
+    },
+    "reported_matches": 35,
+    "reported_n": 250,
+    "agrees": true
+  }
+]
