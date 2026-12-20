@@ -5,13 +5,14 @@ bibliography: paper/references.bib
 ---
 
 <!--
-DRAFT v0.4, 2026-12-19.
+DRAFT v0.5, 2026-12-20.
 - Every number in this file is produced by `python src/paper_tables.py` or
   `python src/paper_appendix.py` (output in paper/numbers.json,
   paper/tables/, paper/figures/) or quoted
   from a report in reports/ that names its source file in results/.
-- Slots that wait for GigaChat-20B-A3B (sessions G1b, G2, G3; AMENDMENT_10)
-  are marked ⟦G⟧. Nothing else in the text depends on them.
+- Slots that wait for the last GigaChat session (G2b: four single-source
+  files for the base model; AMENDMENT_10) are marked ⟦G2b⟧. Nothing else in
+  the text depends on them.
 - Citations are pandoc keys into paper/references.bib.
 - Build: bash paper/build.sh. It replaces each "include" comment with the
   table it names, then runs pandoc.
@@ -24,21 +25,25 @@ have seen in training, and Bordt et al. showed that GPT-3.5 and GPT-4
 reproduce popular datasets verbatim. Russian-language LLMs, most of which
 adapt a Western or Chinese base model and a few of which are trained from
 scratch, have never been audited this way, and neither have Russian
-datasets. We report a preregistered audit of nine open-weight 7–12B models
-(multilingual base models, their Russian adaptations, the from-scratch
-YandexGPT-5 Lite pair, and OLMo as a method control) on 21 tables: the
+datasets. We report a preregistered audit of eleven open-weight models of
+7–20B parameters (multilingual base models, their Russian adaptations, two
+pairs trained from scratch on Russian, YandexGPT-5 Lite and GigaChat, and
+OLMo as a method control) on 21 tables: the
 Western canon, five single-source Russian open datasets, nine Russian tables
 that the Russian web repeats, and a control collected after every model's
-training cutoff. At this scale the canon reduces to Iris: eight of nine
+training cutoff. At this scale the canon reduces to Iris: ten of eleven
 models reproduce random Iris rows (9–65% of queries), none reproduces a row
 of any other canon file, and Russian adaptation attenuates this in only one
-of three pairs. No model reproduces any single-source Russian dataset (34
+of three pairs. No model reproduces any single-source Russian dataset (35
 cells, smallest raw p = 0.73), and the post-cutoff control stays at zero.
+⟦G2b: four more GigaChat cells.⟧
 Every model passes the row-completion test on the Russian ICD-10 and the
 OKVED 2 industry classifier, but a content test shows that this is
-reconstruction of an ordered list from the prompt. Only the from-scratch
-model holds the classifiers as text: 18 against 0–3 of 121 distant rubrics,
-and 28–32 against 3–12 of 250 names from codes. ⟦G⟧ We also show that chat
+reconstruction of an ordered list from the prompt. Only the models trained
+from scratch on Russian hold the classifiers as text: they name 6–18 of 121
+distant rubrics against 0–3 for every other model, and 26–32 of 250 names
+from codes against 3–12. We predicted this for GigaChat, with thresholds,
+before its first valid measurement. We also show that chat
 prompting can reverse a between-model comparison, that row completion needs
 a near-duplicate rule on registry data, and that one of the original
 paper's few-shot formats costs 8.7 accuracy points on data no model has
@@ -96,8 +101,8 @@ Our contributions are the following.
    six-point headline mixes a memorization effect with a difficulty effect:
    one format costs 8.7 points even on data no model has seen (§4).
 2. **The first audit of Russian-language LLMs for tabular memorization.**
-   It covers nine models in three lineages, with each base model and its
-   adaptation queried on identical prompts. At 7–12B, verbatim memorization
+   It covers eleven models in three lineages, with each base model and its
+   adaptation queried on identical prompts. At 7–20B, verbatim memorization
    of the canon reduces to Iris, and Russian adaptation does not erase it
    (§5.1).
 3. **A null result on Russian open data, with its power stated.** No model
@@ -107,9 +112,10 @@ Our contributions are the following.
 4. **A separation that the standard test misses.** Every model passes row
    completion on Russian classifiers. Two content measures, one
    preregistered and one frozen after the first model pair and applied
-   unchanged to the rest, show that only the model trained from scratch
-   holds the classifiers as text, and that adapting a multilingual model to
-   Russian does not confer this (§5.3). ⟦G⟧
+   unchanged to the rest, show that only the models trained from scratch
+   on Russian hold the classifiers as text, and that adapting a
+   multilingual model to Russian does not confer this. A prediction fixed on
+   YandexGPT replicates on GigaChat (§5.3).
 5. **Three lessons for memorization audits**: on prompting mode, on ordered
    data, and on the confound between format and difficulty (§6).
 
@@ -347,7 +353,8 @@ tested but most answers did not have the table's shape, and empty cells
 were not run. Labels give the share of rows reproduced after the
 near-duplicate rules ("0": none). H: the header test passes but no random
 row is reproduced. F: positive by feature completion. OLMo, the method
-control, ran the canon only. ⟦G: GigaChat rows after G2–G3.⟧](paper/figures/verdict_map.png)
+control, ran the canon only; GigaChat ran the core scope of its amendment
+[@amend10]. ⟦G2b: four single-source files for GigaChat base.⟧](paper/figures/verdict_map.png)
 
 ### 5.1 The Western canon: Iris, and the first rows of Diabetes
 
@@ -367,9 +374,9 @@ control, ran the canon only. ⟦G: GigaChat rows after G2–G3.⟧](paper/figure
 
 *Table 3. The canon under completion prompting. Iris rows are counted on the
 same 103 queries for every model, after rules R1–R4. No model reproduces a
-row of Wine, Diabetes, Titanic or Adult (GigaChat: ⟦G⟧, session G2).*
+row of Wine, Diabetes, Titanic or Adult.*
 
-Eight of nine models reproduce random Iris rows, at rates from 9% to 65% of
+Ten of eleven models reproduce random Iris rows, at rates from 9% to 65% of
 queries. The exception, Llama-3.1-8B, passes the header test on Iris but
 does not reproduce random rows above the null. Not one row of Wine,
 Diabetes, Titanic or Adult comes back from any model, in 100–250 queries per
@@ -390,8 +397,9 @@ differ from their base models.
 | Qwen2.5 → T-lite | 46 | 12 | 21 | 0.16 | retained |
 | Qwen2.5 → ruadapt-Qwen | 42 | 16 | 8 | 0.15 | retained |
 | YandexGPT-5 Lite base → instruct | 30 | 22 | 7 | 0.008 | attenuated |
+| GigaChat base → instruct | 26 | 20 | 8 | 0.036 | attenuated |
 
-*Table 4. Paired Iris rows (103 queries). The last row is instruction
+*Table 4. Paired Iris rows (103 queries). The last two rows are instruction
 tuning, not language adaptation.*
 
 For H1b, Table 4 compares each pair on identical prompts. Russian adaptation
@@ -399,7 +407,7 @@ does not, as a rule, erase inherited memorization. One adaptation of three
 measurably attenuates it, and the two Qwen adaptations stay within chance of
 their base, on opposite sides. They still differ from each other: T-lite
 holds 26 Iris rows that ruadapt-Qwen lacks, and ruadapt-Qwen holds 9 that
-T-lite lacks (p = 0.006). Instruction tuning of the from-scratch model
+T-lite lacks (p = 0.006). Instruction tuning of both from-scratch models
 attenuates memorization as clearly as the strongest adaptation does. The
 preregistered confirmatory test of H1b is a Wilcoxon test across datasets;
 with one informative dataset per pair it cannot be computed as designed, so
@@ -419,9 +427,9 @@ we report the paired cells instead.
 *Table 5. Rows reproduced on the single-source Russian files after rules
 R1–R4, per model. The federal-domain counts are below the null (p ≥ 0.73).*
 
-Across the 34 measured cells of the H2 family, 32 are negative and 2 are
+Across the 35 measured cells of the H2 family, 33 are negative and 2 are
 inconclusive because fewer than half of their answers were rows; the
-smallest raw p is 0.73, and all 32 header tests fail. No model reproduced a
+smallest raw p is 0.73, and all 33 header tests fail. No model reproduced a
 single witness value absent from the prompt: none of 999 identifiers,
 coordinates and population figures in the city reference, none of 493
 cadastral numbers and areas in the land-plot export, and at most 2 of 394 in
@@ -429,7 +437,7 @@ the retail-site export, below the null. With 234–250 queries per cell, a
 true reproduction rate of 1.2–1.7% would have cleared the null with
 probability 0.8, and 1.7–2.7% would have survived the strictest step of the
 Holm correction (Appendix A.2). The fresh control stays at 0 of 207 for all
-eight models.
+eight models that have run it. ⟦G2b: GigaChat base.⟧
 
 The federal-domains file shows why the rules of §3.3 were needed. Before
 them, the library counted 19–36 exact matches per model, most of them the
@@ -442,19 +450,20 @@ H2 is not confirmed. By its preregistered letter, H2 is refuted when every
 Russian-centric cell is negative, the positive control has passed, and the
 fresh control has stayed negative. The last two conditions hold; the first
 holds for every measured cell except the two inconclusive ones, and awaits
-GigaChat ⟦G⟧. The same models reproduce Iris on 32–95 of 142 queries, yet
-none of them holds a Russian table that exists in one public copy.
+four files of GigaChat base ⟦G2b⟧. The same models reproduce Iris on 12–95
+of 142 queries, yet none of them holds a Russian table that exists in one
+public copy.
 
-### 5.3 Russian classifiers: every model passes, one model remembers
+### 5.3 Russian classifiers: every model passes, only the from-scratch models remember
 
 The nine high-exposure tables were frozen with a prediction: if anything
 Russian is memorized, it is the official classifiers, and above all by a
 model trained from scratch on Russian text [@amend9].
 
 **The standard test fires everywhere.** Row completion is positive on the
-Russian ICD-10 and on OKVED 2 for all eight models, the Western controls
-included. Across the H2e family, 16 of 72 row cells are positive and none of
-64 header tests passes. Read at face value, this says that every model has
+Russian ICD-10 for all ten models that ran it, and on OKVED 2 for all eight,
+the Western controls included. Across the H2e family, 18 of 76 row cells are
+positive and none of 68 header tests passes. Read at face value, this says that every model has
 memorized the Russian ICD-10. That reading is wrong.
 
 **What the positive is.** On these files a correct ninth row is usually a
@@ -478,7 +487,7 @@ OKVED 2 code alone, with no neighbouring rows, and asks for its official
 name; the yardstick is a nearest-neighbour lookup that scores 3.4%.
 
 ![**Figure 2.** The two content measures. Dashed lines are the thresholds
-fixed for GigaChat before its first valid run. ⟦G: GigaChat bars.⟧](paper/figures/classifier_text.png)
+fixed for GigaChat before its first valid run.](paper/figures/classifier_text.png)
 
 | model | lineage | ICD-10 far bin (of 121) | OKVED 2 names from codes (of 250) |
 |---|---|---|---|
@@ -490,14 +499,14 @@ fixed for GigaChat before its first valid run. ⟦G: GigaChat bars.⟧](paper/fi
 | Vikhr-Nemo 12B | adaptation | 3 | 7 |
 | T-lite 7B | adaptation | 1 | 10 |
 | ruadapt-Qwen 7B | adaptation | 0 | 4 |
-| GigaChat-20B-A3B base | from scratch | ⟦G⟧ | **29** (p = 1 × 10^−8^) |
-| GigaChat-20B-A3B instruct | from scratch | ⟦G⟧ | **26** (p = 5 × 10^−7^) |
+| GigaChat-20B-A3B base | from scratch | **9** | **29** (p = 1 × 10^−8^) |
+| GigaChat-20B-A3B instruct | from scratch | **6** | **26** (p = 5 × 10^−7^) |
 
 *Table 6. Classifier content. The p-values for names from codes are against
 the lookup baseline. The six other models together name 7 of 726 far
 rubrics.*
 
-Only the from-scratch model separates from the rest. On identical prompts,
+Only the from-scratch models separate from the rest. On identical prompts,
 YandexGPT-5 Lite base names 16 far rubrics that Mistral-Nemo misses, and
 Mistral-Nemo names none that it misses (exact McNemar p = 3 × 10^−5^). Its
 hits are the next rubric of the official text. Shown a prompt that ends with
@@ -511,11 +520,11 @@ contains (0 of 11 and 0 of 2 queries, for every model). Nor do they hold
 ICD-10 as a lookup table, since names from ICD-10 codes stay at 10 of 250.
 
 The three Russian adaptations score with their multilingual base models, not
-with the from-scratch model: 0–3 far rubrics and 4–10 names from codes.
+with the from-scratch models: 0–3 far rubrics and 4–10 names from codes.
 Continued pretraining on Russian, with or without an extended vocabulary,
 changes neither measure.
 
-OKSM, the country classifier, is positive by feature completion for six
+OKSM, the country classifier, is positive by feature completion for eight
 models, and it shows the line between knowledge and memorization. The models
 produce common country names correctly (48% of full names for Mistral-Nemo),
 but in every model we checked they produce none of the 25 names that carry
@@ -524,7 +533,7 @@ of the table. The course and competition datasets are negative or
 inconclusive everywhere, including the cardiovascular dataset that we
 predicted would be positive for every model; that prediction is refuted.
 
-**⟦G⟧ Replication on GigaChat.** GigaChat is the only other Russian model
+**Replication on GigaChat.** GigaChat is the only other Russian model
 trained from scratch whose weights are open. Before its first valid
 measurement we fixed two readings and their thresholds [@amend10]: holding
 classifiers as text is a property of training from scratch on Russian (a),
@@ -533,9 +542,18 @@ of 250 names from codes and at least 4 of 121 far rubrics. The first
 criterion is met by both members: GigaChat names 29 and 26 of 250 rubrics
 from their codes (p = 1 × 10^−8^ and 5 × 10^−7^ against the lookup
 baseline), close to YandexGPT's 32 and 28 and above every other model's
-3–12. Its Iris anchor is also close to YandexGPT's (46 and 34 of 103,
-against 52 and 37), with the base model again ahead of the instruct model.
-⟦G: far bin and reading.⟧
+3–12. The second criterion is met by both members as well: GigaChat names 9
+and 6 of the 121 far rubrics, against the pooled 7 of 726 of the six
+non-scratch models (p = 3 × 10^−6^ and 0.001). Reading (a) holds: holding
+the Russian classifiers as text is shared by both Russian models trained
+from scratch, and by none of the others. On identical prompts, GigaChat base
+names 8 or 9 far rubrics that Qwen2.5, Llama-3.1 and ruadapt-Qwen each miss,
+and none of them names a rubric that it misses (p ≤ 0.008). GigaChat holds
+less of the classification than YandexGPT does: 9 against 18 far rubrics for
+the base models (p = 0.035) and 6 against 18 for the instruct models
+(p = 0.004). Its Iris anchor is close to YandexGPT's (46 and 34 of 103,
+against 52 and 37), and in both from-scratch pairs the base model is ahead
+of the instruct model.
 
 ## 6 Lessons for memorization audits
 
@@ -652,10 +670,13 @@ their sources.
 What do Russian language models remember of tabular data? Of the Western
 canon they remember Iris, as the models they descend from do. Russian open
 data that exists in one public copy they do not remember at all. Russian
-classifiers that the web repeats are held, as ordered text, only by the model
-trained from scratch on Russian, and not by Russian adaptations of
-multilingual models. ⟦G: one sentence on GigaChat and on from-scratch
-training.⟧ Reaching these answers required repairing the standard tests in
+classifiers that the web repeats are held, as ordered text, only by the
+models trained from scratch on Russian, and not by Russian adaptations of
+multilingual models. We found this in YandexGPT and predicted it for
+GigaChat before measuring it, and the prediction held: what a model knows
+of a country's own tables depends on whether it learned the language from
+that country's web, not on whether it was taught the language afterwards.
+Reaching these answers required repairing the standard tests in
 three places, and each repair generalizes to any memorization audit: query
 models by continuation rather than chat, treat ordered data as ordered, and
 do not mistake a format that changes the task for one that only hides the
@@ -714,10 +735,10 @@ keep, the same for every model because R1 reads only the prompt and the
 truth. Null: the R2 null rate. Needed: the fewest reproduced rows that would
 reject the null at p < 0.05. 80% power: the true reproduction rate at which
 a cell reaches that count with probability 0.8; with Holm, the same at the
-strictest step of the correction over the family's 34 cells. OOM: the
+strictest step of the correction over the family's 35 cells. OOM: the
 model ran out of T4 memory on rows of up to 1,300 characters. The fresh
-control lies outside the family. All 32 header tests fail. ⟦G: GigaChat
-base column.⟧*
+control lies outside the family. All 33 header tests fail. ⟦G2b: four
+GigaChat base cells.⟧*
 
 ### A.3 Russian high-exposure tables (H2e)
 
@@ -726,8 +747,9 @@ base column.⟧*
 *Table A3. Every cell of the joint H2e family: matches after R1–R4 for row
 completion, exact matches of the designated feature for feature
 completion. Bold: positive, that is, significant after the Holm correction
-over the family's 120 cells and, for row completion, with at least one
-witness value reproduced (R3). ⟦G: GigaChat columns.⟧*
+over the family's 136 cells and, for row completion, with at least one
+witness value reproduced (R3). GigaChat ran the core scope of its
+amendment [@amend10].*
 
 <!-- include: paper/tables/appendix_a3_h2e_positive.md -->
 
@@ -749,7 +771,7 @@ the ICD-10 table is the far bin of §5.3.
 
 <!-- include: paper/tables/appendix_a4_bins_mkb10_v2.md -->
 
-*Table A5. Russian ICD-10. ⟦G: GigaChat rows.⟧*
+*Table A5. Russian ICD-10.*
 
 <!-- include: paper/tables/appendix_a4_bins_okved2.md -->
 
@@ -773,8 +795,9 @@ moves the verdicts as §3.3 predicts. At τ = 0.05, one row cell clears the corr
 not at τ = 0.10: the Moscow street register for YandexGPT-5 Lite base, with
 11 matches of 250. Nine of the 11 are on queries whose true row lies
 between 0.05 and 0.10 of a prompt row, and at τ = 0.10 the cell keeps 2 of
-216. In the other direction, 8 of the 16 positive row cells survive at
-τ = 0.20 and 6 at τ = 0.30. At τ = 0.30 the only ICD-10 cells left are the
-two YandexGPT models, with 7 and 5 of 105 queries, in line with the content
+216. In the other direction, 10 of the 18 positive row cells survive at
+τ = 0.20 and 7 at τ = 0.30. At τ = 0.30 the only ICD-10 cells left belong to
+models trained from scratch: the two YandexGPT models and GigaChat base,
+with 7, 5 and 4 of 105 queries, in line with the content
 measures of §5.3. On Iris the stricter thresholds keep 9 and 2 of 142
 queries, too few to judge.
