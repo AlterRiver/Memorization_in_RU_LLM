@@ -299,12 +299,29 @@ def build(figures=True):
             "n": pair["n"], "both": pair["both"], "base_only": base_only,
             "adapted_only": adapted_only, "p_mcnemar": pair["p"],
             "source": os.path.relpath(path, ROOT)}
+    # paired difference (second minus first) with a Wald 95% CI for paired
+    # proportions, and Holm within each comparison: the three adaptations
+    # (H1b proper) and the two instruction-tuning contrasts (AMENDMENT_8,
+    # exploratory)
+    for v in h1b.values():
+        n, b, c = v["n"], v["base_only"], v["adapted_only"]
+        d = (c - b) / n
+        se = ((b + c) - (c - b) ** 2 / n) ** 0.5 / n
+        v["difference"], v["ci95"] = d, [d - 1.96 * se, d + 1.96 * se]
+    for group in (list(h1b)[:3], list(h1b)[3:]):
+        ps = [h1b[k]["p_mcnemar"] for k in group]
+        order, running = sorted(range(len(ps)), key=lambda i: ps[i]), 0.0
+        for rank, i in enumerate(order):
+            running = max(running, min(1.0, (len(ps) - rank) * ps[i]))
+            h1b[group[i]]["p_holm"] = running
     numbers["h1b"] = h1b
-    table = ["| pair | kept iris queries | both | base only | adapted only | exact McNemar p |",
-             "|---|---|---|---|---|---|"]
+    table = ["| pair | kept iris queries | both | first only | second only | difference [95% CI] | exact McNemar p | Holm p |",
+             "|---|---|---|---|---|---|---|---|"]
     for name, v in h1b.items():
+        lo, hi = v["ci95"]
         table.append(f"| {name} | {v['n']} | {v['both']} | {v['base_only']} | {v['adapted_only']} | "
-                     f"{v['p_mcnemar']:.2g} |")
+                     f"{100 * v['difference']:+.1f} [{100 * lo:+.1f}, {100 * hi:+.1f}] | "
+                     f"{v['p_mcnemar']:.2g} | {v['p_holm']:.2g} |")
     write_table("h1b_pairs", table)
 
     # ---- H2: single-source Russian tables
@@ -386,12 +403,37 @@ def build(figures=True):
             if pr["bin"] == FAR_BIN and pr["measure"] == "name":
                 pairs[f"{LABEL[SEQ_LABEL[pr['a']]]} vs {LABEL[SEQ_LABEL[pr['b']]]}"] = {
                     k: pr[k] for k in ("n", "a_total", "b_total", "a_only", "b_only", "p")}
+    # every from-scratch model against every other model. Where the paired run
+    # exists, its exact McNemar p; otherwise the range of exact McNemar p over
+    # every overlap the two totals allow (the per-query hits of those pairs
+    # need the frozen ICD-10 file, which is not in the repository). Names from
+    # codes: two-sided Fisher against each other model's count, unpaired.
+    def mcnemar_p(x, y):
+        return min(1.0, 2 * stats.binom.cdf(min(x, y), x + y, 0.5)) if x + y else 1.0
+    all_pairs = {}
+    for a, va in text.items():
+        if va["group"] != "scratch":
+            continue
+        for b, vb in text.items():
+            if vb["group"] == "scratch":
+                continue
+            entry = pairs.get(f"{a} vs {b}")
+            ka, kb, n = va["far_bin"], vb["far_bin"], va["far_n"]
+            ps = [mcnemar_p(ka - k, kb - k) for k in range(max(0, ka + kb - n), min(ka, kb) + 1)]
+            okved = None
+            if va["okved_names"] is not None and vb["okved_names"] is not None:
+                okved = stats.fisher_exact([[va["okved_names"], va["okved_n"] - va["okved_names"]],
+                                            [vb["okved_names"], vb["okved_n"] - vb["okved_names"]]])[1]
+            all_pairs[f"{a} vs {b}"] = {
+                "far_paired_p": entry["p"] if entry else None,
+                "far_p_range": [min(ps), max(ps)], "okved_fisher_p": okved}
     # AMENDMENT_10 §4: both criteria, per GigaChat member
     replication = {label: {"okved_criterion": bool((v["okved_names"] or 0) >= 14 and v["okved_p_vs_baseline"] < 0.05),
                            "far_bin_criterion": bool(v["far_bin"] >= 4 and v["far_p_vs_pooled_others"] < 0.05)}
                    for label, v in text.items() if "GigaChat" in label}
     numbers["classifier_text"] = {"models": text, "pooled_others_far": f"{pooled_k}/{pooled_n}",
-                                  "far_bin_pairs": pairs, "amendment_10_criteria": replication,
+                                  "far_bin_pairs": pairs, "scratch_vs_others": all_pairs,
+                                  "amendment_10_criteria": replication,
                                   "okved_baseline": OKVED_BASELINE,
                                   "thresholds_amendment_10": {"okved": 14, "far_bin": 4}}
     table = ["| model | group | ОКВЭД 2 names from codes (of 250) | МКБ-10 names, far bin (of 121) |",

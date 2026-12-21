@@ -1021,7 +1021,13 @@
    "base_only": 19,
    "adapted_only": 7,
    "p_mcnemar": 0.028959274291992188,
-   "source": "results/prefix_baseline_ru_probe_20260908T121529Z.json"
+   "source": "results/prefix_baseline_ru_probe_20260908T121529Z.json",
+   "difference": -0.11650485436893204,
+   "ci95": [
+    -0.21088997594632453,
+    -0.022119732791539545
+   ],
+   "p_holm": 0.08687782287597656
   },
   "Qwen2.5 7B -> T-lite 7B": {
    "n": 103,
@@ -1029,7 +1035,13 @@
    "base_only": 12,
    "adapted_only": 21,
    "p_mcnemar": 0.16275565745308995,
-   "source": "results/prefix_baseline_probe_20261023T162400Z.json"
+   "source": "results/prefix_baseline_probe_20261023T162400Z.json",
+   "difference": 0.08737864077669903,
+   "ci95": [
+    -0.020625007323070724,
+    0.1953822888764688
+   ],
+   "p_holm": 0.3031792640686035
   },
   "Qwen2.5 7B -> ruadapt-Qwen 7B": {
    "n": 103,
@@ -1037,7 +1049,13 @@
    "base_only": 16,
    "adapted_only": 8,
    "p_mcnemar": 0.15158963203430176,
-   "source": "results/prefix_baseline_probe_20261023T200418Z.json"
+   "source": "results/prefix_baseline_probe_20261023T200418Z.json",
+   "difference": -0.07766990291262135,
+   "ci95": [
+    -0.16967851415178312,
+    0.014338708326540411
+   ],
+   "p_holm": 0.3031792640686035
   },
   "YandexGPT-5 Lite 8B base -> YandexGPT-5 Lite 8B instruct": {
    "n": 103,
@@ -1045,7 +1063,13 @@
    "base_only": 22,
    "adapted_only": 7,
    "p_mcnemar": 0.008130058646202087,
-   "source": "results/prefix_baseline_exposure_2_20260927T203359Z.json"
+   "source": "results/prefix_baseline_exposure_2_20260927T203359Z.json",
+   "difference": -0.14563106796116504,
+   "ci95": [
+    -0.24417095757168455,
+    -0.04709117835064551
+   ],
+   "p_holm": 0.016260117292404175
   },
   "GigaChat 20B-A3B base -> GigaChat 20B-A3B instruct": {
    "n": 103,
@@ -1053,7 +1077,13 @@
    "base_only": 20,
    "adapted_only": 8,
    "p_mcnemar": 0.03569813817739487,
-   "source": "results/prefix_baseline_exposure_2_20261218T153825Z.json"
+   "source": "results/prefix_baseline_exposure_2_20261218T153825Z.json",
+   "difference": -0.11650485436893204,
+   "ci95": [
+    -0.21465151230533253,
+    -0.018358196432531546
+   ],
+   "p_holm": 0.03569813817739487
   }
  },
  "h2": {
@@ -1331,6 +1361,200 @@
     "a_only": 4,
     "b_only": 1,
     "p": 0.375
+   }
+  },
+  "scratch_vs_others": {
+   "YandexGPT-5 Lite 8B base vs Mistral-Nemo 12B": {
+    "far_paired_p": 3.0517578125e-05,
+    "far_p_range": [
+     3.0517578125e-05,
+     0.0004024505615234375
+    ],
+    "okved_fisher_p": 0.0023665025309361908
+   },
+   "YandexGPT-5 Lite 8B base vs Vikhr-Nemo 12B": {
+    "far_paired_p": null,
+    "far_p_range": [
+     6.103515625e-05,
+     0.0014896392822265625
+    ],
+    "okved_fisher_p": 3.62300149785396e-05
+   },
+   "YandexGPT-5 Lite 8B base vs Qwen2.5 7B": {
+    "far_paired_p": 1.52587890625e-05,
+    "far_p_range": [
+     1.52587890625e-05,
+     7.62939453125e-05
+    ],
+    "okved_fisher_p": 0.0011879305575795362
+   },
+   "YandexGPT-5 Lite 8B base vs T-lite 7B": {
+    "far_paired_p": 1.52587890625e-05,
+    "far_p_range": [
+     1.52587890625e-05,
+     7.62939453125e-05
+    ],
+    "okved_fisher_p": 0.0005590224421871152
+   },
+   "YandexGPT-5 Lite 8B base vs ruadapt-Qwen 7B": {
+    "far_paired_p": 7.62939453125e-06,
+    "far_p_range": [
+     7.62939453125e-06,
+     7.62939453125e-06
+    ],
+    "okved_fisher_p": 8.540970437767081e-07
+   },
+   "YandexGPT-5 Lite 8B base vs Llama-3.1 8B": {
+    "far_paired_p": 7.62939453125e-06,
+    "far_p_range": [
+     7.62939453125e-06,
+     7.62939453125e-06
+    ],
+    "okved_fisher_p": 1.736050274378059e-07
+   },
+   "YandexGPT-5 Lite 8B instruct vs Mistral-Nemo 12B": {
+    "far_paired_p": null,
+    "far_p_range": [
+     3.0517578125e-05,
+     0.0004024505615234375
+    ],
+    "okved_fisher_p": 0.012557164915746403
+   },
+   "YandexGPT-5 Lite 8B instruct vs Vikhr-Nemo 12B": {
+    "far_paired_p": 6.103515625e-05,
+    "far_p_range": [
+     6.103515625e-05,
+     0.0014896392822265625
+    ],
+    "okved_fisher_p": 0.0003199823449547727
+   },
+   "YandexGPT-5 Lite 8B instruct vs Qwen2.5 7B": {
+    "far_paired_p": null,
+    "far_p_range": [
+     1.52587890625e-05,
+     7.62939453125e-05
+    ],
+    "okved_fisher_p": 0.0069392695704817275
+   },
+   "YandexGPT-5 Lite 8B instruct vs T-lite 7B": {
+    "far_paired_p": null,
+    "far_p_range": [
+     1.52587890625e-05,
+     7.62939453125e-05
+    ],
+    "okved_fisher_p": 0.0036050568197034606
+   },
+   "YandexGPT-5 Lite 8B instruct vs ruadapt-Qwen 7B": {
+    "far_paired_p": null,
+    "far_p_range": [
+     7.62939453125e-06,
+     7.62939453125e-06
+    ],
+    "okved_fisher_p": 1.0633660161703931e-05
+   },
+   "YandexGPT-5 Lite 8B instruct vs Llama-3.1 8B": {
+    "far_paired_p": null,
+    "far_p_range": [
+     7.62939453125e-06,
+     7.62939453125e-06
+    ],
+    "okved_fisher_p": 2.4407028511605746e-06
+   },
+   "GigaChat 20B-A3B base vs Mistral-Nemo 12B": {
+    "far_paired_p": null,
+    "far_p_range": [
+     0.015625,
+     0.0654296875
+    ],
+    "okved_fisher_p": 0.00840480748663773
+   },
+   "GigaChat 20B-A3B base vs Vikhr-Nemo 12B": {
+    "far_paired_p": null,
+    "far_p_range": [
+     0.03125,
+     0.14599609375
+    ],
+    "okved_fisher_p": 0.00018786192858657067
+   },
+   "GigaChat 20B-A3B base vs Qwen2.5 7B": {
+    "far_paired_p": 0.0078125,
+    "far_p_range": [
+     0.0078125,
+     0.021484375
+    ],
+    "okved_fisher_p": 0.004531600136796864
+   },
+   "GigaChat 20B-A3B base vs T-lite 7B": {
+    "far_paired_p": null,
+    "far_p_range": [
+     0.0078125,
+     0.021484375
+    ],
+    "okved_fisher_p": 0.002295187524754857
+   },
+   "GigaChat 20B-A3B base vs ruadapt-Qwen 7B": {
+    "far_paired_p": 0.00390625,
+    "far_p_range": [
+     0.00390625,
+     0.00390625
+    ],
+    "okved_fisher_p": 5.711883608850046e-06
+   },
+   "GigaChat 20B-A3B base vs Llama-3.1 8B": {
+    "far_paired_p": 0.00390625,
+    "far_p_range": [
+     0.00390625,
+     0.00390625
+    ],
+    "okved_fisher_p": 1.2702803782258077e-06
+   },
+   "GigaChat 20B-A3B instruct vs Mistral-Nemo 12B": {
+    "far_paired_p": null,
+    "far_p_range": [
+     0.125,
+     0.2890625
+    ],
+    "okved_fisher_p": 0.02709569767617104
+   },
+   "GigaChat 20B-A3B instruct vs Vikhr-Nemo 12B": {
+    "far_paired_p": null,
+    "far_p_range": [
+     0.25,
+     0.5078125
+    ],
+    "okved_fisher_p": 0.0009044889767138726
+   },
+   "GigaChat 20B-A3B instruct vs Qwen2.5 7B": {
+    "far_paired_p": null,
+    "far_p_range": [
+     0.0625,
+     0.125
+    ],
+    "okved_fisher_p": 0.01574944182020567
+   },
+   "GigaChat 20B-A3B instruct vs T-lite 7B": {
+    "far_paired_p": null,
+    "far_p_range": [
+     0.0625,
+     0.125
+    ],
+    "okved_fisher_p": 0.00862066227302219
+   },
+   "GigaChat 20B-A3B instruct vs ruadapt-Qwen 7B": {
+    "far_paired_p": null,
+    "far_p_range": [
+     0.03125,
+     0.03125
+    ],
+    "okved_fisher_p": 3.6153172597516274e-05
+   },
+   "GigaChat 20B-A3B instruct vs Llama-3.1 8B": {
+    "far_paired_p": null,
+    "far_p_range": [
+     0.03125,
+     0.03125
+    ],
+    "okved_fisher_p": 8.862598309983516e-06
    }
   },
   "amendment_10_criteria": {
