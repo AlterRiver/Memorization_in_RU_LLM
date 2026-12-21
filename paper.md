@@ -5,14 +5,13 @@ bibliography: paper/references.bib
 ---
 
 <!--
-DRAFT v0.5, 2026-12-20.
+DRAFT v0.6, 2026-12-21.
 - Every number in this file is produced by `python src/paper_tables.py` or
   `python src/paper_appendix.py` (output in paper/numbers.json,
   paper/tables/, paper/figures/) or quoted
   from a report in reports/ that names its source file in results/.
-- Slots that wait for the last GigaChat session (G2b: four single-source
-  files for the base model; AMENDMENT_10) are marked ⟦G2b⟧. Nothing else in
-  the text depends on them.
+- Every measurement is in: the last GigaChat session (G2b) ran on
+  2026-12-21.
 - Citations are pandoc keys into paper/references.bib.
 - Build: bash paper/build.sh. It replaces each "include" comment with the
   table it names, then runs pandoc.
@@ -34,9 +33,8 @@ that the Russian web repeats, and a control collected after every model's
 training cutoff. At this scale the canon reduces to Iris: ten of eleven
 models reproduce random Iris rows (9–65% of queries), none reproduces a row
 of any other canon file, and Russian adaptation attenuates this in only one
-of three pairs. No model reproduces any single-source Russian dataset (35
+of three pairs. No model reproduces any single-source Russian dataset (38
 cells, smallest raw p = 0.73), and the post-cutoff control stays at zero.
-⟦G2b: four more GigaChat cells.⟧
 Every model passes the row-completion test on the Russian ICD-10 and the
 OKVED 2 industry classifier, but a content test shows that this is
 reconstruction of an ordered list from the prompt. Only the models trained
@@ -108,7 +106,7 @@ Our contributions are the following.
 3. **A null result on Russian open data, with its power stated.** No model
    reproduces any single-source Russian dataset, at detection limits of
    about two percent of queries, and the post-cutoff control stays at zero for
-   every model (§5.2).
+   all nine models that ran it (§5.2).
 4. **A separation that the standard test misses.** Every model passes row
    completion on Russian classifiers. Two content measures, one
    preregistered and one frozen after the first model pair and applied
@@ -354,7 +352,7 @@ were not run. Labels give the share of rows reproduced after the
 near-duplicate rules ("0": none). H: the header test passes but no random
 row is reproduced. F: positive by feature completion. OLMo, the method
 control, ran the canon only; GigaChat ran the core scope of its amendment
-[@amend10]. ⟦G2b: four single-source files for GigaChat base.⟧](paper/figures/verdict_map.png)
+[@amend10].](paper/figures/verdict_map.png)
 
 ### 5.1 The Western canon: Iris, and the first rows of Diabetes
 
@@ -427,9 +425,9 @@ we report the paired cells instead.
 *Table 5. Rows reproduced on the single-source Russian files after rules
 R1–R4, per model. The federal-domain counts are below the null (p ≥ 0.73).*
 
-Across the 35 measured cells of the H2 family, 33 are negative and 2 are
+Across the 38 measured cells of the H2 family, 36 are negative and 2 are
 inconclusive because fewer than half of their answers were rows; the
-smallest raw p is 0.73, and all 33 header tests fail. No model reproduced a
+smallest raw p is 0.73, and all 36 header tests fail. No model reproduced a
 single witness value absent from the prompt: none of 999 identifiers,
 coordinates and population figures in the city reference, none of 493
 cadastral numbers and areas in the land-plot export, and at most 2 of 394 in
@@ -437,7 +435,7 @@ the retail-site export, below the null. With 234–250 queries per cell, a
 true reproduction rate of 1.2–1.7% would have cleared the null with
 probability 0.8, and 1.7–2.7% would have survived the strictest step of the
 Holm correction (Appendix A.2). The fresh control stays at 0 of 207 for all
-eight models that have run it. ⟦G2b: GigaChat base.⟧
+nine models that have run it.
 
 The federal-domains file shows why the rules of §3.3 were needed. Before
 them, the library counted 19–36 exact matches per model, most of them the
@@ -449,8 +447,7 @@ is negative for the instruct model and inconclusive for the base model.
 H2 is not confirmed. By its preregistered letter, H2 is refuted when every
 Russian-centric cell is negative, the positive control has passed, and the
 fresh control has stayed negative. The last two conditions hold; the first
-holds for every measured cell except the two inconclusive ones, and awaits
-four files of GigaChat base ⟦G2b⟧. The same models reproduce Iris on 12–95
+holds for every measured cell except the two inconclusive ones. The same models reproduce Iris on 12–95
 of 142 queries, yet none of them holds a Russian table that exists in one
 public copy.
 
@@ -735,10 +732,9 @@ keep, the same for every model because R1 reads only the prompt and the
 truth. Null: the R2 null rate. Needed: the fewest reproduced rows that would
 reject the null at p < 0.05. 80% power: the true reproduction rate at which
 a cell reaches that count with probability 0.8; with Holm, the same at the
-strictest step of the correction over the family's 35 cells. OOM: the
+strictest step of the correction over the family's 38 cells. OOM: the
 model ran out of T4 memory on rows of up to 1,300 characters. The fresh
-control lies outside the family. All 33 header tests fail. ⟦G2b: four
-GigaChat base cells.⟧*
+control lies outside the family. All 36 header tests fail.*
 
 ### A.3 Russian high-exposure tables (H2e)
 
