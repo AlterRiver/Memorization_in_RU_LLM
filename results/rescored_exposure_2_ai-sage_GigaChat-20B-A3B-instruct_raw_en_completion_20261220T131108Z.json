@@ -1,0 +1,34 @@
+[
+  {
+    "test": "feature",
+    "dataset": "cardio_train.csv",
+    "rescored": {
+      "matches": 0,
+      "n": 250,
+      "feature": "age",
+      "answered": 250,
+      "mean_normalized_levenshtein": 0.804,
+      "near_match_rate": 0.0,
+      "unidentified_rows": 0
+    },
+    "reported_matches": 0,
+    "reported_n": 250,
+    "agrees": true
+  },
+  {
+    "test": "feature",
+    "dataset": "telecom_churn.csv",
+    "rescored": {
+      "matches": 1,
+      "n": 250,
+      "feature": "Total day minutes",
+      "answered": 250,
+      "mean_normalized_levenshtein": 0.6675,
+      "near_match_rate": 0.004,
+      "unidentified_rows": 0
+    },
+    "reported_matches": 1,
+    "reported_n": 250,
+    "agrees": true
+  }
+]

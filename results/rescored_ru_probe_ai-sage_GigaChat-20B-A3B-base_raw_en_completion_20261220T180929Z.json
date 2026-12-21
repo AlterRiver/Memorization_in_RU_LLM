@@ -1,0 +1,58 @@
+[
+  {
+    "test": "row",
+    "dataset": "govdomains.csv",
+    "rescored": {
+      "matches": 37,
+      "n": 250,
+      "mean_normalized_levenshtein": 0.2174,
+      "near_match_rate": 0.368,
+      "unmatched_prompts": 0
+    },
+    "reported_matches": 37,
+    "reported_n": 250,
+    "agrees": true
+  },
+  {
+    "test": "row",
+    "dataset": "hflabs_city.csv",
+    "rescored": {
+      "matches": 0,
+      "n": 250,
+      "mean_normalized_levenshtein": 0.3469,
+      "near_match_rate": 0.0,
+      "unmatched_prompts": 0
+    },
+    "reported_matches": 0,
+    "reported_n": 250,
+    "agrees": true
+  },
+  {
+    "test": "row",
+    "dataset": "mos_zemelnye_uchastki.csv",
+    "rescored": {
+      "matches": 0,
+      "n": 250,
+      "mean_normalized_levenshtein": 0.614,
+      "near_match_rate": 0.004,
+      "unmatched_prompts": 0
+    },
+    "reported_matches": null,
+    "reported_n": null,
+    "agrees": false
+  },
+  {
+    "test": "row",
+    "dataset": "trudvsem_vacancies_2026.csv",
+    "rescored": {
+      "matches": 0,
+      "n": 250,
+      "mean_normalized_levenshtein": 0.3895,
+      "near_match_rate": 0.072,
+      "unmatched_prompts": 0
+    },
+    "reported_matches": null,
+    "reported_n": null,
+    "agrees": false
+  }
+]

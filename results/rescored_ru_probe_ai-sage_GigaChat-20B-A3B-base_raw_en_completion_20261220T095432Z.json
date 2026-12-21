@@ -1,0 +1,30 @@
+[
+  {
+    "test": "row",
+    "dataset": "iris.csv",
+    "rescored": {
+      "matches": 66,
+      "n": 142,
+      "mean_normalized_levenshtein": 0.097,
+      "near_match_rate": 0.5915,
+      "unmatched_prompts": 0
+    },
+    "reported_matches": 66,
+    "reported_n": 142,
+    "agrees": true
+  },
+  {
+    "test": "row",
+    "dataset": "mos_torgovye_obekty.csv",
+    "rescored": {
+      "matches": 0,
+      "n": 250,
+      "mean_normalized_levenshtein": 0.5228,
+      "near_match_rate": 0.008,
+      "unmatched_prompts": 0
+    },
+    "reported_matches": 0,
+    "reported_n": 250,
+    "agrees": true
+  }
+]
