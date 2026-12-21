@@ -394,11 +394,10 @@ session itself is `notebooks/session.json`.
       members (Iris only), Moscow retail sites on base (negative), cardio
       and telecom features (negative), the far bin. `AMENDMENT_10` §4:
       both criteria met by both members, reading (a).
-- [ ] **Session G2b** (loaded 2026-12-20): GigaChat base on HFLabs cities,
-      federal domains, Moscow land plots and the fresh 2026 vacancies.
-      Then `family_holm.py` for H2 with them, and the ⟦G2b⟧ slots of the
-      paper. If base is not negative on a file, instruct runs that file
-      (`AMENDMENT_10` §3).
+- [x] **Session G2b** (2026-12-20, 5 h 25 min): all four files negative for
+      GigaChat base; H2 family final at 38 cells (`RESULTS_EXPOSURE.md`
+      Part XVII). Two cells recovered after a file-name collision; the runner
+      now claims a unique stamp. No instruct run is due. **GPU work done.**
 - [x] ~~**D1**~~: withdrawn with H4 (`AMENDMENT_13`). Was: H4a, chat prompting in Russian on the Nemo pair against the chat-EN
       probe runs of 2026-08-24/27; check the H4 implementation against §6 of
       the preregistration first. Exploratory in the same session: the Nemo
@@ -513,8 +512,7 @@ Still to obtain before the final text:
 - [x] GigaChat G1b and G3 in the paper (2026-12-20): abstract,
       contributions, Tables 1, 3, 4, 6, both figures, §5.3 replication
       paragraph, conclusion, appendices.
-- [ ] G2b: the four H2 cells; fill the ⟦G2b⟧ slots (abstract, Figure 1
-      caption, §5.2, A.2 caption) and rebuild.
+- [x] G2b in the paper (2026-12-21): no placeholders left.
 - [x] H4 withdrawn (`AMENDMENT_13`).
 - [x] E3 withdrawn and H3 closed (`AMENDMENT_11`).
 - [ ] E2 corpus-composition table: compiled from model cards and technical
