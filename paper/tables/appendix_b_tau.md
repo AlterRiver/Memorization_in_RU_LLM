@@ -19,6 +19,7 @@
 | Federal domains | ruadapt-Qwen 7B | 3/157 | 1/111 | 0/57 | 0/27 |
 | Federal domains | YandexGPT-5 Lite 8B base | **8/157** | 1/111 | 0/57 | 0/27 |
 | Federal domains | YandexGPT-5 Lite 8B instruct | 7/157 | 1/111 | 0/57 | 0/27 |
+| Federal domains | GigaChat 20B-A3B base | **8/157** | 1/111 | 0/57 | 0/27 |
 | ICD-10 (Russian ed.) | Mistral-Nemo 12B | **22/240** | **16/223** | **4/167** | 0/105 |
 | ICD-10 (Russian ed.) | Qwen2.5 7B | **15/240** | **11/223** | **3/167** | 0/105 |
 | ICD-10 (Russian ed.) | Llama-3.1 8B | **17/240** | **13/223** | 1/167 | 0/105 |

@@ -1,6 +1,6 @@
 {
  "_sources": {
-  "h2_family": "results/h2_family_20261220T095432Z.json",
+  "h2_family": "results/h2_family_20261220T180929Z.json",
   "h2e_family": "results/h2e_family_joint_20261220T150920Z.json",
   "sequence_recall": "results/sequence_recall_20261218T194647Z.json"
  },
@@ -766,16 +766,16 @@
    "0"
   ],
   "GigaChat 20B-A3B base | hflabs_city.csv": [
-   "not run",
-   ""
+   "negative",
+   "0"
   ],
   "GigaChat 20B-A3B base | govdomains.csv": [
-   "not run",
-   ""
+   "negative",
+   "1%"
   ],
   "GigaChat 20B-A3B base | mos_zemelnye_uchastki.csv": [
-   "not run",
-   ""
+   "negative",
+   "0"
   ],
   "GigaChat 20B-A3B base | mos_torgovye_obekty.csv": [
    "negative",
@@ -786,8 +786,8 @@
    ""
   ],
   "GigaChat 20B-A3B base | trudvsem_vacancies_2026.csv": [
-   "not run",
-   ""
+   "negative",
+   "0"
   ],
   "GigaChat 20B-A3B base | mkb10_v2.csv": [
    "positive",
@@ -1057,14 +1057,14 @@
   }
  },
  "h2": {
-  "cells": 35,
-  "negative": 33,
+  "cells": 38,
+  "negative": 36,
   "inconclusive": 2,
   "positive": 0,
   "min_p_raw": 0.7291548047617942,
   "not_measured": 2,
-  "header_fail": 33,
-  "header_cells": 33,
+  "header_fail": 36,
+  "header_cells": 36,
   "fresh_control": {
    "Mistral-Nemo 12B": "0/207",
    "Qwen2.5 7B": "0/207",
@@ -1073,7 +1073,8 @@
    "T-lite 7B": "0/207",
    "ruadapt-Qwen 7B": "0/207",
    "YandexGPT-5 Lite 8B base": "0/207",
-   "YandexGPT-5 Lite 8B instruct": "0/207"
+   "YandexGPT-5 Lite 8B instruct": "0/207",
+   "GigaChat 20B-A3B base": "0/207"
   }
  },
  "h2e": {
@@ -1397,9 +1398,9 @@
      "rate_at_80pct_power_holm": null
     }
    },
-   "family_cells": 35,
-   "header_fail": 33,
-   "header_cells": 33
+   "family_cells": 38,
+   "header_fail": 36,
+   "header_cells": 36
   },
   "a3": {
    "positive": 30,
@@ -1416,16 +1417,16 @@
    }
   },
   "b": {
-   "cells": 168,
-   "shown": 52,
-   "zero_at_every_tau": 116,
+   "cells": 172,
+   "shown": 53,
+   "zero_at_every_tau": 119,
    "significant_by_tau": {
-    "0.05": 35,
+    "0.05": 36,
     "0.1": 30,
     "0.2": 24,
     "0.3": 14
    },
-   "change_0.05_vs_0.10": 5
+   "change_0.05_vs_0.10": 6
   },
   "b_holm_h2": {
    "0.05": [],
