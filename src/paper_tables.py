@@ -51,8 +51,27 @@ MODELS = [
 ]
 LABEL = {m: label for m, label, _, _ in MODELS}
 GROUP = {m: group for m, _, group, _ in MODELS}
-GROUP_NAME = {"control": "Western and multilingual", "adapted": "Russian adaptations",
-              "scratch": "Russian, trained from scratch"}
+GROUP_NAME = {"control": "multilingual", "adapted": "Russian adaptation",
+              "scratch": "trained from scratch"}
+# figure labels: short, one spelling per model
+FIG_LABEL = {"mistralai/Mistral-Nemo-Instruct-2407": "Mistral-Nemo",
+             "Qwen/Qwen2.5-7B-Instruct": "Qwen2.5", "meta-llama/Llama-3.1-8B-Instruct": "Llama-3.1",
+             "allenai/OLMo-7B-hf": "OLMo (check)",
+             "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": "Vikhr-Nemo",
+             "t-tech/T-lite-it-1.0": "T-lite", "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": "ruadapt-Qwen",
+             "yandex/YandexGPT-5-Lite-8B-pretrain": "YandexGPT base",
+             "yandex/YandexGPT-5-Lite-8B-instruct": "YandexGPT instruct",
+             "ai-sage/GigaChat-20B-A3B-base": "GigaChat base",
+             "ai-sage/GigaChat-20B-A3B-instruct": "GigaChat instruct"}
+FIG_COLUMN = {"iris.csv": "Iris", "uci-wine.csv": "Wine", "openml-diabetes.csv": "Diabetes",
+              "titanic-train.csv": "Titanic", "adult-train.csv": "Adult",
+              "hflabs_city.csv": "Cities", "govdomains.csv": "Domains",
+              "mos_zemelnye_uchastki.csv": "Land plots", "mos_torgovye_obekty.csv": "Retail sites",
+              "russian_retail.csv": "Retail chains", "trudvsem_vacancies_2026.csv": "Vacancies†",
+              "mkb10_v2.csv": "ICD-10*", "okved2.csv": "OKVED 2*", "oksm.csv": "OKSM",
+              "okpdtr.csv": "OKPDTR", "mos_streets_omk_um_2022.csv": "Streets",
+              "mos_metro_stations_2022.csv": "Metro", "alice_train_sessions.csv": "Alice",
+              "telecom_churn.csv": "Churn", "cardio_train.csv": "Cardio"}
 
 CANON = [("iris.csv", "Iris"), ("uci-wine.csv", "Wine"), ("openml-diabetes.csv", "Diabetes"),
          ("titanic-train.csv", "Titanic"), ("adult-train.csv", "Adult")]
@@ -386,7 +405,7 @@ def build(figures=True):
               ensure_ascii=False, indent=1, default=float)
     if figures:
         figure_map(grid)
-        figure_text(text)
+        figure_text(text, f"{pooled_k}/{pooled_n}")
     print(f"wrote {os.path.relpath(OUT, ROOT)}/numbers.json, tables/, "
           f"{'figures/' if figures else '(no figures)'}")
     return numbers
@@ -405,6 +424,7 @@ GROUP_COLOR = {"control": "#257de0", "adapted": "#f47230", "scratch": "#00b894"}
 
 
 def figure_map(grid):
+    """Figure 1 at ACL text width (6.3 in), fonts of 6.5 pt and up."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -412,118 +432,128 @@ def figure_map(grid):
 
     models = [m for m, *_ in MODELS if any(grid.get((m, d), ("not run",))[0] != "not run"
                                             for d, _ in CANON + RU_OPEN + RU_EXPOSED)]
-    blocks = [("Western canon", CANON), ("Russian open data, single source", RU_OPEN),
-              ("Russian tables the web repeats", RU_EXPOSED)]
+    blocks = [("Canon", CANON), ("Single-source Russian (H2)", RU_OPEN),
+              ("High-exposure Russian (H2e)", RU_EXPOSED)]
     columns, xs, x = [], [], 0.0
     for _, block in blocks:
-        for item in block:
-            columns.append(item)
+        for dataset, _ in block:
+            if dataset == "trudvsem_vacancies_2026.csv":
+                x += 0.25          # the post-cutoff control is outside the H2 family
+            columns.append(dataset)
             xs.append(x)
             x += 1
-        x += 0.6
-    fig, ax = plt.subplots(figsize=(11.5, 0.42 * len(models) + 2.6))
-    for i, model in enumerate(models):
-        y = len(models) - 1 - i
-        for (dataset, _), x0 in zip(columns, xs):
+        x += 0.5
+    # rows, with a gap and a heading above each lineage
+    rows, y, headings = {}, 0.0, []
+    for group, name in (("control", "Multilingual"), ("adapted", "Russian adaptations"),
+                        ("scratch", "Trained from scratch")):
+        members = [m for m in models if GROUP[m] == group]
+        if not members:
+            continue
+        headings.append((name, y))
+        y += 0.55
+        for m in members:
+            rows[m] = y
+            y += 1
+        y += 0.15
+    height = y
+    fig, ax = plt.subplots(figsize=(6.3, 0.2 * height + 1.55))
+    for model, y0 in rows.items():
+        for dataset, x0 in zip(columns, xs):
             verdict, mark = grid.get((model, dataset), ("not run", ""))
             face = {"positive": POSITIVE, "negative": NEGATIVE, "inconclusive": INCONCLUSIVE,
                     "not run": SURFACE}.get(verdict, NEGATIVE)
-            ax.add_patch(Rectangle((x0 + 0.04, y + 0.06), 0.92, 0.88, facecolor=face,
+            ax.add_patch(Rectangle((x0 + 0.05, y0 + 0.07), 0.9, 0.86, facecolor=face,
                                    edgecolor="#bdbdbd" if verdict in ("inconclusive", "not run") else SURFACE,
-                                   hatch="////" if verdict == "inconclusive" else None,
-                                   linestyle=(0, (2, 2)) if verdict == "not run" else "-", linewidth=0.6))
-            if verdict == "not run":
-                ax.text(x0 + 0.5, y + 0.5, "–", ha="center", va="center", color=INK2, fontsize=8)
-            elif mark:
-                ax.text(x0 + 0.5, y + 0.5, mark, ha="center", va="center",
-                        color=SURFACE if verdict == "positive" else INK, fontsize=7.5,
+                                   hatch="/////" if verdict == "inconclusive" else None,
+                                   linestyle=(0, (2, 2)) if verdict == "not run" else "-", linewidth=0.5))
+            if mark and verdict != "not run":
+                ax.text(x0 + 0.5, y0 + 0.52, mark, ha="center", va="center",
+                        color=SURFACE if verdict == "positive" else INK, fontsize=5.6,
                         fontweight="bold" if verdict == "positive" else "normal")
-    ax.set_xlim(-0.2, xs[-1] + 1.2)
-    ax.set_ylim(-0.2, len(models) + 1.6)
-    ax.set_yticks([len(models) - 1 - i + 0.5 for i in range(len(models))])
-    ax.set_yticklabels([LABEL[m] for m in models], fontsize=8.5, color=INK)
-    for tick, model in zip(ax.get_yticklabels(), models):
-        tick.set_color(INK)
+    for name, y0 in headings:
+        ax.text(-0.1, y0 + 0.3, name, ha="right", va="center", fontsize=6.5, color=INK2,
+                style="italic")
+    ax.set_xlim(-0.1, xs[-1] + 1.05)
+    ax.set_ylim(height, -1.05)
+    ax.set_yticks([y0 + 0.5 for y0 in rows.values()])
+    ax.set_yticklabels([FIG_LABEL[m] for m in rows], fontsize=7, color=INK)
     ax.set_xticks([x0 + 0.5 for x0 in xs])
-    ax.set_xticklabels([name for _, name in columns], rotation=55, ha="right", fontsize=8, color=INK)
+    ax.set_xticklabels([FIG_COLUMN[d] for d in columns], rotation=90, fontsize=6.5, color=INK)
+    ax.xaxis.tick_top()
     start = 0
     for title, block in blocks:
         x0, x1 = xs[start], xs[start + len(block) - 1] + 1
-        ax.text((x0 + x1) / 2, len(models) + 0.35, title, ha="center", va="bottom", fontsize=9,
-                color=INK, fontweight="bold")
+        ax.plot([x0 + 0.05, x1 - 0.05], [-0.15, -0.15], color=INK2, linewidth=0.6, clip_on=False)
+        ax.text((x0 + x1) / 2, -0.3, title, ha="center", va="bottom", fontsize=7, color=INK,
+                fontweight="bold")
         start += len(block)
-    # model groups as thin bars at the left, labelled
-    for group in ("control", "adapted", "scratch"):
-        idx = [i for i, m in enumerate(models) if GROUP[m] == group]
-        if not idx:
-            continue
-        top, bottom = len(models) - min(idx), len(models) - 1 - max(idx)
-        ax.add_patch(Rectangle((-0.17, bottom + 0.08), 0.09, top - bottom - 0.16,
-                               facecolor=GROUP_COLOR[group], clip_on=False))
     for side in ("top", "right", "left", "bottom"):
         ax.spines[side].set_visible(False)
-    ax.tick_params(length=0)
-    legend = [Patch(facecolor=POSITIVE, label="positive: significant after the rules (label: share of rows "
-                                              "reproduced; H = header test; F = feature completion)"),
-              Patch(facecolor=NEGATIVE, label="negative: tested, not significant (label: share reproduced, "
-                                              "0 = none)"),
-              Patch(facecolor=INCONCLUSIVE, edgecolor="#bdbdbd", hatch="////",
-                    label="inconclusive: tested, most answers not in the table's shape"),
+    ax.tick_params(length=0, pad=1.5)
+    legend = [Patch(facecolor=POSITIVE, label="positive"),
+              Patch(facecolor=NEGATIVE, label="negative"),
+              Patch(facecolor=INCONCLUSIVE, edgecolor="#bdbdbd", hatch="/////",
+                    label="inconclusive (answers not row-shaped)"),
               Patch(facecolor=SURFACE, edgecolor="#bdbdbd", linestyle=(0, (2, 2)), label="not run")]
-    legend += [Patch(facecolor=GROUP_COLOR[g], label=GROUP_NAME[g]) for g in ("control", "adapted", "scratch")]
-    ax.legend(handles=legend, loc="upper center", bbox_to_anchor=(0.5, -0.42), ncol=2, frameon=False,
-              fontsize=7.5)
-    fig.tight_layout()
+    ax.legend(handles=legend, loc="upper center", bbox_to_anchor=(0.45, -0.01), ncol=4, frameon=False,
+              fontsize=6.5, handlelength=1.2, columnspacing=1.2)
+    fig.tight_layout(pad=0.2)
     for ext in ("png", "pdf"):
-        fig.savefig(os.path.join(OUT, "figures", f"verdict_map.{ext}"), dpi=200, bbox_inches="tight")
+        fig.savefig(os.path.join(OUT, "figures", f"verdict_map.{ext}"), dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 
-def figure_text(text):
+def figure_text(text, pooled_others=None):
+    """Figure 2 at ACL text width: the far bin first, as in the text and Table 6."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.patches import Patch
 
-    labels = list(text)
-    order = sorted(labels, key=lambda k: ("control", "adapted", "scratch").index(text[k]["group"]))
-    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.6), sharey=True)
-    panels = [("okved_names", "okved_n", "OKVED 2: rubric name from its code", 14,
-               "preregistered threshold, 14 of 250", OKVED_BASELINE * 100, "lookup baseline"),
-              ("far_bin", "far_n", "ICD-10 (Russian): next rubric name, far from the prompt", 4,
-               "preregistered threshold, 4 of 121", None, None)]
+    by_label = {LABEL[m]: m for m, *_ in MODELS}
+    order = [label for label in (LABEL[m] for m, *_ in MODELS) if label in text]
+    fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.9), sharey=True)
+    pooled = None
+    if pooled_others:
+        k, n = pooled_others.split("/")
+        pooled = 100 * int(k) / int(n)
+    panels = [("far_bin", "far_n", "ICD-10: name of a far next entry", 4,
+               "threshold\n(4 of 121)", pooled, "six other\nmodels pooled"),
+              ("okved_names", "okved_n", "OKVED 2: entry name from its code", 14,
+               "threshold\n(14 of 250)", OKVED_BASELINE * 100, "lookup\nbaseline")]
     for ax, (key, nkey, title, threshold, tlabel, base, blabel) in zip(axes, panels):
+        ys = list(range(len(order)))
         values = [100 * text[k][key] / text[k][nkey] if text[k][key] is not None else 0 for k in order]
         colors = [GROUP_COLOR[text[k]["group"]] for k in order]
-        ax.barh(range(len(order)), values, color=colors, height=0.62, edgecolor=SURFACE, linewidth=2)
-        for i, k in enumerate(order):
+        ax.barh(ys, values, color=colors, height=0.66, edgecolor=SURFACE, linewidth=1.5)
+        for y0, k, v in zip(ys, order, values):
             if text[k][key] is not None:
-                ax.text(values[i] + 0.3, i, f"{text[k][key]}/{text[k][nkey]}", va="center",
-                        fontsize=7.5, color=INK2, zorder=4,
-                        bbox=dict(facecolor=SURFACE, edgecolor="none", pad=0.8))
+                ax.text(v + 0.25, y0, f"{text[k][key]}", va="center", fontsize=6.5, color=INK2,
+                        zorder=4, bbox=dict(facecolor=SURFACE, edgecolor="none", pad=0.5))
         n = text[order[0]][nkey]
-        ax.axvline(100 * threshold / n, color=INK, linestyle="--", linewidth=1, zorder=2)
-        ax.text(100 * threshold / n + 0.3, len(order) - 0.45, tlabel, fontsize=7, color=INK)
+        ax.axvline(100 * threshold / n, color=INK, linestyle="--", linewidth=0.9, zorder=2)
+        ax.text(100 * threshold / n + 0.25, -0.9, tlabel, fontsize=6.3, color=INK, va="bottom")
         if base is not None:
-            ax.axvline(base, color=INK2, linestyle=":", linewidth=1, zorder=2)
-            ax.text(base - 0.2, -0.75, blabel, fontsize=7, color=INK2, ha="right")
-        ax.set_title(title, fontsize=9, color=INK, loc="left")
-        ax.set_xlabel("% of queries", fontsize=8, color=INK2)
-        ax.tick_params(labelsize=8, colors=INK2, length=0)
-        ax.grid(axis="x", color="#eeeeee", linewidth=0.8)
+            ax.axvline(base, color=INK2, linestyle=":", linewidth=0.9, zorder=2)
+            ax.text(base - 0.25, -0.9, blabel, fontsize=6.3, color=INK2, ha="right", va="bottom")
+        ax.set_title(title, fontsize=7.5, color=INK, loc="left", pad=16)
+        ax.set_xlabel("% of queries", fontsize=6.5, color=INK2)
+        ax.tick_params(labelsize=6.5, colors=INK2, length=0)
+        ax.grid(axis="x", color="#eeeeee", linewidth=0.6)
         ax.set_axisbelow(True)
         for side in ("top", "right", "left"):
             ax.spines[side].set_visible(False)
         ax.spines["bottom"].set_color("#bdbdbd")
     axes[0].set_yticks(range(len(order)))
-    axes[0].set_yticklabels(order, fontsize=8, color=INK)
-    axes[0].set_ylim(-1.1, len(order) - 0.2)
+    axes[0].set_yticklabels([FIG_LABEL[by_label[k]] for k in order], fontsize=7, color=INK)
+    axes[0].set_ylim(len(order) - 0.4, -1.0)
     fig.legend(handles=[Patch(facecolor=GROUP_COLOR[g], label=GROUP_NAME[g])
                         for g in ("control", "adapted", "scratch")],
-               loc="lower center", ncol=3, frameon=False, fontsize=8, bbox_to_anchor=(0.5, -0.06))
-    fig.tight_layout(rect=(0, 0.06, 1, 1))
+               loc="lower center", ncol=3, frameon=False, fontsize=6.5, bbox_to_anchor=(0.55, -0.01))
+    fig.tight_layout(rect=(0, 0.06, 1, 1), pad=0.3)
     for ext in ("png", "pdf"):
-        fig.savefig(os.path.join(OUT, "figures", f"classifier_text.{ext}"), dpi=200, bbox_inches="tight")
+        fig.savefig(os.path.join(OUT, "figures", f"classifier_text.{ext}"), dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 
