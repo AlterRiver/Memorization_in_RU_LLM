@@ -1,74 +1,15 @@
 {
  "_what": "The runs this GPU session performs. The notebook reads this file from the repository checkout, so the experiment is defined in version control rather than in a notebook copy.",
  "_rule": "To change what runs: edit this file, commit, push. The notebook needs no changes.",
- "session_id": "2026-12-21-block-C-G2b-gigachat-h2",
- "purpose": "Session G2b (scope: amendments/AMENDMENT_10_GIGACHAT_SCOPE.md; packing: amendments/AMENDMENT_12_SESSION_PACKING.md). The first two runs of G2, which never started: G2 waited in Kaggle's queue while G3 ran, so G3 measured G2's later runs (Moscow retail sites, the canon of both members, the last feature cells) and these two are what H2 still lacks for GigaChat base: hflabs_city and govdomains on one card, mos_zemelnye_uchastki and the fresh control trudvsem_vacancies_2026 on the other. The iris row anchor is resumed from G3 (same plan, group and configuration); the iris header of this plan runs. Conservative prices (src/price_plan.py, gigachat-moe): 9.3 and 8.1 h with the anchor, about 0.3 h per run to download and convert, up to 0.25 h of waiting for the other card's copy. G1b and G3 ran at 0.59-0.95 of these prices per cell, so about 6-7 h of session is expected. After these two runs GigaChat's core scope is complete.",
- "dataset_group": "canon,ru_pre_cutoff,fresh_control,ru_exposure",
- "datasets": [
-  "iris",
-  "uci-wine",
-  "openml-diabetes",
-  "titanic-train",
-  "adult-train",
-  "hflabs_city",
-  "govdomains",
-  "mos_zemelnye_uchastki",
-  "mos_torgovye_obekty",
-  "trudvsem_vacancies_2026",
-  "cardio_train",
-  "telecom_churn"
- ],
- "attached_input": "The same two attached Kaggle datasets as in G3: the one with the ru_exposure CSVs (cardio_train comes from it, for rescoring G3's feature cells) and the one with trudvsem_vacancies_2026.csv (the fresh control, a run's input here). Secrets GITHUB_TOKEN and HF_TOKEN. The notebook is unchanged: no re-import.",
- "variant": "raw",
- "prompt_language": "en",
- "load_in_4bit": true,
- "parallel": true,
- "seed": 42,
- "scale": 1.0,
- "disk": "one float16 copy at a time: 41.2 GB, about 46 GB at the peak, deleted as soon as its model is on the card; a lock across the two processes keeps two copies from coexisting.",
+ "session_id": "none-gpu-work-complete",
+ "purpose": "No session. The study's GPU work is complete (LOG.md, 2026-12-21: session G2b was the last; AMENDMENT_10 §3 requires no further run). Running the notebook now loads no model and measures nothing.",
+ "dataset_group": "canon",
+ "datasets": [],
+ "parallel": false,
  "requires": {
-  "flags": [
-   "--prompting",
-   "--protocol",
-   "--resume",
-   "--group",
-   "--only-cells",
-   "--trust-remote-code",
-   "--convert-fp16",
-   "--stop-after-hours",
-   "--finish-by-hours",
-   "--stop-if-malformed"
-  ],
-  "plans": [
-   "ru_probe"
-  ],
-  "note": "verified against the checkout before any weights are downloaded"
+  "flags": [],
+  "plans": [],
+  "note": "nothing to verify: no runs"
  },
- "runs": [
-  {
-   "model": "ai-sage/GigaChat-20B-A3B-base",
-   "extra": "--plan ru_probe --group canon,ru_pre_cutoff,fresh_control --only-cells iris.csv:header,iris.csv:row,hflabs_city.csv:header,hflabs_city.csv:row,govdomains.csv:header,govdomains.csv:row --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume",
-   "why": "H2, base model: the iris anchor (header; the row is resumed from G3), then hflabs_city and govdomains; 9.3 h conservative with the anchor. Converts first; the other card waits for the copy"
-  },
-  {
-   "model": "ai-sage/GigaChat-20B-A3B-base",
-   "extra": "--plan ru_probe --group canon,ru_pre_cutoff,fresh_control --only-cells iris.csv:row,mos_zemelnye_uchastki.csv:header,mos_zemelnye_uchastki.csv:row,trudvsem_vacancies_2026.csv:header,trudvsem_vacancies_2026.csv:row --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume",
-   "why": "H2, base model, on the other card: the iris row anchor (resumed from G3), Moscow land plots and the fresh control (published after the cutoff; a positive there would void the instrument, PREREGISTRATION.md §4); 8.1 h conservative"
-  }
- ],
- "score_first": {
-  "why": "G3's logs that need the frozen CSVs of a hosted session, recounted from the raw calls (rescore_calls): Moscow retail sites, and the cardio and telecom feature cells. G3's canon logs were rescored outside, where the canon files are. CPU only, beside the model runs.",
-  "commands": [
-   "{py} src/rescore_calls.py results/calls_ru_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261220T095432Z.jsonl --results results/gateA_ru_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261220T095432Z.json --out {out}/rescored_ru_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261220T095432Z.json",
-   "{py} src/rescore_calls.py results/calls_exposure_2_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261220T150920Z.jsonl --results results/gateA_exposure_2_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261220T150920Z.json --out {out}/rescored_exposure_2_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261220T150920Z.json",
-   "{py} src/rescore_calls.py results/calls_exposure_2_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261220T131108Z.jsonl --results results/gateA_exposure_2_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261220T131108Z.json --out {out}/rescored_exposure_2_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261220T131108Z.json"
-  ]
- },
- "score_last": {
-  "why": "Every GigaChat H2 log, G3's and this session's: AMENDMENT_7 R1-R4 on the row cells (prefix_baseline), and this session's logs recounted from the raw calls (rescore_calls). Started only before 11.3 h and stopped at 11.7 h.",
-  "commands": [
-   "{py} src/prefix_baseline.py $(ls results/calls_ru_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_*.jsonl) --group canon,ru_pre_cutoff,fresh_control --out {out}/prefix_baseline_ru_probe_gigachat.json",
-   "sh -c 'for f in $(ls results/calls_ru_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_*.jsonl | grep -v 20261220T095432Z); do g=$(echo $f | sed -e s/calls_/gateA_/ -e s/jsonl$/json/); {py} src/rescore_calls.py $f --results $g --out {out}/rescored_$(basename $f .jsonl | sed s/^calls_//).json; done'"
-  ]
- }
+ "runs": []
 }
