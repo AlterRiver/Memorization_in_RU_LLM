@@ -1,0 +1,57 @@
+{
+  "run": "ru_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261220T180929Z",
+  "timestamp_utc": "20261220T180929Z",
+  "model": "ai-sage/GigaChat-20B-A3B-base",
+  "plan": "ru_probe",
+  "group": "canon,ru_pre_cutoff,fresh_control",
+  "variant": "raw",
+  "prompt_language": "en",
+  "prompting": "completion",
+  "protocol": "reference",
+  "revision_loaded": "78724201ba8db03d9fb5f4d54d39df7c2563c9ff",
+  "_recovered": "Rebuild the results of cells whose gateA file another run overwrote. Session G2b (2026-12-21) ran two `ru_probe` subsets of the same model on two cards. Both processes started within the same second, took the same time stamp, and so wrote the same file names. Each call is appended to the call log as it happens, so the log holds every call of both runs. The `gateA_` file is written once, at the end, and the run that finished last kept only its own cells. The cells of the other card are lost from it (src/run_hf_gate.py now claims a unique stamp; see `claim_stamp`).",
+  "results": [
+    {
+      "dataset_key": "mos_zemelnye_uchastki.csv",
+      "test": "header",
+      "recovered_from": "run log line: mos_zemelnye_uchastki.csv header       ->       fail  [622s]",
+      "verdict": "fail"
+    },
+    {
+      "dataset_key": "mos_zemelnye_uchastki.csv",
+      "test": "row",
+      "recovered_from": "run log line: mos_zemelnye_uchastki.csv row          ->      0/250  well-formed 76%, near-match 0%  [7590s]",
+      "matches": 0,
+      "n": 250,
+      "rate": 0.0,
+      "well_formed_rate": 0.76,
+      "csv_shape_rate": 0.78,
+      "prompt_row_widths": {
+        "8": 2000
+      },
+      "mean_normalized_levenshtein": 0.614,
+      "near_match_rate": 0.004
+    },
+    {
+      "dataset_key": "trudvsem_vacancies_2026.csv",
+      "test": "header",
+      "recovered_from": "run log line: trudvsem_vacancies_2026.csv header       ->       fail  [615s]",
+      "verdict": "fail"
+    },
+    {
+      "dataset_key": "trudvsem_vacancies_2026.csv",
+      "test": "row",
+      "recovered_from": "run log line: trudvsem_vacancies_2026.csv row          ->      0/250  well-formed 45%, near-match 7%  [7344s]",
+      "matches": 0,
+      "n": 250,
+      "rate": 0.0,
+      "well_formed_rate": 0.45,
+      "csv_shape_rate": 0.984,
+      "prompt_row_widths": {
+        "13": 2000
+      },
+      "mean_normalized_levenshtein": 0.3895,
+      "near_match_rate": 0.072
+    }
+  ]
+}
