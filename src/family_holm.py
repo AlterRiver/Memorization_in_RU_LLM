@@ -102,9 +102,12 @@ def main():
                         (run["model"], c["dataset_key"]),
                         c.get("csv_shape_rate", c.get("well_formed_rate")))
                 elif c["test"] == "header":
-                    header.append({"model": run["model"], "dataset": c["dataset_key"],
-                                   "verdict": c.get("verdict") or c.get("header_verdict")
-                                   or ("pass" if c.get("passed") else "fail")})
+                    # a resumed cell is copied into the new run's file: count it once
+                    entry = {"model": run["model"], "dataset": c["dataset_key"],
+                             "verdict": c.get("verdict") or c.get("header_verdict")
+                             or ("pass" if c.get("passed") else "fail")}
+                    if entry not in header:
+                        header.append(entry)
 
     cells = []
     seen = {}
