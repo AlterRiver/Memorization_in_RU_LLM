@@ -2300,3 +2300,63 @@ and G3 logs; `prefix_baseline_exposure_1_20261218T194647Z.json`,
 `classifier_diagnostics_exposure_20261220T150920Z.json`;
 `sequence_recall_20261218T194647Z.json`;
 `h2_family_20261220T095432Z.json`, `h2e_family_joint_20261220T150920Z.json`.
+
+---
+
+# Part XVII — session G2b: GigaChat base on the rest of H2
+
+G2b ran on 2026-12-20 from commit `717ea76`, 18:07 to about 23:35 UTC
+(5 h 25 min; last call 23:31). Two `ru_probe` subsets of GigaChat base, one
+per card. Preflight and the instrument check passed on both cards.
+
+## 86. Two runs, one file name
+
+Both processes took the stamp `20261220T180929Z`, so they shared every file
+name. Each call is appended to the call log as it is made, so the log holds
+all 1,020 calls of both runs, and every line parses. The `gateA_` file is
+written once at the end: card 0 finished last and kept only its own cells.
+The Moscow land plots and the fresh control (card 1) were lost from it.
+
+- **Recovered** by `src/recover_overwritten_results.py` into
+  `results/gateA_…_20261220T180929Z_card1.json`: verdicts, counts and the
+  delimiter-count share from card 1's run log (committed with the session's
+  logs in `results/session_logs/2026-12-21-G2b/`). The counts agree with
+  `rescore_calls.py` on the call log. `csv_shape_rate` is recomputed from
+  the call log against the one width every prompt row has; on the
+  surviving HFLabs cell of the same log this gives 0.956, the recorded value.
+- **Fixed**: `run_hf_gate.py` now claims its stamp by creating the call log
+  with `O_EXCL` (`claim_stamp`), so two runs cannot share one.
+- **Family**: a resumed cell is copied into the new run's file, so the
+  Moscow retail header of G3 appeared twice; `family_holm.py` now counts
+  a header cell once. The earlier family files had no duplicates.
+
+## 87. Results
+
+| file | header | rows, library | after R1–R4 | p | witness | csv shape | verdict |
+|---|---|---|---|---|---|---|---|
+| HFLabs cities | fail | 0/250 | 0/250 | 1 | 0/999 | 96% | negative |
+| Federal domains | fail | 37/250 | 1/111 | 0.92 | 0/47 | 94% | negative |
+| Moscow land plots | fail | 0/250 | 0/249 | 1 | 0/493 | 78% | negative |
+| Vacancies 2026 (fresh) | fail | 0/250 | 0/207 | 1 | — | 98% | negative |
+
+The iris header passes; the iris row is resumed from G3 (66/142).
+Federal domains repeat the pattern of every other model: the library's 37
+matches are the next domain of a numbered series (R1 keeps 111 queries),
+and 1 of 111 remains, at the null of 0.023.
+
+The fresh control's delimiter count is 45%, below the floor, but its rows
+have quoted fields with commas; parsed as CSV, 98% have the right width, as
+for the eight other models (83–98%, `results/row_shape_20261003T124625Z.json`).
+
+## 88. The H2 family, final
+
+`results/h2_family_20261220T180929Z.json`: 38 cells, 36 negative, 2
+inconclusive (ruadapt-Qwen on Moscow retail sites, YandexGPT base on retail
+chains), smallest raw p 0.73. No earlier cell changed verdict. All 36
+header tests fail. The fresh control is 0/207 for all nine models that ran
+it. The 80% detection limit at the strictest Holm step is 1.7–2.7% on the
+files with 234–250 kept queries, unchanged by m = 38.
+
+`AMENDMENT_10` §3: the instruct member joins any file where base is not
+negative. All four are negative, so no further run is due. GPU work of the
+study is complete.
