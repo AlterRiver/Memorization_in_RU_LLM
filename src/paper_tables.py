@@ -218,8 +218,11 @@ def build(figures=True):
     family_cells = defaultdict(list)
     for cell in h2["cells"] + h2e["cells"]:
         family_cells[(cell["model"], cell["dataset"])].append(cell)
+    out_of_memory = set()
     for cell in h2.get("not_measured", []) + h2e.get("not_measured", []):
         family_cells.setdefault((cell["model"], cell["dataset"]), [])
+        if "OutOfMemory" in cell.get("error", ""):
+            out_of_memory.add((cell["model"], cell["dataset"]))
     for model, *_ in MODELS:
         for dataset, _ in RU_OPEN + RU_EXPOSED:
             cells = family_cells.get((model, dataset))
@@ -228,7 +231,7 @@ def build(figures=True):
                 cells = None if row is None else [{"test": "row", "verdict": "negative" if row["matches"] == 0
                                                    else "check", "count": f"{row['matches']}/{row['n']}"}]
             if not cells:
-                grid[(model, dataset)] = ("not run", "")
+                grid[(model, dataset)] = ("not run", "OOM" if (model, dataset) in out_of_memory else "")
                 continue
             verdicts = [c["verdict"].lower() for c in cells]
             if "positive" in verdicts:
@@ -509,9 +512,10 @@ def figure_map(grid):
                                    edgecolor="#bdbdbd" if verdict in ("inconclusive", "not run") else SURFACE,
                                    hatch="/////" if verdict == "inconclusive" else None,
                                    linestyle=(0, (2, 2)) if verdict == "not run" else "-", linewidth=0.5))
-            if mark and verdict != "not run":
+            if mark:
                 ax.text(x0 + 0.5, y0 + 0.52, mark, ha="center", va="center",
-                        color=SURFACE if verdict == "positive" else INK, fontsize=5.6,
+                        color=SURFACE if verdict == "positive" else INK2 if verdict == "not run" else INK,
+                        fontsize=4.8 if mark == "OOM" else 5.6,
                         fontweight="bold" if verdict == "positive" else "normal")
     for name, y0 in headings:
         ax.text(-0.1, y0 + 0.3, name, ha="right", va="center", fontsize=6.5, color=INK2,
