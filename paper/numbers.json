@@ -1572,5 +1572,159 @@
    "okved": 14,
    "far_bin": 4
   }
+ },
+ "appendix": {
+  "a1": {
+   "max_canon_feature_matches": 1
+  },
+  "a2": {
+   "files": {
+    "hflabs_city.csv": {
+     "n": 250,
+     "p0": 0.002705139765554554,
+     "needed": 3,
+     "rate_at_80pct_power": 0.017038229374549966,
+     "rate_at_80pct_power_holm": 0.026737700663594655
+    },
+    "govdomains.csv": {
+     "n": 111,
+     "p0": 0.023097651738739896,
+     "needed": 6,
+     "rate_at_80pct_power": 0.07029274866963926,
+     "rate_at_80pct_power_holm": 0.10095239210413827
+    },
+    "mos_zemelnye_uchastki.csv": {
+     "n": 249,
+     "p0": 0.000510812191384301,
+     "needed": 2,
+     "rate_at_80pct_power": 0.011977273834611057,
+     "rate_at_80pct_power_holm": 0.017106342439951853
+    },
+    "mos_torgovye_obekty.csv": {
+     "n": 234,
+     "p0": 0.0010780086240689925,
+     "needed": 2,
+     "rate_at_80pct_power": 0.012741776449808728,
+     "rate_at_80pct_power_holm": 0.023442067279493998
+    },
+    "russian_retail.csv": {
+     "n": 250,
+     "p0": 0.0026,
+     "needed": 3,
+     "rate_at_80pct_power": 0.017038229374549966,
+     "rate_at_80pct_power_holm": 0.026737700663594655
+    },
+    "trudvsem_vacancies_2026.csv": {
+     "n": 207,
+     "p0": 0.0025252525252525255,
+     "needed": 3,
+     "rate_at_80pct_power": 0.020558068652388132,
+     "rate_at_80pct_power_holm": null
+    }
+   },
+   "family_cells": 38,
+   "header_fail": 36,
+   "header_cells": 36
+  },
+  "a3": {
+   "positive": 30,
+   "cells": 136
+  },
+  "a4": {
+   "mkb10_v2.csv": {
+    "models": 10,
+    "source": "results/sequence_recall_20261218T194647Z.json"
+   },
+   "okved2.csv": {
+    "models": 8,
+    "source": "results/sequence_recall_20261029T101046Z.json"
+   }
+  },
+  "b": {
+   "cells": 172,
+   "shown": 53,
+   "zero_at_every_tau": 119,
+   "significant_by_tau": {
+    "0.05": 36,
+    "0.1": 30,
+    "0.2": 24,
+    "0.3": 14
+   },
+   "change_0.05_vs_0.10": 6
+  },
+  "b_holm_h2": {
+   "0.05": [],
+   "0.1": [],
+   "0.2": [],
+   "0.3": []
+  },
+  "b_holm_h2e": {
+   "0.05": [
+    "YaGPT b mkb10_v2.csv",
+    "YaGPT i mkb10_v2.csv",
+    "Giga b mkb10_v2.csv",
+    "Giga i mkb10_v2.csv",
+    "YaGPT i okved2.csv",
+    "Nemo mkb10_v2.csv",
+    "YaGPT b okved2.csv",
+    "Qwen okved2.csv",
+    "T-lite mkb10_v2.csv",
+    "T-lite okved2.csv",
+    "Nemo okved2.csv",
+    "Llama mkb10_v2.csv",
+    "Qwen mkb10_v2.csv",
+    "Llama okved2.csv",
+    "ruadapt mkb10_v2.csv",
+    "Vikhr mkb10_v2.csv",
+    "YaGPT b mos_streets_omk_um_2022.csv",
+    "Vikhr okved2.csv",
+    "ruadapt okved2.csv"
+   ],
+   "0.1": [
+    "YaGPT b mkb10_v2.csv",
+    "YaGPT i mkb10_v2.csv",
+    "Giga b mkb10_v2.csv",
+    "YaGPT i okved2.csv",
+    "Giga i mkb10_v2.csv",
+    "Qwen okved2.csv",
+    "YaGPT b okved2.csv",
+    "T-lite okved2.csv",
+    "Nemo mkb10_v2.csv",
+    "Nemo okved2.csv",
+    "T-lite mkb10_v2.csv",
+    "Llama mkb10_v2.csv",
+    "Llama okved2.csv",
+    "Qwen mkb10_v2.csv",
+    "ruadapt mkb10_v2.csv",
+    "Vikhr mkb10_v2.csv",
+    "Vikhr okved2.csv",
+    "ruadapt okved2.csv"
+   ],
+   "0.2": [
+    "YaGPT b mkb10_v2.csv",
+    "YaGPT i mkb10_v2.csv",
+    "YaGPT i okved2.csv",
+    "Giga b mkb10_v2.csv",
+    "Qwen okved2.csv",
+    "T-lite okved2.csv",
+    "YaGPT b okved2.csv",
+    "Giga i mkb10_v2.csv",
+    "Nemo okved2.csv",
+    "Nemo mkb10_v2.csv"
+   ],
+   "0.3": [
+    "YaGPT b mkb10_v2.csv",
+    "YaGPT i okved2.csv",
+    "YaGPT i mkb10_v2.csv",
+    "T-lite okved2.csv",
+    "Giga b mkb10_v2.csv",
+    "Qwen okved2.csv",
+    "YaGPT b okved2.csv"
+   ]
+  },
+  "d": {
+   "files": 20,
+   "source": "data/exposure_counts.json"
+  }
  }
 }

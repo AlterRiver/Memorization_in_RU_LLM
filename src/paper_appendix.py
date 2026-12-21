@@ -314,12 +314,45 @@ def holm_by_tau(family):
     return out
 
 
+# ------------------------------------------------------------- D exposure
+
+EXPOSURE_KEY = {d: d.rsplit(".", 1)[0] for d, _ in CANON + RU_OPEN + RU_EXPOSED}
+GENERIC_NAMES = {"name:city.csv", "name:train_sessions.csv"}  # match unrelated files
+
+
+def appendix_exposure():
+    """GitHub code-search file counts and Wikipedia views, as frozen in
+    data/exposure_counts.json (AMENDMENT_9 §4)."""
+    data = load(os.path.join(ROOT, "data", "exposure_counts.json"))
+    table = ["| file | group | fragment 1 | fragment 2 | file name | Wikipedia views, 2025 |",
+             "|---|---|---|---|---|---|"]
+    group_name = {"canon": "canon", "ru_pre_cutoff": "single-source", "fresh_control": "fresh control",
+                  "ru_exposure": "high-exposure"}
+    shown = 0
+    for dataset, label in CANON + RU_OPEN + RU_EXPOSED:
+        entry = data.get(EXPOSURE_KEY[dataset])
+        if not entry:
+            continue
+        gh = entry.get("github") or {}
+        frag = [gh[k]["files"] for k in sorted(gh) if k.startswith("fragment")]
+        names = [gh[k]["files"] for k in sorted(gh) if k.startswith("name") and k not in GENERIC_NAMES]
+        views = (entry.get("wikipedia") or {}).get("views_2025")
+        cell = lambda v: f"{v:,}" if isinstance(v, int) else "—"
+        table.append(f"| {label} | {group_name.get(entry.get('group'), entry.get('group'))} | "
+                     f"{cell(frag[0] if frag else None)} | {cell(frag[1] if len(frag) > 1 else None)} | "
+                     f"{cell(names[0] if names else None)} | {cell(views)} |")
+        shown += 1
+    write_table("appendix_d_exposure", table)
+    return {"files": shown, "source": "data/exposure_counts.json"}
+
+
 def build():
     rows, headers = row_cells(), header_verdicts()
     h2, h2e = load(latest("h2_family_*.json")), load(latest("h2e_family_joint_*.json"))
     summary = {"a1": appendix_canon(rows, headers), "a2": appendix_h2(rows, h2),
                "a3": appendix_h2e(h2e), "a4": appendix_bins(), "b": appendix_tau(),
-               "b_holm_h2": holm_by_tau(h2), "b_holm_h2e": holm_by_tau(h2e)}
+               "b_holm_h2": holm_by_tau(h2), "b_holm_h2e": holm_by_tau(h2e),
+               "d": appendix_exposure()}
     path = os.path.join(ROOT, "paper", "numbers.json")
     numbers = load(path) if os.path.exists(path) else {}
     numbers["appendix"] = summary
