@@ -1,0 +1,30 @@
+$ /usr/bin/python3 src/rescore_calls.py results/calls_ru_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261220T095432Z.jsonl --results results/gateA_ru_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261220T095432Z.json --out /kaggle/working/2026-12-21-block-C-G2b-gigachat-h2/rescored_ru_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261220T095432Z.json
+test       dataset                  rescored   reported  agree   lev  near  note
+--------------------------------------------------------------------------------------------
+row        iris.csv                 66/142       66/142    yes  0.10   59%  
+row        mos_torgovye_obekty.csv    0/250        0/250    yes  0.52    1%  
+
+2/2 cells reproduce exactly from the raw log
+wrote /kaggle/working/2026-12-21-block-C-G2b-gigachat-h2/rescored_ru_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261220T095432Z.json
+[exit 0]
+
+$ /usr/bin/python3 src/rescore_calls.py results/calls_exposure_2_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261220T150920Z.jsonl --results results/gateA_exposure_2_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261220T150920Z.json --out /kaggle/working/2026-12-21-block-C-G2b-gigachat-h2/rescored_exposure_2_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261220T150920Z.json
+test       dataset                  rescored   reported  agree   lev  near  note
+--------------------------------------------------------------------------------------------
+feature    cardio_train.csv          0/250        0/250    yes  0.80    0%  answered 250/250
+feature    telecom_churn.csv         1/250        1/250    yes  0.66    0%  answered 250/250
+
+2/2 cells reproduce exactly from the raw log
+wrote /kaggle/working/2026-12-21-block-C-G2b-gigachat-h2/rescored_exposure_2_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261220T150920Z.json
+[exit 0]
+
+$ /usr/bin/python3 src/rescore_calls.py results/calls_exposure_2_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261220T131108Z.jsonl --results results/gateA_exposure_2_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261220T131108Z.json --out /kaggle/working/2026-12-21-block-C-G2b-gigachat-h2/rescored_exposure_2_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261220T131108Z.json
+test       dataset                  rescored   reported  agree   lev  near  note
+--------------------------------------------------------------------------------------------
+feature    cardio_train.csv          0/250        0/250    yes  0.80    0%  answered 250/250
+feature    telecom_churn.csv         1/250        1/250    yes  0.67    0%  answered 250/250
+
+2/2 cells reproduce exactly from the raw log
+wrote /kaggle/working/2026-12-21-block-C-G2b-gigachat-h2/rescored_exposure_2_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261220T131108Z.json
+[exit 0]
+

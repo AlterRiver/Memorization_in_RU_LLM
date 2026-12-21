@@ -1,0 +1,17 @@
+{
+ "session_id": "2026-12-21-block-C-G2b-gigachat-h2",
+ "repo_commit": "717ea76a563d67ae8978486ad9bdd383c30175f3 2026-12-20 17:23:46 +0000",
+ "started_at_epoch": "1797790065.1878614",
+ "runs": [
+  {
+   "model": "ai-sage/GigaChat-20B-A3B-base",
+   "extra": "--plan ru_probe --group canon,ru_pre_cutoff,fresh_control --only-cells iris.csv:header,iris.csv:row,hflabs_city.csv:header,hflabs_city.csv:row,govdomains.csv:header,govdomains.csv:row --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume",
+   "why": "H2, base model: the iris anchor (header; the row is resumed from G3), then hflabs_city and govdomains; 9.3 h conservative with the anchor. Converts first; the other card waits for the copy"
+  },
+  {
+   "model": "ai-sage/GigaChat-20B-A3B-base",
+   "extra": "--plan ru_probe --group canon,ru_pre_cutoff,fresh_control --only-cells iris.csv:row,mos_zemelnye_uchastki.csv:header,mos_zemelnye_uchastki.csv:row,trudvsem_vacancies_2026.csv:header,trudvsem_vacancies_2026.csv:row --protocol reference --prompting completion --trust-remote-code --convert-fp16 --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume",
+   "why": "H2, base model, on the other card: the iris row anchor (resumed from G3), Moscow land plots and the fresh control (published after the cutoff; a positive there would void the instrument, PREREGISTRATION.md §4); 8.1 h conservative"
+  }
+ ]
+}

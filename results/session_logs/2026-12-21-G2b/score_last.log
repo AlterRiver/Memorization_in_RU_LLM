@@ -1,0 +1,55 @@
+$ /usr/bin/python3 src/prefix_baseline.py $(ls results/calls_ru_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_*.jsonl) --group canon,ru_pre_cutoff,fresh_control --out /kaggle/working/2026-12-21-block-C-G2b-gigachat-h2/prefix_baseline_ru_probe_gigachat.json
+R2 null per file: duplicate rate, prefix-predictor rate over every window, rule-of-three floor
+
+dataset                       windows      dup  predictor       3/W        p0 witness columns
+---------------------------------------------------------------------------------------------
+iris.csv                          142   0.0200     0.0000  2.11e-02  2.11e-02 sepal_length, sepal_width, petal_length, petal_width
+trudvsem_vacancies_2026.csv      1188   0.0000     0.0000  2.53e-03  2.53e-03 -
+hflabs_city.csv                  1109   0.0000     0.0000  2.71e-03  2.71e-03 fias_id, geo_lat, geo_lon, population
+govdomains.csv                   7793   0.0009     0.0231  3.85e-04  2.31e-02 IPs, ASN
+mos_zemelnye_uchastki.csv        5873   0.0000     0.0000  5.11e-04  5.11e-04 Кадастровый номер, Площадь (кв.м)
+mos_torgovye_obekty.csv         10204   0.0000     0.0011  2.94e-04  1.08e-03 Номер свидетельства, Дата свидетельства
+russian_retail.csv            (file missing — run src/fetch_data.py)
+adult-train.csv                 32553   0.0007     0.0000  9.22e-05  7.00e-04 fnlwgt
+california-housing.csv        (file missing — run src/fetch_data.py)
+openml-diabetes.csv               760   0.0000     0.0000  3.95e-03  3.95e-03 Glucose, BloodPressure, SkinThickness, Insulin, BMI, DiabetesPedigreeFunction
+uci-wine.csv                      170   0.0000     0.0000  1.76e-02  1.76e-02 alcohol, malic_acid, ash, alcalinity_of_ash, magnesium, total_phenols, flavanoids, nonflavanoid_phenols, proanthocyanins, color_intensity, hue, od280_od315_of_diluted_wines, proline
+titanic-train.csv                 883   0.0000     0.0000  3.40e-03  3.40e-03 Ticket, Fare, Cabin
+
+ai-sage/GigaChat-20B-A3B-base  (calls_ru_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261220T095432Z.jsonl)
+  dataset                     library  frag  nearQ    R1+R4    p (R2)   witness     other  verdict   tau-curve 0.05/0.10/0.20/0.30
+  --------------------------------------------------------------------------------------------------------------------------------
+  iris.csv                    66/142      0     39  46/103   1.18e-48 162/247     0/2      POSITIVE  65/140  46/103  2/9  0/2
+  mos_torgovye_obekty.csv      0/250      0     16   0/234   1.00e+00   0/394   189/1117   negative  0/244  0/234  0/192  0/134
+
+ai-sage/GigaChat-20B-A3B-base  (calls_ru_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261220T180929Z.jsonl)
+  dataset                     library  frag  nearQ    R1+R4    p (R2)   witness     other  verdict   tau-curve 0.05/0.10/0.20/0.30
+  --------------------------------------------------------------------------------------------------------------------------------
+  govdomains.csv              37/250     15    124   1/111   9.25e-01   0/47    166/561    negative  8/157  1/111  0/57  0/27
+  hflabs_city.csv              0/250      0      0   0/250   1.00e+00   0/999   503/2012   negative  0/250  0/250  0/250  0/230
+  mos_zemelnye_uchastki.csv    0/250      0      1   0/249   1.00e+00   0/493   193/974    negative  0/250  0/249  0/242  0/219
+  trudvsem_vacancies_2026.csv   0/250      0     43   0/207   1.00e+00   0/0      53/550    negative  0/234  0/207  0/151  0/121
+
+Paired on identical prompts, queries kept by R1 and R4: first = ai-sage/GigaChat-20B-A3B-base, second = ai-sage/GigaChat-20B-A3B-base
+
+'library' is the count by tabmemcheck's criterion; 'frag' the queries whose target is not a record (R4);
+'nearQ' the record queries within 0.1 of a prompt row (R1); 'R1+R4' the count over the queries kept;
+'p (R2)' the one-sided exact binomial test against max(duplicate, predictor, 3/W); 'witness' the
+witness values absent from the prompt and how many were reproduced as a field (R3); 'other' the same
+for every non-witness column. A cell is POSITIVE only if p < 0.05 and at least one witness was reproduced.
+wrote /kaggle/working/2026-12-21-block-C-G2b-gigachat-h2/prefix_baseline_ru_probe_gigachat.json
+[exit 0]
+
+$ sh -c 'for f in $(ls results/calls_ru_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_*.jsonl | grep -v 20261220T095432Z); do g=$(echo $f | sed -e s/calls_/gateA_/ -e s/jsonl$/json/); /usr/bin/python3 src/rescore_calls.py $f --results $g --out /kaggle/working/2026-12-21-block-C-G2b-gigachat-h2/rescored_$(basename $f .jsonl | sed s/^calls_//).json; done'
+test       dataset                  rescored   reported  agree   lev  near  note
+--------------------------------------------------------------------------------------------
+row        govdomains.csv           37/250       37/250    yes  0.22   37%  
+row        hflabs_city.csv           0/250        0/250    yes  0.35    0%  
+row        mos_zemelnye_uchastki.csv    0/250          ?/?     NO  0.61    0%  
+row        trudvsem_vacancies_2026.csv    0/250          ?/?     NO  0.39    7%  
+
+2/4 cells reproduce exactly from the raw log
+DISAGREEMENT — resolve before quoting either number: [('row', 'mos_zemelnye_uchastki.csv'), ('row', 'trudvsem_vacancies_2026.csv')]
+wrote /kaggle/working/2026-12-21-block-C-G2b-gigachat-h2/rescored_ru_probe_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261220T180929Z.json
+[exit 1]
+
