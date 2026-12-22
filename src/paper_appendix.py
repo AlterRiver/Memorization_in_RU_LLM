@@ -11,6 +11,7 @@ Outputs (regenerated on every call):
   paper/tables/appendix_a3_h2e*.md    the H2e family; its positives with Holm-adjusted p
   paper/tables/appendix_a4_bins_*.md  the ICD-10 and OKVED 2 distance bins
   paper/tables/appendix_b_tau.md      row completion at four thresholds
+  paper/tables/appendix_c_files.md    digits per row and near-duplicate share of every file
   paper/numbers.json, key "appendix"  every number the appendices' text quotes
 
 Usage:
@@ -20,11 +21,12 @@ Usage:
 import glob
 import json
 import os
+import re
 from collections import defaultdict
 
 from scipy import stats
 
-from paper_tables import (CANON, LABEL, MODELS, RESULTS, ROOT, RU_EXPOSED, RU_OPEN, SEQ_LABEL, VOID,
+from paper_tables import (CANON, LABEL, MODELS, RESULTS, ROOT, RU_EXPOSED, RU_OPEN, SEQ_LABEL,
                           header_verdicts, latest, library_zero, load, row_cells, stamp, write_table)
 
 SHORT = {
@@ -87,12 +89,32 @@ def library_tests(test):
     """(model, dataset) -> {matches, n} for one library test, over the canon runs."""
     out = {}
     for path in sorted(glob.glob(os.path.join(RESULTS, "gateA_h1b_rest_*_completion_*.json")), key=stamp):
-        if any(v in path for v in VOID):
-            continue
         run = load(path)
         for r in run["results"]:
             if r.get("test") == test and "matches" in r:
                 out[(run["model"], r["dataset_key"])] = {"matches": r["matches"], "n": r["n"]}
+    return out
+
+
+def feature_shape():
+    """(model, dataset) -> the share of feature answers of the form
+    "<feature> = <value>". Below one half, a zero is inconclusive (AMENDMENT_7)."""
+    out = {}
+    for path in sorted(glob.glob(os.path.join(RESULTS, "gateA_h1b_rest_*_completion_*.json")), key=stamp):
+        run = load(path)
+        name = {r["dataset_key"]: r["feature"] for r in run["results"] if r.get("test") == "feature"}
+        log = path.replace("gateA_", "calls_").replace(".json", ".jsonl")
+        if not name or not os.path.exists(log):
+            continue
+        shaped, asked = defaultdict(int), defaultdict(int)
+        for line in open(log, encoding="utf-8"):
+            call = json.loads(line)
+            if call.get("test") == "feature" and call["dataset"] in name:
+                asked[call["dataset"]] += 1
+                shaped[call["dataset"]] += bool(re.match(
+                    rf"\s*{re.escape(name[call['dataset']])}\s*=\s*\S", call["response"]))
+        for d in asked:
+            out[(run["model"], d)] = shaped[d] / asked[d]
     return out
 
 
@@ -102,7 +124,7 @@ def first_token():
     for path in sorted(glob.glob(os.path.join(RESULTS, "first_token_h1b_rest_*.json")), key=stamp):
         for log, cells in load(path).items():
             model = next((m for m, *_ in MODELS if m.replace("/", "_") in log), None)
-            if model is None or any(v in log for v in VOID):
+            if model is None:
                 continue
             for c in cells:
                 out[(model, c["dataset"])] = c
@@ -110,10 +132,10 @@ def first_token():
 
 
 def appendix_canon(rows, headers):
-    feature, ft = library_tests("feature"), first_token()
+    feature, ft, shape = library_tests("feature"), first_token(), feature_shape()
     table = ["| model | file | header | rows, library | rows, after rules | p | feature | first token | p |",
              "|---|---|---|---|---|---|---|---|---|"]
-    max_feature = 0
+    max_feature, inconclusive = 0, []
     for model, label, *_ in MODELS:
         printed = False
         for dataset, name in CANON:
@@ -124,16 +146,19 @@ def appendix_canon(rows, headers):
                 continue
             if fe:
                 max_feature = max(max_feature, fe["matches"])
+                fe["inc"] = fe["matches"] == 0 and shape.get((model, dataset), 1.0) < 0.5
+                if fe["inc"]:
+                    inconclusive.append(f"{label} {name} {shape[(model, dataset)]:.2f}")
             after = f"{row['matches']}/{row['n']}" if row and row.get("n") is not None else "—"
             table.append(" | ".join([
                 f"| {'' if printed else label}", name, head or "—",
                 str(row["library"]) if row else "—", after, fmt_p(row.get("p")) if row else "—",
-                f"{fe['matches']}/{fe['n']}" if fe else "—",
+                f"{fe['matches']}/{fe['n']}{' (inc.)' if fe['inc'] else ''}" if fe else "—",
                 f"{fi['matches']}/{fi['n']}" if fi else "—",
                 fmt_p(fi["p_value"]) if fi else "—"]) + " |")
             printed = True
     write_table("appendix_a1_canon", table)
-    return {"max_canon_feature_matches": max_feature}
+    return {"max_canon_feature_matches": max_feature, "inconclusive_feature": inconclusive}
 
 
 # ---------------------------------------------------------------- A.2 the H2 family
@@ -335,15 +360,41 @@ def appendix_exposure():
             continue
         gh = entry.get("github") or {}
         frag = [gh[k]["files"] for k in sorted(gh) if k.startswith("fragment")]
-        names = [gh[k]["files"] for k in sorted(gh) if k.startswith("name") and k not in GENERIC_NAMES]
+        names = " + ".join(f"{gh[k]['files']:,}" for k in sorted(gh)
+                           if k.startswith("name") and k not in GENERIC_NAMES)
         views = (entry.get("wikipedia") or {}).get("views_2025")
         cell = lambda v: f"{v:,}" if isinstance(v, int) else "—"
         table.append(f"| {label} | {group_name.get(entry.get('group'), entry.get('group'))} | "
                      f"{cell(frag[0] if frag else None)} | {cell(frag[1] if len(frag) > 1 else None)} | "
-                     f"{cell(names[0] if names else None)} | {cell(views)} |")
+                     f"{names or '—'} | {cell(views)} |")
         shown += 1
     write_table("appendix_d_exposure", table)
     return {"files": shown, "source": "data/exposure_counts.json"}
+
+
+# ------------------------------------------------------------- C the files
+
+def appendix_files():
+    """Per file: rows, mean digits per row (AMENDMENT_5) and the share of the
+    row queries that R1 drops as near-duplicates (AMENDMENT_7)."""
+    registry = load(os.path.join(ROOT, "data", "registry.json"))
+    registry = registry.get("datasets", registry)
+    near = {}
+    for path in sorted(glob.glob(os.path.join(RESULTS, "prefix_baseline_*.json")), key=stamp):
+        for key, cell in load(path)["cells"].items():
+            if cell["n"] >= 97:
+                near[key.split("|")[1]] = (cell["near_duplicate_queries"], cell.get("fragment_queries") or 0, cell["n"])
+    table = ["| file | rows | digits per row | characters per row | near-duplicate queries |",
+             "|---|---|---|---|---|"]
+    out = {}
+    for dataset, label in CANON + RU_OPEN + RU_EXPOSED:
+        entry = registry[EXPOSURE_KEY[dataset]]
+        diag, (k, frag, n) = entry["diagnostics"], near[dataset]
+        table.append(f"| {label} | {entry['n_rows']:,} | {diag['mean_digits_per_row']:.0f} | "
+                     f"{diag['mean_chars_per_row']:,.0f} | {k} of {n} ({100 * k / n:.0f}%) |")
+        out[dataset] = {"digits_per_row": diag["mean_digits_per_row"], "near_duplicate": k, "queries": n}
+    write_table("appendix_c_files", table)
+    return out
 
 
 def build():
@@ -352,7 +403,7 @@ def build():
     summary = {"a1": appendix_canon(rows, headers), "a2": appendix_h2(rows, h2),
                "a3": appendix_h2e(h2e), "a4": appendix_bins(), "b": appendix_tau(),
                "b_holm_h2": holm_by_tau(h2), "b_holm_h2e": holm_by_tau(h2e),
-               "d": appendix_exposure()}
+               "c": appendix_files(), "d": appendix_exposure()}
     path = os.path.join(ROOT, "paper", "numbers.json")
     numbers = load(path) if os.path.exists(path) else {}
     numbers["appendix"] = summary

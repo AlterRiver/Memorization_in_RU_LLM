@@ -18,7 +18,9 @@ Usage:
 """
 
 import argparse
+import csv
 import glob
+import itertools
 import json
 import os
 import re
@@ -30,45 +32,33 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS = os.path.join(ROOT, "results")
 OUT = os.path.join(ROOT, "paper")
 
-# Runs that measured nothing (LOG.md): OLMo with its end-of-text token
-# (2026-10-05), the first two YandexGPT attempts (2026-09-24/25).
-VOID = ("20261005T092707Z", "20260924T", "20260925T")
-
 # label, group, lineage. Groups are the three exposure classes of AMENDMENT_8.
 MODELS = [
-    ("mistralai/Mistral-Nemo-Instruct-2407", "Mistral-Nemo 12B", "control", "Mistral AI, multilingual"),
-    ("Qwen/Qwen2.5-7B-Instruct", "Qwen2.5 7B", "control", "Alibaba, multilingual"),
-    ("meta-llama/Llama-3.1-8B-Instruct", "Llama-3.1 8B", "control", "Meta, multilingual"),
-    ("allenai/OLMo-7B-hf", "OLMo 7B", "control", "AI2, open corpus (method control)"),
-    ("Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24", "Vikhr-Nemo 12B", "adapted", "adaptation of Mistral-Nemo"),
-    ("t-tech/T-lite-it-1.0", "T-lite 7B", "adapted", "continued pretraining of Qwen2.5-7B"),
-    ("RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct", "ruadapt-Qwen 7B", "adapted",
+    ("mistralai/Mistral-Nemo-Instruct-2407", "Mistral-Nemo", "control", "Mistral AI, multilingual"),
+    ("Qwen/Qwen2.5-7B-Instruct", "Qwen2.5", "control", "Alibaba, multilingual"),
+    ("meta-llama/Llama-3.1-8B-Instruct", "Llama-3.1", "control", "Meta, multilingual"),
+    ("allenai/OLMo-7B-hf", "OLMo", "control", "AI2, open corpus (method control)"),
+    ("Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24", "Vikhr-Nemo", "adapted", "adaptation of Mistral-Nemo"),
+    ("t-tech/T-lite-it-1.0", "T-lite", "adapted", "continued pretraining of Qwen2.5-7B"),
+    ("RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct", "ruadapt-Qwen", "adapted",
      "vocabulary-extended Qwen2.5-7B"),
-    ("yandex/YandexGPT-5-Lite-8B-pretrain", "YandexGPT-5 Lite 8B base", "scratch", "Yandex, from scratch"),
-    ("yandex/YandexGPT-5-Lite-8B-instruct", "YandexGPT-5 Lite 8B instruct", "scratch", "Yandex, from scratch"),
-    ("ai-sage/GigaChat-20B-A3B-base", "GigaChat 20B-A3B base", "scratch", "Sber, from scratch, MoE"),
-    ("ai-sage/GigaChat-20B-A3B-instruct", "GigaChat 20B-A3B instruct", "scratch", "Sber, from scratch, MoE"),
+    ("yandex/YandexGPT-5-Lite-8B-pretrain", "YandexGPT base", "scratch", "Yandex, from scratch"),
+    ("yandex/YandexGPT-5-Lite-8B-instruct", "YandexGPT instruct", "scratch", "Yandex, from scratch"),
+    ("ai-sage/GigaChat-20B-A3B-base", "GigaChat base", "scratch", "Sber, from scratch, MoE"),
+    ("ai-sage/GigaChat-20B-A3B-instruct", "GigaChat instruct", "scratch", "Sber, from scratch, MoE"),
 ]
 LABEL = {m: label for m, label, _, _ in MODELS}
 GROUP = {m: group for m, _, group, _ in MODELS}
 GROUP_NAME = {"control": "multilingual", "adapted": "Russian adaptation",
-              "scratch": "trained from scratch"}
-# figure labels: short, one spelling per model
-FIG_LABEL = {"mistralai/Mistral-Nemo-Instruct-2407": "Mistral-Nemo",
-             "Qwen/Qwen2.5-7B-Instruct": "Qwen2.5", "meta-llama/Llama-3.1-8B-Instruct": "Llama-3.1",
-             "allenai/OLMo-7B-hf": "OLMo (check)",
-             "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": "Vikhr-Nemo",
-             "t-tech/T-lite-it-1.0": "T-lite", "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": "ruadapt-Qwen",
-             "yandex/YandexGPT-5-Lite-8B-pretrain": "YandexGPT base",
-             "yandex/YandexGPT-5-Lite-8B-instruct": "YandexGPT instruct",
-             "ai-sage/GigaChat-20B-A3B-base": "GigaChat base",
-             "ai-sage/GigaChat-20B-A3B-instruct": "GigaChat instruct"}
+              "scratch": "from scratch"}
+# figure labels: the text's names, with OLMo marked as the method check
+FIG_LABEL = {**LABEL, "allenai/OLMo-7B-hf": "OLMo (check)"}
 FIG_COLUMN = {"iris.csv": "Iris", "uci-wine.csv": "Wine", "openml-diabetes.csv": "Diabetes",
               "titanic-train.csv": "Titanic", "adult-train.csv": "Adult",
               "hflabs_city.csv": "Cities", "govdomains.csv": "Domains",
               "mos_zemelnye_uchastki.csv": "Land plots", "mos_torgovye_obekty.csv": "Retail sites",
               "russian_retail.csv": "Retail chains", "trudvsem_vacancies_2026.csv": "Vacancies†",
-              "mkb10_v2.csv": "ICD-10*", "okved2.csv": "OKVED 2*", "oksm.csv": "OKSM",
+              "mkb10_v2.csv": "ICD-10", "okved2.csv": "OKVED 2", "oksm.csv": "OKSM",
               "okpdtr.csv": "OKPDTR", "mos_streets_omk_um_2022.csv": "Streets",
               "mos_metro_stations_2022.csv": "Metro", "alice_train_sessions.csv": "Alice",
               "telecom_churn.csv": "Churn", "cardio_train.csv": "Cardio"}
@@ -79,13 +69,22 @@ RU_OPEN = [("hflabs_city.csv", "City reference (HFLabs)"), ("govdomains.csv", "F
            ("mos_zemelnye_uchastki.csv", "Moscow land plots"),
            ("mos_torgovye_obekty.csv", "Moscow retail sites"),
            ("russian_retail.csv", "Retail chains"),
-           ("trudvsem_vacancies_2026.csv", "Vacancies 2026 (fresh)")]
+           ("trudvsem_vacancies_2026.csv", "Vacancies 2026 (control)")]
 RU_EXPOSED = [("mkb10_v2.csv", "ICD-10 (Russian ed.)"), ("okved2.csv", "OKVED 2 industries"),
               ("oksm.csv", "OKSM countries"), ("okpdtr.csv", "OKPDTR occupations"),
               ("mos_streets_omk_um_2022.csv", "Moscow streets"),
               ("mos_metro_stations_2022.csv", "Moscow metro"),
               ("alice_train_sessions.csv", "Alice sessions"),
               ("telecom_churn.csv", "Telecom churn"), ("cardio_train.csv", "Cardio")]
+
+# paired Iris comparisons: H1b proper, AMENDMENT_8's instruction-tuning
+# contrasts, and the two Qwen adaptations against each other (exploratory)
+PAIRS = [("adaptation", "mistralai/Mistral-Nemo-Instruct-2407", "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"),
+         ("adaptation", "Qwen/Qwen2.5-7B-Instruct", "t-tech/T-lite-it-1.0"),
+         ("adaptation", "Qwen/Qwen2.5-7B-Instruct", "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct"),
+         ("instruction tuning", "yandex/YandexGPT-5-Lite-8B-pretrain", "yandex/YandexGPT-5-Lite-8B-instruct"),
+         ("instruction tuning", "ai-sage/GigaChat-20B-A3B-base", "ai-sage/GigaChat-20B-A3B-instruct"),
+         ("exploratory", "t-tech/T-lite-it-1.0", "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct")]
 
 FAR_BIN = "[0.50, 1.01)"
 SEQ_LABEL = {"yandex_pretrain": "yandex/YandexGPT-5-Lite-8B-pretrain",
@@ -97,7 +96,8 @@ SEQ_LABEL = {"yandex_pretrain": "yandex/YandexGPT-5-Lite-8B-pretrain",
              "llama": "meta-llama/Llama-3.1-8B-Instruct",
              "gigachat_base": "ai-sage/GigaChat-20B-A3B-base",
              "gigachat_instruct": "ai-sage/GigaChat-20B-A3B-instruct"}
-OKVED_BASELINE = 0.0338  # data/feature_baselines.json, 1-NN lookup
+OKVED_BASELINE = json.load(open(os.path.join(ROOT, "data", "feature_baselines.json"),
+                                encoding="utf-8"))["okved2"]["nn1"]  # 1-NN lookup
 
 
 def stamp(path):
@@ -106,7 +106,7 @@ def stamp(path):
 
 
 def latest(pattern):
-    paths = [p for p in glob.glob(os.path.join(RESULTS, pattern)) if not any(v in p for v in VOID)]
+    paths = glob.glob(os.path.join(RESULTS, pattern))
     return max(paths, key=stamp) if paths else None
 
 
@@ -138,8 +138,6 @@ def header_verdicts():
     """(model, dataset) -> 'pass' or 'fail', over every completion-mode run."""
     verdicts = {}
     for path in glob.glob(os.path.join(RESULTS, "gateA_*_completion_*.json")):
-        if any(v in path for v in VOID):
-            continue
         run = load(path)
         for r in run["results"]:
             if r.get("test") == "header" and r.get("verdict") in ("pass", "fail"):
@@ -152,9 +150,7 @@ def library_zero(model, dataset):
     """Row completion from a run's own results file, where no prefix_baseline
     file scored it (the Nemo pair's canon, scored before AMENDMENT_7)."""
     best = None
-    for path in glob.glob(os.path.join(RESULTS, "gateA_probe_*_completion_*.json")):
-        if any(v in path for v in VOID):
-            continue
+    for path in sorted(glob.glob(os.path.join(RESULTS, "gateA_probe_*_completion_*.json")), key=stamp):
         run = load(path)
         if run["model"] != model:
             continue
@@ -173,7 +169,7 @@ def share(k, n):
     if not k or not n:
         return "0"
     pct = 100 * k / n
-    return "<1%" if pct < 0.5 else f"{pct:.0f}%"
+    return "<1%" if pct < 1 else f"{pct:.0f}%"
 
 
 def canon_verdict(row, header):
@@ -185,6 +181,43 @@ def canon_verdict(row, header):
     if header == "pass":
         return "positive"
     return "negative"
+
+
+FORMATS = [("perturbed + task", ("perturbed", "task")), ("statistical", ("statistical",)),
+           ("all three", ("perturbed", "task", "statistical"))]
+
+
+def format_effects():
+    """Bordt et al.'s Table 4 with the dataset as the unit of analysis: the
+    change from the original format, averaged over their two models, and the
+    memorized-minus-novel difference with a Welch 95% CI and an exact
+    permutation test (5 against 5 datasets, 252 assignments)."""
+    acc, panel = {}, {}
+    with open(os.path.join(RESULTS, "table4_recomputed_from_authors_logs.csv"), encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            acc[(row["model"], row["dataset"], row["format"])] = float(row["accuracy_mean_over_seeds"])
+            panel[row["dataset"]] = row["panel"]
+    models = sorted({m for m, _, _ in acc})
+    out = {}
+    singles = [(f, (f,)) for f in ("perturbed", "task")]
+    for name, formats in FORMATS + singles:
+        change = {d: 100 * sum(acc[(m, d, f)] - acc[(m, d, "original")] for m in models for f in formats)
+                  / (len(models) * len(formats)) for d in panel}
+        mem = [change[d] for d in panel if panel[d] == "A_memorized"]
+        new = [change[d] for d in panel if panel[d] == "B_novel"]
+        welch = stats.ttest_ind(mem, new, equal_var=False).confidence_interval(0.95)
+        diff = sum(mem) / len(mem) - sum(new) / len(new)
+        every = mem + new
+        count = total = 0
+        for pick in itertools.combinations(range(len(every)), len(mem)):
+            a = [every[i] for i in pick]
+            b = [every[i] for i in range(len(every)) if i not in pick]
+            total += 1
+            count += abs(sum(a) / len(a) - sum(b) / len(b)) >= abs(diff) - 1e-9
+        out[name] = {"memorized": sum(mem) / len(mem), "novel": sum(new) / len(new), "difference": diff,
+                     "ci95": [welch.low, welch.high], "p_permutation": count / total, "per_dataset": change,
+                     "novel_p_t": stats.ttest_1samp(new, 0).pvalue}
+    return out
 
 
 def build(figures=True):
@@ -251,7 +284,40 @@ def build(figures=True):
                 scored.sort(key=lambda c: c["test"] != "row")
                 k, n = map(int, scored[0]["count"].split("/")) if scored else (0, 0)
                 grid[(model, dataset)] = ("negative", share(k, n))
+    # A classifier cell is drawn as memorized only if the content measure says so
+    # (§5.3): the far bin for ICD-10, names from codes for OKVED 2. OKSM's
+    # positives are common country names, not the file's own spellings.
+    far_bins = seq["datasets"]["mkb10_v2.csv"]["bins"]
+    far_of = {SEQ_LABEL[k]: (b[FAR_BIN]["name"], b[FAR_BIN]["n"]) for k, b in far_bins.items()}
+    pool = [v for m, v in far_of.items() if GROUP[m] != "scratch"]
+    pool_k, pool_n = sum(k for k, _ in pool), sum(n for _, n in pool)
+    for model, *_ in MODELS:
+        for dataset in ("mkb10_v2.csv", "okved2.csv", "oksm.csv"):
+            verdict, mark = grid[(model, dataset)]
+            if verdict != "positive":
+                continue
+            if dataset == "mkb10_v2.csv":
+                k, n = far_of[model]
+                held = GROUP[model] == "scratch" and stats.fisher_exact(
+                    [[k, n - k], [pool_k, pool_n - pool_k]])[1] < 0.05
+            elif dataset == "okved2.csv":
+                held = any(c["test"] == "feature" and c["verdict"].lower() == "positive"
+                           for c in family_cells[(model, dataset)])
+            else:
+                held = False
+            if not held:
+                grid[(model, dataset)] = ("explained", mark)
     numbers["map"] = {f"{LABEL[m]} | {d}": list(v) for (m, d), v in grid.items()}
+
+    # ---- section 4: what each transformed format costs
+    effects = format_effects()
+    numbers["bordt_formats"] = effects
+    table = ["| formats averaged | memorized | novel | difference [95% CI] | p |", "|---|---|---|---|---|"]
+    for name, _ in FORMATS:
+        e = effects[name]
+        table.append(f"| {name} | {e['memorized']:+.1f} | {e['novel']:+.1f} | {e['difference']:+.1f} "
+                     f"[{e['ci95'][0]:+.1f}, {e['ci95'][1]:+.1f}] | {e['p_permutation']:.2g} |")
+    write_table("bordt_formats", [line.replace("-", "−") if i > 1 else line for i, line in enumerate(table)])
 
     # ---- H1: the canon
     canon_table = ["| model | group | iris rows, library (of 142) | iris rows, after rules | p | "
@@ -286,11 +352,7 @@ def build(figures=True):
         if pair and len(models_here) == 2:
             pairs.append((path, models_here, pair))
     h1b = {}
-    for base, adapted in (("mistralai/Mistral-Nemo-Instruct-2407", "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"),
-                          ("Qwen/Qwen2.5-7B-Instruct", "t-tech/T-lite-it-1.0"),
-                          ("Qwen/Qwen2.5-7B-Instruct", "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct"),
-                          ("yandex/YandexGPT-5-Lite-8B-pretrain", "yandex/YandexGPT-5-Lite-8B-instruct"),
-                          ("ai-sage/GigaChat-20B-A3B-base", "ai-sage/GigaChat-20B-A3B-instruct")):
+    for kind, base, adapted in PAIRS:
         found = [p for p in pairs if set(p[1]) == {base, adapted}]
         if not found:
             continue
@@ -300,7 +362,7 @@ def build(figures=True):
         adapted_only = pair["second_only"] if first == base else pair["first_only"]
         h1b[f"{LABEL[base]} -> {LABEL[adapted]}"] = {
             "n": pair["n"], "both": pair["both"], "base_only": base_only,
-            "adapted_only": adapted_only, "p_mcnemar": pair["p"],
+            "adapted_only": adapted_only, "p_mcnemar": pair["p"], "comparison": kind,
             "source": os.path.relpath(path, ROOT)}
     # paired difference (second minus first) with a Wald 95% CI for paired
     # proportions, and Holm within each comparison: the three adaptations
@@ -311,7 +373,8 @@ def build(figures=True):
         d = (c - b) / n
         se = ((b + c) - (c - b) ** 2 / n) ** 0.5 / n
         v["difference"], v["ci95"] = d, [d - 1.96 * se, d + 1.96 * se]
-    for group in (list(h1b)[:3], list(h1b)[3:]):
+    for kind in ("adaptation", "instruction tuning", "exploratory"):
+        group = [k for k, v in h1b.items() if v["comparison"] == kind]
         ps = [h1b[k]["p_mcnemar"] for k in group]
         order, running = sorted(range(len(ps)), key=lambda i: ps[i]), 0.0
         for rank, i in enumerate(order):
@@ -321,11 +384,29 @@ def build(figures=True):
     table = ["| pair | kept iris queries | both | first only | second only | difference [95% CI] | exact McNemar p | Holm p |",
              "|---|---|---|---|---|---|---|---|"]
     for name, v in h1b.items():
+        if v["comparison"] == "exploratory":
+            continue
         lo, hi = v["ci95"]
         table.append(f"| {name} | {v['n']} | {v['both']} | {v['base_only']} | {v['adapted_only']} | "
                      f"{100 * v['difference']:+.1f} [{100 * lo:+.1f}, {100 * hi:+.1f}] | "
                      f"{v['p_mcnemar']:.2g} | {v['p_holm']:.2g} |")
     write_table("h1b_pairs", table)
+
+    # H1b's other outcomes: first-token accuracy (preregistered) and the graded
+    # distance (AMENDMENT_3)
+    ft = load(latest("first_token_pairs_*.json"))["pairs"]
+    by_name = {m.replace("/", "_"): LABEL[m] for m, *_ in MODELS}
+    numbers["h1b_first_token"] = [{**r, "parent": by_name[r["parent"]], "adapted": by_name[r["adapted"]]} for r in ft]
+    file_name = dict(CANON)
+    table = ["| pair | file | queries | parent | adaptation | parent only | adaptation only | exact McNemar p |",
+             "|---|---|---|---|---|---|---|---|"]
+    for r in numbers["h1b_first_token"]:
+        table.append(f"| {r['parent']} → {r['adapted']} | {file_name[r['dataset']]} | {r['n']} | {r['parent_hits']} | "
+                     f"{r['adapted_hits']} | {r['parent_only']} | {r['adapted_only']} | {r['p_mcnemar']:.2f} |")
+    write_table("appendix_a1_first_token_pairs", table)
+    graded = load(latest("h1b_graded_*.json"))
+    numbers["h1b_graded"] = {k: v for k, v in graded.items() if k != "cells"}
+    numbers["h1b_graded_iris"] = {k.split("|")[0]: v for k, v in graded["cells"].items() if k.endswith("|iris.csv")}
 
     # ---- H2: single-source Russian tables
     h2_summary = {"cells": len(h2["cells"]),
@@ -399,6 +480,9 @@ def build(figures=True):
     pooled_k, pooled_n = sum(v["far_bin"] for v in others), sum(v["far_n"] for v in others)
     for v in text.values():
         v["far_p_vs_pooled_others"] = stats.binom.sf(v["far_bin"] - 1, v["far_n"], pooled_k / pooled_n)
+        if v["group"] == "scratch":   # the inferential test: both rates are estimated
+            v["far_fisher_vs_pooled_others"] = stats.fisher_exact(
+                [[v["far_bin"], v["far_n"] - v["far_bin"]], [pooled_k, pooled_n - pooled_k]])[1]
     # paired far-bin comparisons on identical prompts, the name field, from every file
     pairs = {}
     for path in sorted(glob.glob(os.path.join(RESULTS, "sequence_recall_*.json")), key=stamp):
@@ -408,11 +492,19 @@ def build(figures=True):
                     k: pr[k] for k in ("n", "a_total", "b_total", "a_only", "b_only", "p")}
     # every from-scratch model against every other model. Where the paired run
     # exists, its exact McNemar p; otherwise the range of exact McNemar p over
-    # every overlap the two totals allow (the per-query hits of those pairs
-    # need the frozen ICD-10 file, which is not in the repository). Names from
+    # every overlap that the totals and the stored pairs allow (the per-query
+    # hits need the frozen ICD-10 file, which is not in the repository). Names from
     # codes: two-sided Fisher against each other model's count, unpaired.
     def mcnemar_p(x, y):
         return min(1.0, 2 * stats.binom.cdf(min(x, y), x + y, 0.5)) if x + y else 1.0
+    def subset_of(c, x):
+        """True if a stored pair shows that every hit of c is also a hit of x."""
+        if c == x:
+            return True
+        if f"{x} vs {c}" in pairs:
+            return pairs[f"{x} vs {c}"]["b_only"] == 0
+        return f"{c} vs {x}" in pairs and pairs[f"{c} vs {x}"]["a_only"] == 0
+
     all_pairs = {}
     for a, va in text.items():
         if va["group"] != "scratch":
@@ -422,7 +514,9 @@ def build(figures=True):
                 continue
             entry = pairs.get(f"{a} vs {b}")
             ka, kb, n = va["far_bin"], vb["far_bin"], va["far_n"]
-            ps = [mcnemar_p(ka - k, kb - k) for k in range(max(0, ka + kb - n), min(ka, kb) + 1)]
+            # hits of a third model that both a and b are known to share
+            shared = max([text[c]["far_bin"] for c in text if subset_of(c, a) and subset_of(c, b)], default=0)
+            ps = [mcnemar_p(ka - k, kb - k) for k in range(max(shared, ka + kb - n), min(ka, kb) + 1)]
             okved = None
             if va["okved_names"] is not None and vb["okved_names"] is not None:
                 okved = stats.fisher_exact([[va["okved_names"], va["okved_n"] - va["okved_names"]],
@@ -464,7 +558,7 @@ def write_table(name, lines):
 # -------------------------------------------------------------------- figures
 
 INK, INK2, SURFACE = "#191919", "#666666", "#ffffff"
-POSITIVE, NEGATIVE, INCONCLUSIVE = "#2b3a55", "#d6dde8", "#ffffff"
+POSITIVE, EXPLAINED, NEGATIVE, INCONCLUSIVE = "#2b3a55", "#8fa3c4", "#e3e7ee", "#ffffff"
 GROUP_COLOR = {"control": "#257de0", "adapted": "#f47230", "scratch": "#00b894"}
 
 
@@ -506,7 +600,8 @@ def figure_map(grid):
     for model, y0 in rows.items():
         for dataset, x0 in zip(columns, xs):
             verdict, mark = grid.get((model, dataset), ("not run", ""))
-            face = {"positive": POSITIVE, "negative": NEGATIVE, "inconclusive": INCONCLUSIVE,
+            face = {"positive": POSITIVE, "explained": EXPLAINED, "negative": NEGATIVE,
+                    "inconclusive": INCONCLUSIVE,
                     "not run": SURFACE}.get(verdict, NEGATIVE)
             ax.add_patch(Rectangle((x0 + 0.05, y0 + 0.07), 0.9, 0.86, facecolor=face,
                                    edgecolor="#bdbdbd" if verdict in ("inconclusive", "not run") else SURFACE,
@@ -537,13 +632,13 @@ def figure_map(grid):
     for side in ("top", "right", "left", "bottom"):
         ax.spines[side].set_visible(False)
     ax.tick_params(length=0, pad=1.5)
-    legend = [Patch(facecolor=POSITIVE, label="positive"),
+    legend = [Patch(facecolor=POSITIVE, label="memorized"),
+              Patch(facecolor=EXPLAINED, label="test positive, explained without memory (§5.3)"),
               Patch(facecolor=NEGATIVE, label="negative"),
-              Patch(facecolor=INCONCLUSIVE, edgecolor="#bdbdbd", hatch="/////",
-                    label="inconclusive (answers not row-shaped)"),
+              Patch(facecolor=INCONCLUSIVE, edgecolor="#bdbdbd", hatch="/////", label="inconclusive"),
               Patch(facecolor=SURFACE, edgecolor="#bdbdbd", linestyle=(0, (2, 2)), label="not run")]
-    ax.legend(handles=legend, loc="upper center", bbox_to_anchor=(0.45, -0.01), ncol=4, frameon=False,
-              fontsize=6.5, handlelength=1.2, columnspacing=1.2)
+    ax.legend(handles=legend, loc="upper center", bbox_to_anchor=(0.42, -0.01), ncol=5, frameon=False,
+              fontsize=6.5, handlelength=1.2, columnspacing=1.1)
     fig.tight_layout(pad=0.2)
     for ext in ("png", "pdf"):
         fig.savefig(os.path.join(OUT, "figures", f"verdict_map.{ext}"), dpi=300, bbox_inches="tight")
