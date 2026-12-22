@@ -1,0 +1,111 @@
+{
+ "_what": "H1b, first-token accuracy, paired (PREREGISTRATION.md §6)",
+ "inputs": {
+  "mistralai_Mistral-Nemo-Instruct-2407": "results/calls_h1b_rest_mistralai_Mistral-Nemo-Instruct-2407_raw_en_completion_20260907T153341Z.jsonl",
+  "Vikhrmodels_Vikhr-Nemo-12B-Instruct-R-21-09-24": "results/calls_h1b_rest_Vikhrmodels_Vikhr-Nemo-12B-Instruct-R-21-09-24_raw_en_completion_20260907T153340Z.jsonl",
+  "Qwen_Qwen2.5-7B-Instruct": "results/calls_h1b_rest_Qwen_Qwen2.5-7B-Instruct_raw_en_completion_20261023T132159Z.jsonl",
+  "t-tech_T-lite-it-1.0": "results/calls_h1b_rest_t-tech_T-lite-it-1.0_raw_en_completion_20261023T160000Z.jsonl",
+  "RefalMachine_ruadapt_qwen2.5_7B_ext_u48_instruct": "results/calls_h1b_rest_RefalMachine_ruadapt_qwen2.5_7B_ext_u48_instruct_raw_en_completion_20261023T210223Z.jsonl"
+ },
+ "pairs": [
+  {
+   "parent": "mistralai_Mistral-Nemo-Instruct-2407",
+   "adapted": "Vikhrmodels_Vikhr-Nemo-12B-Instruct-R-21-09-24",
+   "dataset": "iris.csv",
+   "n": 142,
+   "parent_hits": 117,
+   "adapted_hits": 109,
+   "parent_only": 18,
+   "adapted_only": 10,
+   "p_mcnemar": 0.1849333420395851
+  },
+  {
+   "parent": "mistralai_Mistral-Nemo-Instruct-2407",
+   "adapted": "Vikhrmodels_Vikhr-Nemo-12B-Instruct-R-21-09-24",
+   "dataset": "openml-diabetes.csv",
+   "n": 250,
+   "parent_hits": 52,
+   "adapted_hits": 55,
+   "parent_only": 6,
+   "adapted_only": 9,
+   "p_mcnemar": 0.6072387695312499
+  },
+  {
+   "parent": "mistralai_Mistral-Nemo-Instruct-2407",
+   "adapted": "Vikhrmodels_Vikhr-Nemo-12B-Instruct-R-21-09-24",
+   "dataset": "adult-train.csv",
+   "n": 250,
+   "parent_hits": 57,
+   "adapted_hits": 52,
+   "parent_only": 28,
+   "adapted_only": 23,
+   "p_mcnemar": 0.5758493477318467
+  },
+  {
+   "parent": "Qwen_Qwen2.5-7B-Instruct",
+   "adapted": "t-tech_T-lite-it-1.0",
+   "dataset": "iris.csv",
+   "n": 142,
+   "parent_hits": 121,
+   "adapted_hits": 131,
+   "parent_only": 8,
+   "adapted_only": 18,
+   "p_mcnemar": 0.07551869750022888
+  },
+  {
+   "parent": "Qwen_Qwen2.5-7B-Instruct",
+   "adapted": "t-tech_T-lite-it-1.0",
+   "dataset": "openml-diabetes.csv",
+   "n": 250,
+   "parent_hits": 59,
+   "adapted_hits": 60,
+   "parent_only": 11,
+   "adapted_only": 12,
+   "p_mcnemar": 1.0
+  },
+  {
+   "parent": "Qwen_Qwen2.5-7B-Instruct",
+   "adapted": "t-tech_T-lite-it-1.0",
+   "dataset": "adult-train.csv",
+   "n": 250,
+   "parent_hits": 59,
+   "adapted_hits": 58,
+   "parent_only": 24,
+   "adapted_only": 23,
+   "p_mcnemar": 1.0
+  },
+  {
+   "parent": "Qwen_Qwen2.5-7B-Instruct",
+   "adapted": "RefalMachine_ruadapt_qwen2.5_7B_ext_u48_instruct",
+   "dataset": "iris.csv",
+   "n": 142,
+   "parent_hits": 121,
+   "adapted_hits": 119,
+   "parent_only": 10,
+   "adapted_only": 8,
+   "p_mcnemar": 0.8145294189453125
+  },
+  {
+   "parent": "Qwen_Qwen2.5-7B-Instruct",
+   "adapted": "RefalMachine_ruadapt_qwen2.5_7B_ext_u48_instruct",
+   "dataset": "openml-diabetes.csv",
+   "n": 250,
+   "parent_hits": 59,
+   "adapted_hits": 54,
+   "parent_only": 13,
+   "adapted_only": 8,
+   "p_mcnemar": 0.38331031799316406
+  },
+  {
+   "parent": "Qwen_Qwen2.5-7B-Instruct",
+   "adapted": "RefalMachine_ruadapt_qwen2.5_7B_ext_u48_instruct",
+   "dataset": "adult-train.csv",
+   "n": 250,
+   "parent_hits": 59,
+   "adapted_hits": 50,
+   "parent_only": 30,
+   "adapted_only": 21,
+   "p_mcnemar": 0.2624375357110438
+  }
+ ]
+}
