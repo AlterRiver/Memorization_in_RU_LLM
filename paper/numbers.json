@@ -1590,7 +1590,18 @@
     "okved_verdict": "positive",
     "okved_p_vs_baseline": 1.6007991601078727e-10,
     "far_p_vs_pooled_others": 2.576643910154905e-16,
-    "far_fisher_vs_pooled_others": 3.888214569947758e-11
+    "far_fisher_vs_pooled_others": 3.888214569947758e-11,
+    "okved_no_description": [
+     2,
+     104
+    ],
+    "okved_description": [
+     22,
+     71
+    ],
+    "okved_unidentified": 75,
+    "okved_no_description_fisher": 0.020239732756926705,
+    "okved_description_fisher": 1.1781402853987843e-07
    },
    "YandexGPT instruct": {
     "group": "scratch",
@@ -1601,7 +1612,18 @@
     "okved_verdict": "positive",
     "okved_p_vs_baseline": 4.078459635669379e-08,
     "far_p_vs_pooled_others": 2.576643910154905e-16,
-    "far_fisher_vs_pooled_others": 3.888214569947758e-11
+    "far_fisher_vs_pooled_others": 3.888214569947758e-11,
+    "okved_no_description": [
+     3,
+     104
+    ],
+    "okved_description": [
+     19,
+     71
+    ],
+    "okved_unidentified": 75,
+    "okved_no_description_fisher": 0.002843598817088876,
+    "okved_description_fisher": 5.761239720620583e-06
    },
    "Mistral-Nemo": {
     "group": "control",
@@ -1611,7 +1633,18 @@
     "okved_n": 250,
     "okved_verdict": "negative",
     "okved_p_vs_baseline": 0.14392411261217714,
-    "far_p_vs_pooled_others": 0.3255845684922965
+    "far_p_vs_pooled_others": 0.3255845684922965,
+    "okved_no_description": [
+     0,
+     104
+    ],
+    "okved_description": [
+     8,
+     71
+    ],
+    "okved_unidentified": 75,
+    "okved_no_description_fisher": null,
+    "okved_description_fisher": null
    },
    "Vikhr-Nemo": {
     "group": "adapted",
@@ -1621,7 +1654,18 @@
     "okved_n": 250,
     "okved_verdict": "negative",
     "okved_p_vs_baseline": 0.7436910086018484,
-    "far_p_vs_pooled_others": 0.11250610737883125
+    "far_p_vs_pooled_others": 0.11250610737883125,
+    "okved_no_description": [
+     0,
+     104
+    ],
+    "okved_description": [
+     5,
+     71
+    ],
+    "okved_unidentified": 75,
+    "okved_no_description_fisher": null,
+    "okved_description_fisher": null
    },
    "Qwen2.5": {
     "group": "control",
@@ -1631,7 +1675,18 @@
     "okved_n": 250,
     "okved_verdict": "negative",
     "okved_p_vs_baseline": 0.22888602396193872,
-    "far_p_vs_pooled_others": 0.690354600731776
+    "far_p_vs_pooled_others": 0.690354600731776,
+    "okved_no_description": [
+     0,
+     104
+    ],
+    "okved_description": [
+     6,
+     71
+    ],
+    "okved_unidentified": 75,
+    "okved_no_description_fisher": null,
+    "okved_description_fisher": null
    },
    "T-lite": {
     "group": "adapted",
@@ -1641,7 +1696,18 @@
     "okved_n": 250,
     "okved_verdict": "negative",
     "okved_p_vs_baseline": 0.3401164774827466,
-    "far_p_vs_pooled_others": 0.690354600731776
+    "far_p_vs_pooled_others": 0.690354600731776,
+    "okved_no_description": [
+     0,
+     104
+    ],
+    "okved_description": [
+     6,
+     71
+    ],
+    "okved_unidentified": 75,
+    "okved_no_description_fisher": null,
+    "okved_description_fisher": null
    },
    "ruadapt-Qwen": {
     "group": "adapted",
@@ -1651,7 +1717,18 @@
     "okved_n": 250,
     "okved_verdict": "negative",
     "okved_p_vs_baseline": 0.9709301529346529,
-    "far_p_vs_pooled_others": 1.0
+    "far_p_vs_pooled_others": 1.0,
+    "okved_no_description": [
+     0,
+     104
+    ],
+    "okved_description": [
+     3,
+     71
+    ],
+    "okved_unidentified": 75,
+    "okved_no_description_fisher": null,
+    "okved_description_fisher": null
    },
    "Llama-3.1": {
     "group": "control",
@@ -1661,7 +1738,18 @@
     "okved_n": 250,
     "okved_verdict": "inconclusive",
     "okved_p_vs_baseline": 0.9912039348808711,
-    "far_p_vs_pooled_others": 1.0
+    "far_p_vs_pooled_others": 1.0,
+    "okved_no_description": [
+     0,
+     104
+    ],
+    "okved_description": [
+     2,
+     71
+    ],
+    "okved_unidentified": 75,
+    "okved_no_description_fisher": null,
+    "okved_description_fisher": null
    },
    "GigaChat base": {
     "group": "scratch",
@@ -1672,7 +1760,18 @@
     "okved_verdict": "positive",
     "okved_p_vs_baseline": 1.078772200939798e-08,
     "far_p_vs_pooled_others": 3.0808457873358888e-06,
-    "far_fisher_vs_pooled_others": 8.903634849849484e-05
+    "far_fisher_vs_pooled_others": 8.903634849849484e-05,
+    "okved_no_description": [
+     5,
+     104
+    ],
+    "okved_description": [
+     18,
+     71
+    ],
+    "okved_unidentified": 75,
+    "okved_no_description_fisher": 5.471584692817232e-05,
+    "okved_description_fisher": 1.9247059989083214e-05
    },
    "GigaChat instruct": {
     "group": "scratch",
@@ -1683,10 +1782,31 @@
     "okved_verdict": "positive",
     "okved_p_vs_baseline": 5.187769279886339e-07,
     "far_p_vs_pooled_others": 0.0012010709508504993,
-    "far_fisher_vs_pooled_others": 0.005498652564444138
+    "far_fisher_vs_pooled_others": 0.005498652564444138,
+    "okved_no_description": [
+     3,
+     104
+    ],
+    "okved_description": [
+     16,
+     71
+    ],
+    "okved_unidentified": 75,
+    "okved_no_description_fisher": 0.002843598817088876,
+    "okved_description_fisher": 0.0001857371989613164
    }
   },
   "pooled_others_far": "7/726",
+  "okved_split_pooled_others": {
+   "no_description": [
+    0,
+    624
+   ],
+   "description": [
+    30,
+    426
+   ]
+  },
   "far_bin_pairs": {
    "YandexGPT base vs Mistral-Nemo": {
     "n": 121,

@@ -528,16 +528,31 @@ def build(figures=True):
     replication = {label: {"okved_criterion": bool((v["okved_names"] or 0) >= 14 and v["okved_p_vs_baseline"] < 0.05),
                            "far_bin_criterion": bool(v["far_bin"] >= 4 and v["far_p_vs_pooled_others"] < 0.05)}
                    for label, v in text.items() if "GigaChat" in label}
+    # names from codes, split by whether the record shows the class description
+    split = load(sorted(glob.glob(os.path.join(RESULTS, "okved_descriptions_*.json")), key=stamp)[-1])
+    for model, row in split["models"].items():
+        text[LABEL[model]].update({
+            "okved_no_description": row["no_description"], "okved_description": row["description"],
+            "okved_unidentified": row["unidentified"],
+            "okved_no_description_fisher": row.get("fisher_p_no_description"),
+            "okved_description_fisher": row.get("fisher_p_description")})
     numbers["classifier_text"] = {"models": text, "pooled_others_far": f"{pooled_k}/{pooled_n}",
+                                  "okved_split_pooled_others": split["others_pooled"],
                                   "far_bin_pairs": pairs, "scratch_vs_others": all_pairs,
                                   "amendment_10_criteria": replication,
                                   "okved_baseline": OKVED_BASELINE,
                                   "thresholds_amendment_10": {"okved": 14, "far_bin": 4}}
-    table = ["| model | group | ОКВЭД 2 names from codes (of 250) | МКБ-10 names, far bin (of 121) |",
-             "|---|---|---|---|"]
-    for label, v in text.items():
-        table.append(f"| {label} | {GROUP_NAME[v['group']]} | {v['okved_names']}"
-                     f"{' (inc.)' if v['okved_verdict'] == 'inconclusive' else ''} | {v['far_bin']} |")
+    n_no = {tuple(v["okved_no_description"])[1] for v in text.values()}
+    assert len(n_no) == 1
+    table = ["| model | group | ICD-10, far bin (of 121) | OKVED 2 names (of 250) | "
+             f"of these, no description shown (of {n_no.pop()}) |", "|---|---|---|---|---|"]
+    for label in sorted(text, key=lambda k: ("scratch", "control", "adapted").index(text[k]["group"])):
+        v = text[label]
+        bold = "**" if v["group"] == "scratch" else ""
+        table.append(f"| {label} | {GROUP_NAME[v['group']]} | {bold}{v['far_bin']}{bold} | "
+                     f"{bold}{v['okved_names']}{bold}"
+                     f"{' (inc.)' if v['okved_verdict'] == 'inconclusive' else ''} | "
+                     f"{bold}{v['okved_no_description'][0]}{bold} |")
     write_table("classifier_text", table)
 
     json.dump(numbers, open(os.path.join(OUT, "numbers.json"), "w", encoding="utf-8"),

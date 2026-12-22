@@ -1,12 +1,12 @@
-| model | group | ОКВЭД 2 names from codes (of 250) | МКБ-10 names, far bin (of 121) |
-|---|---|---|---|
-| YandexGPT base | from scratch | 32 | 18 |
-| YandexGPT instruct | from scratch | 28 | 18 |
-| Mistral-Nemo | multilingual | 12 | 2 |
-| Vikhr-Nemo | Russian adaptation | 7 | 3 |
-| Qwen2.5 | multilingual | 11 | 1 |
-| T-lite | Russian adaptation | 10 | 1 |
-| ruadapt-Qwen | Russian adaptation | 4 | 0 |
-| Llama-3.1 | multilingual | 3 (inc.) | 0 |
-| GigaChat base | from scratch | 29 | 9 |
-| GigaChat instruct | from scratch | 26 | 6 |
+| model | group | ICD-10, far bin (of 121) | OKVED 2 names (of 250) | of these, no description shown (of 104) |
+|---|---|---|---|---|
+| YandexGPT base | from scratch | **18** | **32** | **2** |
+| YandexGPT instruct | from scratch | **18** | **28** | **3** |
+| GigaChat base | from scratch | **9** | **29** | **5** |
+| GigaChat instruct | from scratch | **6** | **26** | **3** |
+| Mistral-Nemo | multilingual | 2 | 12 | 0 |
+| Qwen2.5 | multilingual | 1 | 11 | 0 |
+| Llama-3.1 | multilingual | 0 | 3 (inc.) | 0 |
+| Vikhr-Nemo | Russian adaptation | 3 | 7 | 0 |
+| T-lite | Russian adaptation | 1 | 10 | 0 |
+| ruadapt-Qwen | Russian adaptation | 0 | 4 | 0 |

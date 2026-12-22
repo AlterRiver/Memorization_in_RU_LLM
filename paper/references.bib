@@ -72,8 +72,9 @@
   title   = {When Tables Leak: Attacking String Memorization in {LLM}-Based Tabular Data Generation},
   author  = {Ward, Joshua and Gu, Bochao and Wang, Chi-Hua and Cheng, Guang},
   journal = {Proceedings on Privacy Enhancing Technologies},
-  volume  = {2026},
+  volume  = {2026}, number = {3},
   pages   = {408--425},
+  doi     = {10.56553/popets-2026-0088},
   year    = {2026},
   eprint  = {2512.08875},
   archivePrefix = {arXiv}
@@ -173,10 +174,12 @@
   year    = {2024}
 }
 
-@article{tikhomirov2024ruadapt, % [v] arXiv; published in the Journal of Language and Education (volume and pages to add)
+@article{tikhomirov2024ruadapt, % [v] arXiv; volume, pages and DOI from jle.hse.ru
   title   = {Facilitating Large Language Model {Russian} Adaptation with Learned Embedding Propagation},
   author  = {Tikhomirov, Mikhail and Chernyshev, Daniil},
   journal = {Journal of Language and Education},
+  volume  = {10}, number = {4}, pages = {130--145},
+  doi     = {10.17323/jle.2024.22224},
   year    = {2024},
   eprint  = {2412.21140},
   archivePrefix = {arXiv}
@@ -184,8 +187,9 @@
 
 @inproceedings{gigachat2025, % [v] arXiv comment: ACL 2025 System Demonstrations
   title     = {{GigaChat} Family: Efficient {Russian} Language Modeling Through Mixture of Experts Architecture},
-  author    = {{GigaChat team} and Valentin, Mamedov and Kosarev, Evgenii and Leleytner, Gregory and Shchuckin, Ilya and Berezovskiy, Valeriy and Smirnov, Daniil and Kozlov, Dmitry and others},
+  author    = {{GigaChat team} and Mamedov, Valentin and Kosarev, Evgenii and Leleytner, Gregory and Shchuckin, Ilya and Berezovskiy, Valeriy and Smirnov, Daniil and Kozlov, Dmitry and others},
   booktitle = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics: System Demonstrations},
+  pages     = {93--106}, doi = {10.18653/v1/2025.acl-demo.10},
   year      = {2025},
   eprint    = {2506.09440},
   archivePrefix = {arXiv}
@@ -245,18 +249,9 @@
 % ---------------------------------------------------------------- this study (repository files)
 @misc{prereg2026, % [v] repository file
   title = {Preregistration: Memorization of Tabular Data in {Russian}-Language {LLMs}},
-  note  = {Committed 2026-07-17, before any model was queried. Repository file PREREGISTRATION.md},
+  note  = {Dated July 17, 2026, before any model was queried. Repository file PREREGISTRATION.md},
   year  = {2026}
 }
-@misc{amend1,  title = {Amendment 1: dataset list frozen}, note = {2026-08-11. amendments/AMENDMENT\_1\_DATASETS.md}, year = {2026}}
-@misc{amend5,  title = {Amendment 5: how a zero is reported, and which measure decides}, note = {2026-08-15. amendments/AMENDMENT\_5\_REPORTING\_RULES.md}, year = {2026}}
-@misc{amend6,  title = {Amendment 6: the first-token baseline, and the scope of block {C}}, note = {2026-09-07. amendments/AMENDMENT\_6\_FIRST\_TOKEN\_AND\_BLOCK\_C.md}, year = {2026}}
-@misc{amend7,  title = {Amendment 7: the near-duplicate half of the row-completion baseline}, note = {2026-09-09. amendments/AMENDMENT\_7\_NEAR\_DUPLICATE\_RULE.md}, year = {2026}}
-@misc{amend8,  title = {Amendment 8: models trained from scratch on {Russian}, a published-verdict control, and three expeditions}, note = {2026-09-09. amendments/AMENDMENT\_8\_MODEL\_SET\_AND\_EXPEDITIONS.md}, year = {2026}}
-@misc{amend9,  title = {Amendment 9: high-exposure {Russian} tables}, note = {2026-09-18. amendments/AMENDMENT\_9\_HIGH\_EXPOSURE\_TABLES.md}, year = {2026}}
-@misc{amend10, title = {Amendment 10: {GigaChat} scope and prediction}, note = {2026-12-18. amendments/AMENDMENT\_10\_GIGACHAT\_SCOPE.md}, year = {2026}}
-@misc{amend11, title = {Amendment 11: {H3} not testable at the preregistered power; second fresh control withdrawn}, note = {2026-12-18. amendments/AMENDMENT\_11\_H3\_E3\_CLOSURE.md}, year = {2026}}
-@misc{amend13, title = {Amendment 13: {H4} withdrawn}, note = {2026-12-19. amendments/AMENDMENT\_13\_H4\_WITHDRAWN.md}, year = {2026}}
 
 % added 2026-12-21 after review; each checked against the arXiv API record
 @inproceedings{oren2024proving, % [v] arXiv 2310.17623; ICLR 2024
@@ -264,11 +259,11 @@
   author    = {Oren, Yonatan and Meister, Nicole and Chatterji, Niladri and Ladhak, Faisal and Hashimoto, Tatsunori B.},
   booktitle = {International Conference on Learning Representations (ICLR)},
   year      = {2024}, eprint = {2310.17623}, archivePrefix = {arXiv}}
-@article{nasr2023scalable, % [v] arXiv 2311.17035
-  title   = {Scalable Extraction of Training Data from (Production) Language Models},
-  author  = {Nasr, Milad and Carlini, Nicholas and Hayase, Jonathan and Jagielski, Matthew and Cooper, A. Feder and Ippolito, Daphne and Choquette-Choo, Christopher A. and Wallace, Eric and Tram{\`e}r, Florian and Lee, Katherine},
-  journal = {arXiv preprint arXiv:2311.17035},
-  year    = {2023}}
+@inproceedings{nasr2025scalable, % [v] ICLR 2025 proceedings; arXiv 2311.17035 (2023) under the title "... from (Production) Language Models"
+  title     = {Scalable Extraction of Training Data from Aligned, Production Language Models},
+  author    = {Nasr, Milad and Rando, Javier and Carlini, Nicholas and Hayase, Jonathan and Jagielski, Matthew and Cooper, A. Feder and Ippolito, Daphne and Choquette-Choo, Christopher A. and Tram{\`e}r, Florian and Lee, Katherine},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025}, eprint = {2311.17035}, archivePrefix = {arXiv}}
 @inproceedings{kandpal2023longtail, % [v] arXiv 2211.08411; ICML 2023 per arXiv comment
   title     = {Large Language Models Struggle to Learn Long-Tail Knowledge},
   author    = {Kandpal, Nikhil and Deng, Haikang and Roberts, Adam and Wallace, Eric and Raffel, Colin},
@@ -314,4 +309,72 @@
   author  = {Cheng, Yuxing and Chang, Yi and Wu, Yuan},
   journal = {arXiv preprint arXiv:2502.14425},
   year    = {2025}}
-@misc{amend3,  title = {Amendment 3: a graded secondary outcome for {H1} and {H1b}}, note = {2026-08-11. amendments/AMENDMENT\_3\_H1B\_OUTCOMES.md}, year = {2026}}
+
+% added 2026-12-22 after the second review; titles and authors from the arXiv API
+@inproceedings{fu2025detection, % [v] arXiv 2410.18966; NAACL Findings 2025
+  title     = {Does Data Contamination Detection Work (Well) for {LLMs}? A Survey and Evaluation on Detection Assumptions},
+  author    = {Fu, Yujuan and Uzuner, Ozlem and Yetisgen, Meliha and Xia, Fei},
+  booktitle = {Findings of the Association for Computational Linguistics: NAACL 2025},
+  year      = {2025}, eprint = {2410.18966}, archivePrefix = {arXiv}}
+@article{luo2026pii, % [v] arXiv 2601.03791
+  title   = {Do {LLMs} Really Memorize Personally Identifiable Information? Revisiting {PII} Leakage with a Cue-Controlled Memorization Framework},
+  author  = {Luo, Xiaoyu and Chen, Yiyi and Li, Qiongxiu and Bjerva, Johannes},
+  journal = {arXiv preprint arXiv:2601.03791},
+  year    = {2026}}
+@article{german2025tabmia, % [v] arXiv 2507.17259
+  title   = {{Tab-MIA}: A Benchmark Dataset for Membership Inference Attacks on Tabular Data in {LLMs}},
+  author  = {German, Eyal and Antebi, Sagiv and Samira, Daniel and Shabtai, Asaf and Elovici, Yuval},
+  journal = {arXiv preprint arXiv:2507.17259},
+  year    = {2025}}
+@inproceedings{magar2022exploitation, % [v] arXiv 2203.08242; ACL 2022
+  title     = {Data Contamination: From Memorization to Exploitation},
+  author    = {Magar, Inbal and Schwartz, Roy},
+  booktitle = {Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2022}, eprint = {2203.08242}, archivePrefix = {arXiv}}
+@inproceedings{jagielski2023forgetting, % [v] arXiv 2207.00099; ICLR 2023
+  title     = {Measuring Forgetting of Memorized Training Examples},
+  author    = {Jagielski, Matthew and Thakkar, Om and Tram{\`e}r, Florian and Ippolito, Daphne and Lee, Katherine and Carlini, Nicholas and Wallace, Eric and Song, Shuang and Thakurta, Abhradeep and Papernot, Nicolas and Zhang, Chiyuan},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023}, eprint = {2207.00099}, archivePrefix = {arXiv}}
+@article{alice2026, % [v] arXiv 2611.34529
+  title   = {{AliceAI-Foundation-80B-A3B-Base}},
+  author  = {Skachkov, Nikolay and Redina, Ekaterina and Konoplev, Maksim and Uskov, Evgenii and others},
+  journal = {arXiv preprint arXiv:2611.34529},
+  year    = {2026}}
+@inproceedings{zhang2025minkpp, % [v] arXiv 2404.02936; ICLR 2025
+  title     = {{Min-K\%++}: Improved Baseline for Detecting Pre-Training Data from Large Language Models},
+  author    = {Zhang, Jingyang and Sun, Jingwei and Yeats, Eric and Ouyang, Yang and Kuo, Martin and Zhang, Jianyi and Yang, Hao Frank and Li, Hai},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025}, eprint = {2404.02936}, archivePrefix = {arXiv}}
+@inproceedings{hayes2025probabilistic, % [v] arXiv 2410.19482; NAACL 2025
+  title     = {Measuring Memorization in Language Models via Probabilistic Extraction},
+  author    = {Hayes, Jamie and Swanberg, Marika and Chaudhari, Harsh and Yona, Itay and Shumailov, Ilia and Nasr, Milad and Choquette-Choo, Christopher A. and Lee, Katherine and Cooper, A. Feder},
+  booktitle = {Annual Conference of the Nations of the Americas Chapter of the ACL (NAACL)},
+  year      = {2025}, eprint = {2410.19482}, archivePrefix = {arXiv}}
+@article{kharitonov2021bpe, % [v] arXiv 2110.02782
+  title   = {How {BPE} Affects Memorization in Transformers},
+  author  = {Kharitonov, Eugene and Baroni, Marco and Hupkes, Dieuwke},
+  journal = {arXiv preprint arXiv:2110.02782},
+  year    = {2021}}
+@inproceedings{zmitrovich2024family, % [v] arXiv 2309.10931; LREC-COLING 2024
+  title     = {A Family of Pretrained Transformer Language Models for {Russian}},
+  author    = {Zmitrovich, Dmitry and Abramov, Alexander and Kalmykov, Andrey and Tikhonova, Maria and Taktasheva, Ekaterina and Astafurov, Danil and Baushenko, Mark and Snegirev, Artem and Kadulin, Vitalii and Markov, Sergey and Shavrina, Tatiana and Mikhailov, Vladislav},
+  booktitle = {Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING)},
+  year      = {2024}, eprint = {2309.10931}, archivePrefix = {arXiv}}
+@inproceedings{luo2025shared, % [v] arXiv 2505.15722; EMNLP 2025
+  title     = {Shared Path: Unraveling Memorization in Multilingual {LLMs} through Language Similarities},
+  author    = {Luo, Xiaoyu and Chen, Yiyi and Bjerva, Johannes and Li, Qiongxiu},
+  booktitle = {Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2025}, eprint = {2505.15722}, archivePrefix = {arXiv}}
+@misc{tlite2024card, % [v] model card, read 2026-12-21
+  title = {{T-lite-it-1.0}, model card}, author = {{T-Tech}}, year = {2024},
+  howpublished = {\url{https://huggingface.co/t-tech/T-lite-it-1.0}}}
+@misc{vikhrnemo2024card, % [v] model card, read 2026-12-21
+  title = {{Vikhr-Nemo-12B-Instruct-R-21-09-24}, model card}, author = {{Vikhr Models}}, year = {2024},
+  howpublished = {\url{https://huggingface.co/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24}}}
+@misc{tabmemcheck, % [v] the package used, version 0.1.6
+  title = {tabmemcheck, version 0.1.6}, author = {Bordt, Sebastian and Nori, Harsha and Caruana, Rich}, year = {2024},
+  howpublished = {\url{https://github.com/interpretml/LLM-Tabular-Memorization-Checker}}}
+@misc{bordt2024data, % [v] DOI in reports/RESULTS_TABLE4.md
+  title = {Raw model responses for ``Elephants Never Forget''}, author = {Bordt, Sebastian and others}, year = {2025},
+  doi = {10.5281/zenodo.14644404}, howpublished = {Zenodo}}
