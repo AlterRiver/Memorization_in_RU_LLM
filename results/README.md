@@ -37,9 +37,10 @@ fetches those that can be fetched and checks their hashes.
 
 ## Runs that are not results
 
-- `results/void/`: session G1, a loader fault (its README says which).
-- Stamps `20260924T*` and `20260925T*` (YandexGPT), `20261005T092707Z`
-  (OLMo): faulty loads, kept as evidence, excluded by the scripts.
+- `results/void/`: three sessions that measured nothing, each with a README:
+  G1 (GigaChat, uninitialised rotary buffers), O1 (OLMo, end-of-text token
+  after every prompt), Y1 (YandexGPT, broken tokenizer conversion). No script
+  reads this folder.
 - `results/validation/`: mock models that check the instrument.
 - `gateA_ru_probe_*_20261220T180929Z.json`: two runs shared one name and one
   overwrote the other; `…_card1.json` restores the lost cells

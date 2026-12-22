@@ -207,8 +207,6 @@ def validate():
     """Every completed completion-mode run of blocks B and C against its bound."""
     runs = []
     for path in sorted(glob.glob(os.path.join(ROOT, "results", "gateA_*_completion_2026*.json"))):
-        if any(stamp in path for stamp in ("20260924T", "20260925T")):  # void Y1 attempts
-            continue
         run = json.load(open(path, encoding="utf-8"))
         cells = [(r["dataset_key"], r["test"], r.get("n") or r.get("requested_queries") or 4)
                  for r in run["results"] if "error" not in r]

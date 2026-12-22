@@ -394,7 +394,7 @@ Session O1:
   and its `gateA_` file.
 - `results/prefix_baseline_probe_20261005T101710Z.json`.
 - Void, evidence only:
-  `results/calls_{probe,h1b_rest}_allenai_OLMo-7B-hf_raw_en_completion_20261005T092707Z.jsonl`
+  `results/void/O1_olmo_end_of_text/calls_{probe,h1b_rest}_allenai_OLMo-7B-hf_raw_en_completion_20261005T092707Z.jsonl`
   and their `gateA_` files.
 
 Session B1:

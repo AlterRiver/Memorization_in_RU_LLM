@@ -836,8 +836,8 @@ their `gateA_probe_*` files,
 `results/prefix_baseline_exposure_2_20260927T203359Z.json`,
 `results/prefix_baseline_probe_20260928T002202Z.json`,
 `results/classifier_diagnostics_exposure_20260927T203359Z.json` (E2 only; the
-gradient follows Y2). Void attempts, evidence only:
-`*_20260924T190434Z`, `*_20260924T191035Z`, `*_20260925T065022Z`,
+gradient follows Y2). Void attempts, evidence only, in
+`results/void/Y1_yandexgpt_tokenizer/`: `*_20260924T190434Z`, `*_20260924T191035Z`, `*_20260925T065022Z`,
 `*_20260925T065624Z`. The Nemo files
 `results/classifier_diagnostics_exposure_20260923T185214Z.json` and
 `results/h2e_family_20260923T185214Z.json` were regenerated on 2026-09-28
