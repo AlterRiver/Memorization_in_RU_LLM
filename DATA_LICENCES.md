@@ -29,7 +29,7 @@
 |---|---|---|---|---|
 | iris, wine, adult | UCI ML Repository | CC BY 4.0 | проверено (страница UCI, 2026-12-21) | как есть, с указанием UCI |
 | diabetes | OpenML #37 | «Public» | проверено (API OpenML, 2026-12-21) | как есть |
-| california-housing | Kaggle / StatLib | CC0 (по реестру) | не проверял: в статье не используется | как есть |
+| california-housing | Kaggle / StatLib | CC0 (по реестру) | не проверено; в статье упомянут (тесты header и feature), строк в таблицах нет | как есть |
 | titanic | соревнование Kaggle; тот же файл в пакете `tabmemcheck` | правила соревнования; файл уже распространяется библиотекой | проверено: файл лежит в `tabmemcheck/resources/csv/` | как есть (тот же файл публикует сама библиотека и журналы Bordt et al.) |
 | hflabs_city | github.com/hflabs/city | CC BY-SA 4.0 | проверено (README репозитория) | как есть, указать HFLabs и CC BY-SA 4.0 |
 | govdomains | github.com/infoculture/govdomains | **CC BY-SA 3.0 Unported** (в поправке 1 записано как «Other») | проверено (LICENSE.txt) | как есть, указать Инфокультуру и CC BY-SA 3.0 |
@@ -87,27 +87,14 @@
 3. **Добавить файл `LICENSE`** для кода (обычно MIT) и строку в README:
    «журналы вызовов распространяются под лицензиями исходных данных, см.
    DATA_LICENCES.md».
-4. **Поправить одну фразу статьи.** Сейчас в ней написано «All prompts,
-   responses and code are released». Нужно: «Code, scores and the
-   responses are released; for two files without an open licence the
-   logs carry hashes in place of the rows».
-5. **Обсудить с доцентом** только одно: публиковать ли журналы cardio и
-   telecom под CC BY-NC-SA 4.0 или тоже хэшами. Оба варианта законны.
+4. **Фраза статьи о публикации журналов исправлена** (v0.8, раздел «Ethics
+   and data statement»): полные журналы — только для файлов, лицензия
+   которых это разрешает, для остальных строки заменены хэшами.
+5. **Журналы cardio и telecom**: публиковать под CC BY-NC-SA 4.0 или тоже
+   хэшами. Оба варианта законны; в статье сейчас указан первый.
 
-## Черновик таблицы для статьи (Appendix C)
+## Таблица для статьи
 
-| Dataset | Source | Licence / status | Logs released |
-|---|---|---|---|
-| Iris, Wine, Adult | UCI ML Repository | CC BY 4.0 | full |
-| Diabetes | OpenML 37 | public | full |
-| Titanic | Kaggle; shipped with `tabmemcheck` | competition data, redistributed by the library | full |
-| City reference | HFLabs (GitHub) | CC BY-SA 4.0 | full |
-| Federal domains | Infoculture (GitHub) | CC BY-SA 3.0 | full |
-| Moscow land plots, retail sites (2013) | data.mos.ru via Infoculture mirror | CC BY 4.0 (portal) | full |
-| Moscow metro, streets (2022) | data.mos.ru | CC BY 4.0 (portal) | full |
-| ICD-10 (Russian ed.) | WHO; St Petersburg open-data portal | official document (Civil Code of RF art. 1259(6)); WHO classifications CC BY-ND 3.0 IGO | full |
-| OKVED 2, OKSM, OKPDTR | Rosstandart; St Petersburg open-data portal | official documents (art. 1259(6)) | full |
-| Vacancies 2026 | Rabota Rossii open data | federal open data | full |
-| Cardio, Telecom churn | Kaggle / mlcourse.ai | CC BY-NC-SA 4.0 | full, same licence |
-| Retail chains | Kaggle | no licence stated | hashed |
-| Alice sessions | Kaggle InClass competition | competition rules | hashed |
+Итоговая таблица источников и лицензий — в `paper.md`, приложение C.4.
+Знаком ‡ там помечены записи, которые ещё нужно подтвердить у источника:
+data.mos.ru, trudvsem.ru, статус классификаторов и МКБ-10.
