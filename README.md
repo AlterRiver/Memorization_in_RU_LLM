@@ -1,19 +1,30 @@
 # Memorization of Tabular Data in Russian-Language LLMs
 
-Do Russian-centric and Russian-adapted LLMs (T-lite/T-pro, Vikhr, ruadapt) memorize
-(a) the Western canon of tabular datasets (Adult, Titanic, California Housing, Iris, Wine, Diabetes) and
-(b) open Russian-language tabular datasets — and how does this contamination distort the evaluation of their few-shot abilities in Russian?
+A preregistered audit of eleven open-weight models: which tables can they
+reproduce verbatim? Three multilingual models, three Russian adaptations of
+them (Vikhr-Nemo, T-lite, ruadapt), two families pretrained from scratch with
+a large Russian share (YandexGPT-5 Lite, GigaChat-20B-A3B), and OLMo as a
+method check, on 21 tables: the Western canon, single-source Russian open
+data, Russian tables that the web reprints, and a post-cutoff control.
+
+**Status:** measurements complete; the paper is a draft (`paper.md`, PDF in
+`paper/build/paper_draft.pdf`).
 
 Builds on the memorization tests of Bordt et al. (COLM 2024, [arXiv:2404.06209](https://arxiv.org/abs/2404.06209)) and the [`tabmemcheck`](https://github.com/interpretml/LLM-Tabular-Memorization-Checker) tool, adapted to HuggingFace models and Russian-language prompts.
 
-## Hypotheses
+## Hypotheses and outcomes
 
-Preregistered before any experiments — see [PREREGISTRATION.md](PREREGISTRATION.md).
+Preregistered before any experiment ([PREREGISTRATION.md](PREREGISTRATION.md));
+every change is a dated file in [amendments/](amendments).
 
-- **H1.** Russian-centric models memorized the Western tabular canon (their pretraining includes the English web).
-- **H2.** Russian-centric models additionally memorized open Russian tabular datasets unknown to multilingual controls.
-- **H3.** Memorization inflates few-shot performance: the gap between seen and post-cutoff datasets is significant.
-- **H4.** Memorization test outcomes depend on the prompt language (Russian vs English) for the same model.
+| hypothesis | outcome |
+|---|---|
+| **H1.** Russian-centric models memorized the Western canon | confirmed by its rule; in substance Iris and the first rows of Diabetes |
+| **H1b.** Adaptation to Russian changes inherited memory | no change survives correction |
+| **H2.** They memorized single-source Russian open data | not confirmed: 36 of 38 cells negative, 2 inconclusive |
+| **H2e.** They hold Russian tables that the web reprints (Amendment 9) | confirmed by its rule; content measures separate only the models pretrained from scratch |
+| **H3.** Memorization inflates few-shot accuracy | withdrawn: not testable with adequate power (Amendment 11) |
+| **H4.** Verdicts depend on the prompt language | withdrawn (Amendment 13) |
 
 ## Repository layout
 
@@ -65,5 +76,10 @@ Four files cannot be fetched again (the fresh vacancies, the Moscow metro and
 street releases of 2022, the Alice sessions); the registry holds their hashes.
 Decoding is greedy at revisions pinned in `models.lock`, so a repeated run gives
 identical counts (`reports/RESULTS_PROMPTING_PROBE.md` §6). Seeds only choose
-which rows are sampled, and the seed (42) is fixed. The GPU runs use
-`requirements.txt`.
+which rows are sampled, and the seed (42) is fixed.
+
+The GPU runs used Kaggle's Python 3.12.13 with torch 2.10.0+cu128,
+transformers 5.0.0 (earliest runs) and 5.14.1, bitsandbytes 0.50.1-0.51.0,
+accelerate 1.13.0 and tabmemcheck 0.1.6. Each `results/gateA_*.json` records
+the versions of its own run under `versions`. `requirements.txt` pins a local
+environment, not the Kaggle one.
