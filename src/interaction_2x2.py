@@ -8,10 +8,11 @@ agree.
 
 Within a mode the two models receive byte-identical prompts in identical order,
 because the seed and the code path are the same, so the comparison is paired and
-McNemar applies. Across modes the sampled rows differ, because chat mode also
-draws few-shot examples from the random stream, so the two paired differences are
-estimated on different draws and the interaction is tested as the difference
-between them.
+McNemar applies. Chat mode also draws few-shot examples from the random stream,
+so on a file larger than the number of queries the modes sample different rows
+and the interaction is the difference of two paired differences. On Iris both
+modes exhaust the file, and the interaction is also computed row by row over the
+prompts that all four runs share.
 
 Usage:
   python src/interaction_2x2.py --dataset iris.csv \\
@@ -105,7 +106,7 @@ def main():
         print(f"  {'':11s} adapted - base = {r['difference']:+.3f}  "
               f"95% CI [{r['difference']-ci:+.3f}, {r['difference']+ci:+.3f}]  p = {r['p']:.4f}")
 
-    print("\nMODE effect within each model (unpaired: the modes sample different rows)")
+    print("\nMODE effect within each model (unpaired)")
     for model in ("base", "adapted"):
         c, k = data[(model, "chat")], data[(model, "completion")]
         hc, nc, hk, nk = sum(c.values()), len(c), sum(k.values()), len(k)
@@ -123,6 +124,14 @@ def main():
           f"{d_comp:+.3f} - ({d_chat:+.3f}) = {interaction:+.3f}")
     print(f"  95% CI [{interaction - 1.96*se:+.3f}, {interaction + 1.96*se:+.3f}]   "
           f"z = {z:.2f}   p = {p:.4f}")
+    shared = set.intersection(*(set(d) for d in data.values()))
+    if shared:
+        d = np.array([(data[("adapted", "completion")][q] - float(data[("base", "completion")][q]))
+                      - (data[("adapted", "chat")][q] - float(data[("base", "chat")][q])) for q in shared])
+        mean, se = d.mean(), d.std(ddof=1) / len(d) ** 0.5
+        print(f"  row by row on {len(d)} shared prompts: {mean:+.3f}  "
+              f"95% CI [{mean - 1.96 * se:+.3f}, {mean + 1.96 * se:+.3f}]   "
+              f"z = {mean / se:.2f}   p = {2 * stats.norm.sf(abs(mean / se)):.4f}")
     return 0
 
 
