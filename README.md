@@ -2,8 +2,8 @@
 
 A preregistered audit of eleven open-weight models: which tables can they
 reproduce verbatim? Three multilingual models, three Russian adaptations of
-them (Vikhr-Nemo, T-lite, ruadapt), two families pretrained from scratch with
-a large Russian share (YandexGPT-5 Lite, GigaChat-20B-A3B), and OLMo as a
+them (Vikhr-Nemo, T-lite, ruadapt), two families that Russian developers
+pretrained with a large Russian share (YandexGPT-5 Lite, GigaChat-20B-A3B), and OLMo as a
 method check, on 21 tables: the Western canon, single-source Russian open
 data, Russian tables that the web reprints, and a post-cutoff control.
 
@@ -22,7 +22,7 @@ every change is a dated file in [amendments/](amendments).
 | **H1.** Russian-centric models memorized the Western canon | confirmed by its rule; in substance Iris and the first rows of Diabetes |
 | **H1b.** Adaptation to Russian changes inherited memory | no change survives correction |
 | **H2.** They memorized single-source Russian open data | not confirmed: 36 of 38 cells negative, 2 inconclusive |
-| **H2e.** They hold Russian tables that the web reprints (Amendment 9) | confirmed by its rule; content measures separate only the models pretrained from scratch |
+| **H2e.** They hold Russian tables that the web reprints (Amendment 9) | confirmed by its rule; only the Russian-pretrained models also name entries that the prompt does not suggest |
 | **H3.** Memorization inflates few-shot accuracy | withdrawn: not testable with adequate power (Amendment 11) |
 | **H4.** Verdicts depend on the prompt language | withdrawn (Amendment 13) |
 

@@ -499,8 +499,8 @@ reported as not testable. For GigaChat the same script decides after G3
 ## Block F — writing and release
 
 **Status (2026-12-22).** GPU work is complete. The paper is a full draft,
-v0.8 (`paper.md`, built by `bash paper/build.sh`). Two rounds of internal
-review are applied; the third checks v0.8.
+v0.9 (`paper.md`, built by `bash paper/build.sh`). Three rounds of internal
+review are applied.
 
 Done:
 - [x] All measurements in the paper; no placeholders.
@@ -508,7 +508,8 @@ Done:
 - [x] Corpus-composition table (`reports/E2_CORPUS_COMPOSITION.md`), used in
       Table 1 and Appendix D.
 - [x] References checked against arXiv and the publishers.
-- [x] Main text shortened to about eight ACL pages; detail in appendices.
+- [x] Main text about 8.2 ACL pages without Limitations; the last lines are
+      cut in the venue's template.
 - [x] OKVED 2 names split by whether the record shows a description
       (`src/okved_descriptions.py`).
 
@@ -517,8 +518,10 @@ Before submission, author:
 - [ ] Choose the venue; then move to its LaTeX template.
 - [ ] Spot-check 2-3 rows of `reports/E2_CORPUS_COMPOSITION.md`.
 - [ ] Confirm the licence entries marked ‡ in Appendix C.4 at the source.
-- [ ] Rerun `src/okved_descriptions.py --csv <okved2.csv>` with the frozen
-      file, so that all 250 records are split and not 175. CPU, seconds.
+- [ ] Send the frozen `okved2.csv` and `mkb10_v2.csv` (Kaggle dataset
+      `ru_exposure`). `src/okved_descriptions.py --csv` then splits all 250
+      records and not 167; `src/far_bin_words.py --csv` separates far names
+      whose words the prompt shows. CPU, seconds.
 - [ ] Decide on the optional run of base checkpoints and ruGPT-3.5-13B.
 - [ ] Choose the licence of the code (LICENSE file).
 - [ ] arXiv endorsement.
