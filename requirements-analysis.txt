@@ -1,0 +1,10 @@
+# Enough to rescore the call logs and rebuild the paper, without a GPU.
+# The GPU runs use requirements.txt.
+jellyfish==1.2.1
+matplotlib==3.11.0
+numpy==2.5.1
+pandas==2.3.3
+PyYAML==6.0.3
+requests==2.34.2
+scipy==1.18.0
+tabmemcheck==0.1.6
