@@ -38,7 +38,7 @@ data/*/*.zip
 AI/
 
 # console logs of the runs, beside the checkout root; copied to the session output
-run*_gpu*.log
+/run*_gpu*.log
 paper/build/paper.html
 paper/build/paper.docx
 paper/build/paper_full.md
