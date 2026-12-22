@@ -1,6 +1,6 @@
 """Recompute Table 4 of Bordt et al., "Elephants Never Forget: Memorization and
 Learning of Tabular Data in Large Language Models" (COLM 2024, arXiv:2404.06209)
-directly from the authors' own published chatlogs (Zenodo 10.5281/zenodo.14644403).
+directly from the authors' own published chatlogs (Zenodo 10.5281/zenodo.14644404).
 
 This is a *positive-control* / verification step: we do not re-query any LLM.  We
 re-derive the accuracy numbers of Table 4 (page 7) from the raw

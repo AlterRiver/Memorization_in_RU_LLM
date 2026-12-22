@@ -44,15 +44,26 @@ the root holds only the documents that frame the study.
 
 ## Reproducing
 
-Every number, table and figure of the paper is regenerated from `results/` by one
-command:
+Without a GPU, from the committed results (Python 3.13):
 
 ```
-bash paper/build.sh     # src/paper_tables.py, then pandoc (and Chromium for the PDF)
+pip install -r requirements-analysis.txt
+bash paper/build.sh            # every number, table and figure of the paper; then pandoc and Chromium
+bash src/check_families.sh     # both Holm families, compared with the committed ones
 ```
 
-Each count is recomputed from the raw call logs by `src/rescore_calls.py`, which
-rebuilds the ground truth from the prompts and the frozen files. Decoding is greedy
-at revisions pinned in `models.lock`, so a repeated run gives identical counts
-(`reports/RESULTS_PROMPTING_PROBE.md` §6); seeds matter only for which rows are
-sampled, and the seed (42) is fixed. Dependencies are pinned in `requirements.txt`.
+`paper/build.sh` reads derived files (`results/README.md` says which script
+made each one and from which call logs). To go back to the raw answers:
+
+```
+python src/fetch_data.py --all    # fetches the dataset files that can be fetched, checks their hashes
+python src/rescore_calls.py results/calls_<run>.jsonl --results results/gateA_<run>.json   # library counts
+python src/prefix_baseline.py results/calls_<run>.jsonl --out <file>                        # rules R1-R4
+```
+
+Four files cannot be fetched again (the fresh vacancies, the Moscow metro and
+street releases of 2022, the Alice sessions); the registry holds their hashes.
+Decoding is greedy at revisions pinned in `models.lock`, so a repeated run gives
+identical counts (`reports/RESULTS_PROMPTING_PROBE.md` §6). Seeds only choose
+which rows are sampled, and the seed (42) is fixed. The GPU runs use
+`requirements.txt`.
