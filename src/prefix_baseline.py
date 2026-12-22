@@ -345,7 +345,8 @@ def main():
               f"{', '.join(entry['witness_columns']) or '-'}"
               + (f"   near-dup share {entry['near_duplicate']['share']:.1%}" if args.file_scan else ""))
 
-    result = {"files": file_stats, "cells": {}, "pairs": {}}
+    result = {"inputs": [os.path.relpath(p, ROOT) for p in args.call_logs],
+              "files": file_stats, "cells": {}, "pairs": {}}
     scored_by_log = []
     for log in args.call_logs:
         calls = [json.loads(l) for l in open(log, encoding="utf-8")]

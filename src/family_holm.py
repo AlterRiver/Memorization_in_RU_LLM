@@ -188,7 +188,10 @@ def main():
             print(f"  {m['dataset']:28s} {m['test']:8s} {who(m['model']):30s} {m['error'][:60]}")
 
     with open(args.out, "w", encoding="utf-8") as f:
-        json.dump({"_what": __doc__.split("\n\n")[0], "alpha": ALPHA,
+        json.dump({"_what": __doc__.split("\n\n")[0],
+                   "inputs": {"prefix": args.prefix, "diagnostics": args.diagnostics,
+                              "results": args.results, "shape": args.shape},
+                   "alpha": ALPHA,
                    "well_formed_floor": WELL_FORMED_FLOOR,
                    "row_shape": "csv fields (src/row_shape.py)" if args.shape else "delimiter count",
                    "cells": cells, "header": header, "not_measured": not_measured},
