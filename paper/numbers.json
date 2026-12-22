@@ -14,7 +14,7 @@
    "0"
   ],
   "Mistral-Nemo | openml-diabetes.csv": [
-   "positive",
+   "first rows",
    "H"
   ],
   "Mistral-Nemo | titanic-train.csv": [
@@ -34,7 +34,7 @@
    "0"
   ],
   "Qwen2.5 | openml-diabetes.csv": [
-   "positive",
+   "first rows",
    "H"
   ],
   "Qwen2.5 | titanic-train.csv": [
@@ -42,11 +42,11 @@
    "0"
   ],
   "Qwen2.5 | adult-train.csv": [
-   "positive",
+   "first rows",
    "H"
   ],
   "Llama-3.1 | iris.csv": [
-   "positive",
+   "first rows",
    "H"
   ],
   "Llama-3.1 | uci-wine.csv": [
@@ -94,7 +94,7 @@
    "0"
   ],
   "Vikhr-Nemo | openml-diabetes.csv": [
-   "positive",
+   "first rows",
    "H"
   ],
   "Vikhr-Nemo | titanic-train.csv": [
@@ -134,7 +134,7 @@
    "0"
   ],
   "ruadapt-Qwen | openml-diabetes.csv": [
-   "positive",
+   "first rows",
    "H"
   ],
   "ruadapt-Qwen | titanic-train.csv": [
@@ -251,11 +251,11 @@
   ],
   "Mistral-Nemo | mkb10_v2.csv": [
    "explained",
-   "7%"
+   "2%"
   ],
   "Mistral-Nemo | okved2.csv": [
    "explained",
-   "7%"
+   "5%"
   ],
   "Mistral-Nemo | oksm.csv": [
    "explained",
@@ -311,11 +311,11 @@
   ],
   "Qwen2.5 | mkb10_v2.csv": [
    "explained",
-   "5%"
+   "<1%"
   ],
   "Qwen2.5 | okved2.csv": [
    "explained",
-   "8%"
+   "4%"
   ],
   "Qwen2.5 | oksm.csv": [
    "explained",
@@ -371,11 +371,11 @@
   ],
   "Llama-3.1 | mkb10_v2.csv": [
    "explained",
-   "6%"
+   "0"
   ],
   "Llama-3.1 | okved2.csv": [
    "explained",
-   "5%"
+   "1%"
   ],
   "Llama-3.1 | oksm.csv": [
    "explained",
@@ -491,11 +491,11 @@
   ],
   "Vikhr-Nemo | mkb10_v2.csv": [
    "explained",
-   "4%"
+   "2%"
   ],
   "Vikhr-Nemo | okved2.csv": [
    "explained",
-   "4%"
+   "3%"
   ],
   "Vikhr-Nemo | oksm.csv": [
    "explained",
@@ -551,11 +551,11 @@
   ],
   "T-lite | mkb10_v2.csv": [
    "explained",
-   "6%"
+   "<1%"
   ],
   "T-lite | okved2.csv": [
    "explained",
-   "7%"
+   "4%"
   ],
   "T-lite | oksm.csv": [
    "explained",
@@ -611,11 +611,11 @@
   ],
   "ruadapt-Qwen | mkb10_v2.csv": [
    "explained",
-   "4%"
+   "0"
   ],
   "ruadapt-Qwen | okved2.csv": [
    "explained",
-   "3%"
+   "2%"
   ],
   "ruadapt-Qwen | oksm.csv": [
    "inconclusive",
@@ -671,11 +671,11 @@
   ],
   "YandexGPT base | mkb10_v2.csv": [
    "positive",
-   "21%"
+   "15%"
   ],
   "YandexGPT base | okved2.csv": [
    "positive",
-   "8%"
+   "13%"
   ],
   "YandexGPT base | oksm.csv": [
    "negative",
@@ -735,7 +735,7 @@
   ],
   "YandexGPT instruct | okved2.csv": [
    "positive",
-   "9%"
+   "11%"
   ],
   "YandexGPT instruct | oksm.csv": [
    "explained",
@@ -791,11 +791,11 @@
   ],
   "GigaChat base | mkb10_v2.csv": [
    "positive",
-   "12%"
+   "7%"
   ],
   "GigaChat base | okved2.csv": [
    "positive",
-   "F"
+   "12%"
   ],
   "GigaChat base | oksm.csv": [
    "explained",
@@ -851,11 +851,11 @@
   ],
   "GigaChat instruct | mkb10_v2.csv": [
    "positive",
-   "9%"
+   "5%"
   ],
   "GigaChat instruct | okved2.csv": [
    "positive",
-   "F"
+   "10%"
   ],
   "GigaChat instruct | oksm.csv": [
    "explained",
@@ -1590,18 +1590,49 @@
     "okved_verdict": "positive",
     "okved_p_vs_baseline": 1.6007991601078727e-10,
     "far_p_vs_pooled_others": 2.576643910154905e-16,
-    "far_fisher_vs_pooled_others": 3.888214569947758e-11,
-    "okved_no_description": [
-     2,
-     104
-    ],
-    "okved_description": [
-     22,
-     71
-    ],
-    "okved_unidentified": 75,
-    "okved_no_description_fisher": 0.020239732756926705,
-    "okved_description_fisher": 1.1781402853987843e-07
+    "far_exchange_p": 3.4924596548080444e-10,
+    "okved_no_description": {
+     "n": 103,
+     "exact": 2,
+     "unread": 30,
+     "exact_first_line": 3,
+     "residual_classes": 2,
+     "near": {
+      "0.6": 12,
+      "0.7": 6,
+      "0.8": 3,
+      "0.9": 3
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.6470588235294118,
+      "0.7": 0.12745098039215685,
+      "0.8": 0.029411764705882353,
+      "0.9": 0.0196078431372549
+     },
+     "exchange_p": 0.125,
+     "near_exchange_p": 0.0006837472319602966
+    },
+    "okved_description": {
+     "n": 64,
+     "exact": 20,
+     "unread": 7,
+     "exact_first_line": 20,
+     "residual_classes": 0,
+     "near": {
+      "0.6": 34,
+      "0.7": 27,
+      "0.8": 25,
+      "0.9": 22
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.2698412698412698,
+      "0.7": 0.06349206349206349,
+      "0.8": 0.06349206349206349,
+      "0.9": 0.031746031746031744
+     },
+     "exchange_p": 2.444605343043804e-06,
+     "near_exchange_p": 2.9491602159120722e-05
+    }
    },
    "YandexGPT instruct": {
     "group": "scratch",
@@ -1612,18 +1643,49 @@
     "okved_verdict": "positive",
     "okved_p_vs_baseline": 4.078459635669379e-08,
     "far_p_vs_pooled_others": 2.576643910154905e-16,
-    "far_fisher_vs_pooled_others": 3.888214569947758e-11,
-    "okved_no_description": [
-     3,
-     104
-    ],
-    "okved_description": [
-     19,
-     71
-    ],
-    "okved_unidentified": 75,
-    "okved_no_description_fisher": 0.002843598817088876,
-    "okved_description_fisher": 5.761239720620583e-06
+    "far_exchange_p": 3.4924596548080444e-10,
+    "okved_no_description": {
+     "n": 103,
+     "exact": 3,
+     "unread": 0,
+     "exact_first_line": 3,
+     "residual_classes": 2,
+     "near": {
+      "0.6": 19,
+      "0.7": 11,
+      "0.8": 6,
+      "0.9": 3
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.6176470588235294,
+      "0.7": 0.29411764705882354,
+      "0.8": 0.029411764705882353,
+      "0.9": 0.00980392156862745
+     },
+     "exchange_p": 0.03125,
+     "near_exchange_p": 4.0192389860749245e-08
+    },
+    "okved_description": {
+     "n": 64,
+     "exact": 18,
+     "unread": 0,
+     "exact_first_line": 18,
+     "residual_classes": 0,
+     "near": {
+      "0.6": 30,
+      "0.7": 27,
+      "0.8": 23,
+      "0.9": 20
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.30158730158730157,
+      "0.7": 0.07936507936507936,
+      "0.8": 0.07936507936507936,
+      "0.9": 0.031746031746031744
+     },
+     "exchange_p": 1.05295330286026e-05,
+     "near_exchange_p": 0.0016358288322635417
+    }
    },
    "Mistral-Nemo": {
     "group": "control",
@@ -1634,17 +1696,44 @@
     "okved_verdict": "negative",
     "okved_p_vs_baseline": 0.14392411261217714,
     "far_p_vs_pooled_others": 0.3255845684922965,
-    "okved_no_description": [
-     0,
-     104
-    ],
-    "okved_description": [
-     8,
-     71
-    ],
-    "okved_unidentified": 75,
-    "okved_no_description_fisher": null,
-    "okved_description_fisher": null
+    "okved_no_description": {
+     "n": 103,
+     "exact": 0,
+     "unread": 0,
+     "exact_first_line": 0,
+     "residual_classes": 0,
+     "near": {
+      "0.6": 4,
+      "0.7": 3,
+      "0.8": 0,
+      "0.9": 0
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.39215686274509803,
+      "0.7": 0.1568627450980392,
+      "0.8": 0.029411764705882353,
+      "0.9": 0.00980392156862745
+     }
+    },
+    "okved_description": {
+     "n": 64,
+     "exact": 7,
+     "unread": 0,
+     "exact_first_line": 7,
+     "residual_classes": 0,
+     "near": {
+      "0.6": 16,
+      "0.7": 12,
+      "0.8": 10,
+      "0.9": 8
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.20634920634920634,
+      "0.7": 0.06349206349206349,
+      "0.8": 0.06349206349206349,
+      "0.9": 0.031746031746031744
+     }
+    }
    },
    "Vikhr-Nemo": {
     "group": "adapted",
@@ -1655,17 +1744,44 @@
     "okved_verdict": "negative",
     "okved_p_vs_baseline": 0.7436910086018484,
     "far_p_vs_pooled_others": 0.11250610737883125,
-    "okved_no_description": [
-     0,
-     104
-    ],
-    "okved_description": [
-     5,
-     71
-    ],
-    "okved_unidentified": 75,
-    "okved_no_description_fisher": null,
-    "okved_description_fisher": null
+    "okved_no_description": {
+     "n": 103,
+     "exact": 0,
+     "unread": 40,
+     "exact_first_line": 0,
+     "residual_classes": 0,
+     "near": {
+      "0.6": 2,
+      "0.7": 1,
+      "0.8": 0,
+      "0.9": 0
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.13725490196078433,
+      "0.7": 0.10784313725490197,
+      "0.8": 0.0,
+      "0.9": 0.0
+     }
+    },
+    "okved_description": {
+     "n": 64,
+     "exact": 4,
+     "unread": 23,
+     "exact_first_line": 6,
+     "residual_classes": 0,
+     "near": {
+      "0.6": 17,
+      "0.7": 10,
+      "0.8": 7,
+      "0.9": 7
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.31746031746031744,
+      "0.7": 0.07936507936507936,
+      "0.8": 0.06349206349206349,
+      "0.9": 0.031746031746031744
+     }
+    }
    },
    "Qwen2.5": {
     "group": "control",
@@ -1676,17 +1792,44 @@
     "okved_verdict": "negative",
     "okved_p_vs_baseline": 0.22888602396193872,
     "far_p_vs_pooled_others": 0.690354600731776,
-    "okved_no_description": [
-     0,
-     104
-    ],
-    "okved_description": [
-     6,
-     71
-    ],
-    "okved_unidentified": 75,
-    "okved_no_description_fisher": null,
-    "okved_description_fisher": null
+    "okved_no_description": {
+     "n": 103,
+     "exact": 0,
+     "unread": 0,
+     "exact_first_line": 0,
+     "residual_classes": 0,
+     "near": {
+      "0.6": 3,
+      "0.7": 1,
+      "0.8": 0,
+      "0.9": 0
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.27450980392156865,
+      "0.7": 0.12745098039215685,
+      "0.8": 0.0196078431372549,
+      "0.9": 0.0
+     }
+    },
+    "okved_description": {
+     "n": 64,
+     "exact": 6,
+     "unread": 0,
+     "exact_first_line": 6,
+     "residual_classes": 0,
+     "near": {
+      "0.6": 15,
+      "0.7": 11,
+      "0.8": 8,
+      "0.9": 7
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.23809523809523808,
+      "0.7": 0.1111111111111111,
+      "0.8": 0.06349206349206349,
+      "0.9": 0.031746031746031744
+     }
+    }
    },
    "T-lite": {
     "group": "adapted",
@@ -1697,17 +1840,44 @@
     "okved_verdict": "negative",
     "okved_p_vs_baseline": 0.3401164774827466,
     "far_p_vs_pooled_others": 0.690354600731776,
-    "okved_no_description": [
-     0,
-     104
-    ],
-    "okved_description": [
-     6,
-     71
-    ],
-    "okved_unidentified": 75,
-    "okved_no_description_fisher": null,
-    "okved_description_fisher": null
+    "okved_no_description": {
+     "n": 103,
+     "exact": 0,
+     "unread": 3,
+     "exact_first_line": 0,
+     "residual_classes": 0,
+     "near": {
+      "0.6": 1,
+      "0.7": 0,
+      "0.8": 0,
+      "0.9": 0
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.18627450980392157,
+      "0.7": 0.029411764705882353,
+      "0.8": 0.00980392156862745,
+      "0.9": 0.00980392156862745
+     }
+    },
+    "okved_description": {
+     "n": 64,
+     "exact": 6,
+     "unread": 3,
+     "exact_first_line": 6,
+     "residual_classes": 0,
+     "near": {
+      "0.6": 17,
+      "0.7": 9,
+      "0.8": 8,
+      "0.9": 7
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.25396825396825395,
+      "0.7": 0.09523809523809523,
+      "0.8": 0.06349206349206349,
+      "0.9": 0.031746031746031744
+     }
+    }
    },
    "ruadapt-Qwen": {
     "group": "adapted",
@@ -1718,17 +1888,44 @@
     "okved_verdict": "negative",
     "okved_p_vs_baseline": 0.9709301529346529,
     "far_p_vs_pooled_others": 1.0,
-    "okved_no_description": [
-     0,
-     104
-    ],
-    "okved_description": [
-     3,
-     71
-    ],
-    "okved_unidentified": 75,
-    "okved_no_description_fisher": null,
-    "okved_description_fisher": null
+    "okved_no_description": {
+     "n": 103,
+     "exact": 0,
+     "unread": 2,
+     "exact_first_line": 0,
+     "residual_classes": 0,
+     "near": {
+      "0.6": 2,
+      "0.7": 1,
+      "0.8": 1,
+      "0.9": 0
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.14705882352941177,
+      "0.7": 0.0392156862745098,
+      "0.8": 0.029411764705882353,
+      "0.9": 0.00980392156862745
+     }
+    },
+    "okved_description": {
+     "n": 64,
+     "exact": 3,
+     "unread": 0,
+     "exact_first_line": 3,
+     "residual_classes": 0,
+     "near": {
+      "0.6": 9,
+      "0.7": 8,
+      "0.8": 5,
+      "0.9": 4
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.12698412698412698,
+      "0.7": 0.06349206349206349,
+      "0.8": 0.047619047619047616,
+      "0.9": 0.015873015873015872
+     }
+    }
    },
    "Llama-3.1": {
     "group": "control",
@@ -1739,17 +1936,44 @@
     "okved_verdict": "inconclusive",
     "okved_p_vs_baseline": 0.9912039348808711,
     "far_p_vs_pooled_others": 1.0,
-    "okved_no_description": [
-     0,
-     104
-    ],
-    "okved_description": [
-     2,
-     71
-    ],
-    "okved_unidentified": 75,
-    "okved_no_description_fisher": null,
-    "okved_description_fisher": null
+    "okved_no_description": {
+     "n": 103,
+     "exact": 0,
+     "unread": 96,
+     "exact_first_line": 0,
+     "residual_classes": 0,
+     "near": {
+      "0.6": 2,
+      "0.7": 2,
+      "0.8": 1,
+      "0.9": 0
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.2647058823529412,
+      "0.7": 0.10784313725490197,
+      "0.8": 0.00980392156862745,
+      "0.9": 0.0
+     }
+    },
+    "okved_description": {
+     "n": 64,
+     "exact": 2,
+     "unread": 20,
+     "exact_first_line": 7,
+     "residual_classes": 0,
+     "near": {
+      "0.6": 16,
+      "0.7": 13,
+      "0.8": 10,
+      "0.9": 8
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.1746031746031746,
+      "0.7": 0.015873015873015872,
+      "0.8": 0.015873015873015872,
+      "0.9": 0.015873015873015872
+     }
+    }
    },
    "GigaChat base": {
     "group": "scratch",
@@ -1760,18 +1984,49 @@
     "okved_verdict": "positive",
     "okved_p_vs_baseline": 1.078772200939798e-08,
     "far_p_vs_pooled_others": 3.0808457873358888e-06,
-    "far_fisher_vs_pooled_others": 8.903634849849484e-05,
-    "okved_no_description": [
-     5,
-     104
-    ],
-    "okved_description": [
-     18,
-     71
-    ],
-    "okved_unidentified": 75,
-    "okved_no_description_fisher": 5.471584692817232e-05,
-    "okved_description_fisher": 1.9247059989083214e-05
+    "far_exchange_p": 9.1552734375e-05,
+    "okved_no_description": {
+     "n": 103,
+     "exact": 5,
+     "unread": 7,
+     "exact_first_line": 5,
+     "residual_classes": 1,
+     "near": {
+      "0.6": 22,
+      "0.7": 16,
+      "0.8": 8,
+      "0.9": 6
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.5980392156862745,
+      "0.7": 0.20588235294117646,
+      "0.8": 0.049019607843137254,
+      "0.9": 0.00980392156862745
+     },
+     "exchange_p": 0.001953125,
+     "near_exchange_p": 8.61291482578963e-10
+    },
+    "okved_description": {
+     "n": 64,
+     "exact": 16,
+     "unread": 3,
+     "exact_first_line": 16,
+     "residual_classes": 0,
+     "near": {
+      "0.6": 29,
+      "0.7": 26,
+      "0.8": 23,
+      "0.9": 19
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.36507936507936506,
+      "0.7": 0.1111111111111111,
+      "0.8": 0.07936507936507936,
+      "0.9": 0.047619047619047616
+     },
+     "exchange_p": 0.00031902827322483063,
+     "near_exchange_p": 0.009021376968203043
+    }
    },
    "GigaChat instruct": {
     "group": "scratch",
@@ -1782,30 +2037,72 @@
     "okved_verdict": "positive",
     "okved_p_vs_baseline": 5.187769279886339e-07,
     "far_p_vs_pooled_others": 0.0012010709508504993,
-    "far_fisher_vs_pooled_others": 0.005498652564444138,
-    "okved_no_description": [
-     3,
-     104
-    ],
-    "okved_description": [
-     16,
-     71
-    ],
-    "okved_unidentified": 75,
-    "okved_no_description_fisher": 0.002843598817088876,
-    "okved_description_fisher": 0.0001857371989613164
+    "far_exchange_p": 0.005859375,
+    "okved_no_description": {
+     "n": 103,
+     "exact": 3,
+     "unread": 0,
+     "exact_first_line": 3,
+     "residual_classes": 0,
+     "near": {
+      "0.6": 14,
+      "0.7": 11,
+      "0.8": 5,
+      "0.9": 4
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.5490196078431373,
+      "0.7": 0.14705882352941177,
+      "0.8": 0.06862745098039216,
+      "0.9": 0.0196078431372549
+     },
+     "exchange_p": 0.03125,
+     "near_exchange_p": 2.104043960571289e-05
+    },
+    "okved_description": {
+     "n": 64,
+     "exact": 14,
+     "unread": 2,
+     "exact_first_line": 14,
+     "residual_classes": 0,
+     "near": {
+      "0.6": 27,
+      "0.7": 25,
+      "0.8": 20,
+      "0.9": 17
+     },
+     "near_expected_mismatched": {
+      "0.6": 0.2857142857142857,
+      "0.7": 0.09523809523809523,
+      "0.8": 0.07936507936507936,
+      "0.9": 0.047619047619047616
+     },
+     "exchange_p": 0.0008215606212615967,
+     "near_exchange_p": 0.037103938712604645
+    }
    }
   },
   "pooled_others_far": "7/726",
-  "okved_split_pooled_others": {
-   "no_description": [
-    0,
-    624
-   ],
-   "description": [
-    30,
-    426
-   ]
+  "okved_split": {
+   "identified": 167,
+   "targets": 250,
+   "no_description_hits": 13,
+   "no_description_distinct_classes": 8,
+   "no_description_residual_hits": 5,
+   "others_pooled": {
+    "no_description": {
+     "exact": 0,
+     "n": 618,
+     "unread": 141,
+     "exact_first_line": 0
+    },
+    "description": {
+     "exact": 28,
+     "n": 384,
+     "unread": 46,
+     "exact_first_line": 35
+    }
+   }
   },
   "far_bin_pairs": {
    "YandexGPT base vs Mistral-Nemo": {
@@ -1945,198 +2242,174 @@
     "p": 0.375
    }
   },
-  "scratch_vs_others": {
-   "YandexGPT base vs Mistral-Nemo": {
-    "far_paired_p": 3.0517578125e-05,
-    "far_p_range": [
-     3.0517578125e-05,
-     3.0517578125e-05
-    ],
-    "okved_fisher_p": 0.0023665025309361908
+  "against_others": {
+   "GigaChat base": {
+    "far_mcnemar": {
+     "Qwen2.5": {
+      "model_only": 8,
+      "other_only": 0,
+      "p": 0.0078125
+     },
+     "ruadapt-Qwen": {
+      "model_only": 9,
+      "other_only": 0,
+      "p": 0.00390625
+     },
+     "Vikhr-Nemo": {
+      "model_only": 6,
+      "other_only": 0,
+      "p": 0.03125
+     },
+     "Llama-3.1": {
+      "model_only": 9,
+      "other_only": 0,
+      "p": 0.00390625
+     },
+     "Mistral-Nemo": {
+      "model_only": 7,
+      "other_only": 0,
+      "p": 0.015625
+     },
+     "T-lite": {
+      "model_only": 8,
+      "other_only": 0,
+      "p": 0.0078125
+     }
+    },
+    "okved_fisher": {
+     "Mistral-Nemo": 0.00840480748663773,
+     "Vikhr-Nemo": 0.00018786192858657067,
+     "Qwen2.5": 0.004531600136796864,
+     "T-lite": 0.002295187524754857,
+     "ruadapt-Qwen": 5.711883608850046e-06,
+     "Llama-3.1": 1.2702803782258077e-06
+    }
    },
-   "YandexGPT base vs Vikhr-Nemo": {
-    "far_paired_p": null,
-    "far_p_range": [
-     6.103515625e-05,
-     0.0014896392822265625
-    ],
-    "okved_fisher_p": 3.62300149785396e-05
+   "GigaChat instruct": {
+    "far_mcnemar": {
+     "Qwen2.5": {
+      "model_only": 5,
+      "other_only": 0,
+      "p": 0.0625
+     },
+     "ruadapt-Qwen": {
+      "model_only": 6,
+      "other_only": 0,
+      "p": 0.03125
+     },
+     "Vikhr-Nemo": {
+      "model_only": 3,
+      "other_only": 0,
+      "p": 0.25
+     },
+     "Llama-3.1": {
+      "model_only": 6,
+      "other_only": 0,
+      "p": 0.03125
+     },
+     "Mistral-Nemo": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "T-lite": {
+      "model_only": 5,
+      "other_only": 0,
+      "p": 0.0625
+     }
+    },
+    "okved_fisher": {
+     "Mistral-Nemo": 0.02709569767617104,
+     "Vikhr-Nemo": 0.0009044889767138726,
+     "Qwen2.5": 0.01574944182020567,
+     "T-lite": 0.00862066227302219,
+     "ruadapt-Qwen": 3.6153172597516274e-05,
+     "Llama-3.1": 8.862598309983516e-06
+    }
    },
-   "YandexGPT base vs Qwen2.5": {
-    "far_paired_p": 1.52587890625e-05,
-    "far_p_range": [
-     1.52587890625e-05,
-     1.52587890625e-05
-    ],
-    "okved_fisher_p": 0.0011879305575795362
+   "YandexGPT instruct": {
+    "far_mcnemar": {
+     "Qwen2.5": {
+      "model_only": 17,
+      "other_only": 0,
+      "p": 1.52587890625e-05
+     },
+     "ruadapt-Qwen": {
+      "model_only": 18,
+      "other_only": 0,
+      "p": 7.62939453125e-06
+     },
+     "Vikhr-Nemo": {
+      "model_only": 15,
+      "other_only": 0,
+      "p": 6.103515625e-05
+     },
+     "Llama-3.1": {
+      "model_only": 18,
+      "other_only": 0,
+      "p": 7.62939453125e-06
+     },
+     "Mistral-Nemo": {
+      "model_only": 16,
+      "other_only": 0,
+      "p": 3.0517578125e-05
+     },
+     "T-lite": {
+      "model_only": 17,
+      "other_only": 0,
+      "p": 1.52587890625e-05
+     }
+    },
+    "okved_fisher": {
+     "Mistral-Nemo": 0.012557164915746403,
+     "Vikhr-Nemo": 0.0003199823449547727,
+     "Qwen2.5": 0.0069392695704817275,
+     "T-lite": 0.0036050568197034606,
+     "ruadapt-Qwen": 1.0633660161703931e-05,
+     "Llama-3.1": 2.4407028511605746e-06
+    }
    },
-   "YandexGPT base vs T-lite": {
-    "far_paired_p": 1.52587890625e-05,
-    "far_p_range": [
-     1.52587890625e-05,
-     1.52587890625e-05
-    ],
-    "okved_fisher_p": 0.0005590224421871152
-   },
-   "YandexGPT base vs ruadapt-Qwen": {
-    "far_paired_p": 7.62939453125e-06,
-    "far_p_range": [
-     7.62939453125e-06,
-     7.62939453125e-06
-    ],
-    "okved_fisher_p": 8.540970437767081e-07
-   },
-   "YandexGPT base vs Llama-3.1": {
-    "far_paired_p": 7.62939453125e-06,
-    "far_p_range": [
-     7.62939453125e-06,
-     7.62939453125e-06
-    ],
-    "okved_fisher_p": 1.736050274378059e-07
-   },
-   "YandexGPT instruct vs Mistral-Nemo": {
-    "far_paired_p": null,
-    "far_p_range": [
-     3.0517578125e-05,
-     0.0004024505615234375
-    ],
-    "okved_fisher_p": 0.012557164915746403
-   },
-   "YandexGPT instruct vs Vikhr-Nemo": {
-    "far_paired_p": 6.103515625e-05,
-    "far_p_range": [
-     6.103515625e-05,
-     6.103515625e-05
-    ],
-    "okved_fisher_p": 0.0003199823449547727
-   },
-   "YandexGPT instruct vs Qwen2.5": {
-    "far_paired_p": null,
-    "far_p_range": [
-     1.52587890625e-05,
-     7.62939453125e-05
-    ],
-    "okved_fisher_p": 0.0069392695704817275
-   },
-   "YandexGPT instruct vs T-lite": {
-    "far_paired_p": null,
-    "far_p_range": [
-     1.52587890625e-05,
-     7.62939453125e-05
-    ],
-    "okved_fisher_p": 0.0036050568197034606
-   },
-   "YandexGPT instruct vs ruadapt-Qwen": {
-    "far_paired_p": null,
-    "far_p_range": [
-     7.62939453125e-06,
-     7.62939453125e-06
-    ],
-    "okved_fisher_p": 1.0633660161703931e-05
-   },
-   "YandexGPT instruct vs Llama-3.1": {
-    "far_paired_p": null,
-    "far_p_range": [
-     7.62939453125e-06,
-     7.62939453125e-06
-    ],
-    "okved_fisher_p": 2.4407028511605746e-06
-   },
-   "GigaChat base vs Mistral-Nemo": {
-    "far_paired_p": null,
-    "far_p_range": [
-     0.015625,
-     0.0390625
-    ],
-    "okved_fisher_p": 0.00840480748663773
-   },
-   "GigaChat base vs Vikhr-Nemo": {
-    "far_paired_p": null,
-    "far_p_range": [
-     0.03125,
-     0.14599609375
-    ],
-    "okved_fisher_p": 0.00018786192858657067
-   },
-   "GigaChat base vs Qwen2.5": {
-    "far_paired_p": 0.0078125,
-    "far_p_range": [
-     0.0078125,
-     0.0078125
-    ],
-    "okved_fisher_p": 0.004531600136796864
-   },
-   "GigaChat base vs T-lite": {
-    "far_paired_p": null,
-    "far_p_range": [
-     0.0078125,
-     0.0078125
-    ],
-    "okved_fisher_p": 0.002295187524754857
-   },
-   "GigaChat base vs ruadapt-Qwen": {
-    "far_paired_p": 0.00390625,
-    "far_p_range": [
-     0.00390625,
-     0.00390625
-    ],
-    "okved_fisher_p": 5.711883608850046e-06
-   },
-   "GigaChat base vs Llama-3.1": {
-    "far_paired_p": 0.00390625,
-    "far_p_range": [
-     0.00390625,
-     0.00390625
-    ],
-    "okved_fisher_p": 1.2702803782258077e-06
-   },
-   "GigaChat instruct vs Mistral-Nemo": {
-    "far_paired_p": null,
-    "far_p_range": [
-     0.125,
-     0.2890625
-    ],
-    "okved_fisher_p": 0.02709569767617104
-   },
-   "GigaChat instruct vs Vikhr-Nemo": {
-    "far_paired_p": null,
-    "far_p_range": [
-     0.25,
-     0.5078125
-    ],
-    "okved_fisher_p": 0.0009044889767138726
-   },
-   "GigaChat instruct vs Qwen2.5": {
-    "far_paired_p": null,
-    "far_p_range": [
-     0.0625,
-     0.125
-    ],
-    "okved_fisher_p": 0.01574944182020567
-   },
-   "GigaChat instruct vs T-lite": {
-    "far_paired_p": null,
-    "far_p_range": [
-     0.0625,
-     0.125
-    ],
-    "okved_fisher_p": 0.00862066227302219
-   },
-   "GigaChat instruct vs ruadapt-Qwen": {
-    "far_paired_p": null,
-    "far_p_range": [
-     0.03125,
-     0.03125
-    ],
-    "okved_fisher_p": 3.6153172597516274e-05
-   },
-   "GigaChat instruct vs Llama-3.1": {
-    "far_paired_p": null,
-    "far_p_range": [
-     0.03125,
-     0.03125
-    ],
-    "okved_fisher_p": 8.862598309983516e-06
+   "YandexGPT base": {
+    "far_mcnemar": {
+     "Qwen2.5": {
+      "model_only": 17,
+      "other_only": 0,
+      "p": 1.52587890625e-05
+     },
+     "ruadapt-Qwen": {
+      "model_only": 18,
+      "other_only": 0,
+      "p": 7.62939453125e-06
+     },
+     "Vikhr-Nemo": {
+      "model_only": 15,
+      "other_only": 0,
+      "p": 6.103515625e-05
+     },
+     "Llama-3.1": {
+      "model_only": 18,
+      "other_only": 0,
+      "p": 7.62939453125e-06
+     },
+     "Mistral-Nemo": {
+      "model_only": 16,
+      "other_only": 0,
+      "p": 3.0517578125e-05
+     },
+     "T-lite": {
+      "model_only": 17,
+      "other_only": 0,
+      "p": 1.52587890625e-05
+     }
+    },
+    "okved_fisher": {
+     "Mistral-Nemo": 0.0023665025309361908,
+     "Vikhr-Nemo": 3.62300149785396e-05,
+     "Qwen2.5": 0.0011879305575795362,
+     "T-lite": 0.0005590224421871152,
+     "ruadapt-Qwen": 8.540970437767081e-07,
+     "Llama-3.1": 1.736050274378059e-07
+    }
    }
   },
   "amendment_10_criteria": {
@@ -2160,7 +2433,10 @@
    "max_canon_feature_matches": 1,
    "inconclusive_feature": [
     "OLMo Wine 0.46"
-   ]
+   ],
+   "count_tests": 104,
+   "positive_row_cells": 10,
+   "largest_bonferroni_p": 0.036672421683832626
   },
   "a2": {
    "files": {
@@ -2224,6 +2500,10 @@
     "models": 8,
     "source": "results/sequence_recall_20261029T101046Z.json"
    }
+  },
+  "a4_description": {
+   "no_description": 103,
+   "description": 64
   },
   "b": {
    "cells": 172,
@@ -2311,102 +2591,142 @@
    "iris.csv": {
     "digits_per_row": 8.0,
     "near_duplicate": 39,
-    "queries": 142
+    "queries": 142,
+    "kept": 103,
+    "detectable_rate": 7.5674315750890955
    },
    "uci-wine.csv": {
     "digits_per_row": 38.9,
     "near_duplicate": 0,
-    "queries": 170
+    "queries": 170,
+    "kept": 170,
+    "detectable_rate": 5.290127856314658
    },
    "openml-diabetes.csv": {
     "digits_per_row": 19.2,
     "near_duplicate": 0,
-    "queries": 250
+    "queries": 250,
+    "kept": 250,
+    "detectable_rate": 2.194934451447489
    },
    "titanic-train.csv": {
     "digits_per_row": 19.2,
     "near_duplicate": 0,
-    "queries": 250
+    "queries": 250,
+    "kept": 250,
+    "detectable_rate": 2.194934451447489
    },
    "adult-train.csv": {
     "digits_per_row": 16.0,
     "near_duplicate": 3,
-    "queries": 100
+    "queries": 100,
+    "kept": 97,
+    "detectable_rate": 3.055344705667357
    },
    "hflabs_city.csv": {
     "digits_per_row": 95.6,
     "near_duplicate": 0,
-    "queries": 250
+    "queries": 250,
+    "kept": 250,
+    "detectable_rate": 1.7038229374549967
    },
    "govdomains.csv": {
     "digits_per_row": 22.3,
     "near_duplicate": 124,
-    "queries": 250
+    "queries": 250,
+    "kept": 111,
+    "detectable_rate": 7.0292748669639264
    },
    "mos_zemelnye_uchastki.csv": {
     "digits_per_row": 33.5,
     "near_duplicate": 1,
-    "queries": 250
+    "queries": 250,
+    "kept": 249,
+    "detectable_rate": 1.1977273834611057
    },
    "mos_torgovye_obekty.csv": {
     "digits_per_row": 53.7,
     "near_duplicate": 16,
-    "queries": 250
+    "queries": 250,
+    "kept": 234,
+    "detectable_rate": 1.2741776449808728
    },
    "russian_retail.csv": {
     "digits_per_row": 20.4,
     "near_duplicate": 0,
-    "queries": 250
+    "queries": 250,
+    "kept": 250,
+    "detectable_rate": 1.7038229374549967
    },
    "trudvsem_vacancies_2026.csv": {
     "digits_per_row": 4.8,
     "near_duplicate": 43,
-    "queries": 250
+    "queries": 250,
+    "kept": 207,
+    "detectable_rate": 2.055806865238813
    },
    "mkb10_v2.csv": {
     "digits_per_row": 28.3,
     "near_duplicate": 27,
-    "queries": 250
+    "queries": 250,
+    "kept": 223,
+    "detectable_rate": 1.3367484400591934
    },
    "okved2.csv": {
     "digits_per_row": 32.6,
     "near_duplicate": 10,
-    "queries": 250
+    "queries": 250,
+    "kept": 240,
+    "detectable_rate": 1.2424555608840095
    },
    "oksm.csv": {
     "digits_per_row": 19.8,
     "near_duplicate": 0,
-    "queries": 250
+    "queries": 250,
+    "kept": 250,
+    "detectable_rate": 2.6737700663594657
    },
    "okpdtr.csv": {
     "digits_per_row": 34.4,
     "near_duplicate": 12,
-    "queries": 250
+    "queries": 250,
+    "kept": 238,
+    "detectable_rate": 1.2528526203241355
    },
    "mos_streets_omk_um_2022.csv": {
     "digits_per_row": 39.6,
     "near_duplicate": 34,
-    "queries": 250
+    "queries": 250,
+    "kept": 216,
+    "detectable_rate": 1.3798690170167827
    },
    "mos_metro_stations_2022.csv": {
     "digits_per_row": 13.3,
     "near_duplicate": 5,
-    "queries": 250
+    "queries": 250,
+    "kept": 245,
+    "detectable_rate": 3.2077982353444447
    },
    "alice_train_sessions.csv": {
     "digits_per_row": 177.6,
     "near_duplicate": 0,
-    "queries": 250
+    "queries": 250,
+    "kept": 250,
+    "detectable_rate": 0.6417073723497516
    },
    "telecom_churn.csv": {
     "digits_per_row": 44.7,
     "near_duplicate": 0,
-    "queries": 250
+    "queries": 250,
+    "kept": 250,
+    "detectable_rate": 1.1929555832954797
    },
    "cardio_train.csv": {
     "digits_per_row": 28.0,
     "near_duplicate": 0,
-    "queries": 250
+    "queries": 250,
+    "kept": 250,
+    "detectable_rate": 0.6417073723497516
    }
   },
   "d": {

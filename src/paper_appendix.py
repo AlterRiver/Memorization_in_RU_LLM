@@ -26,8 +26,8 @@ from collections import defaultdict
 
 from scipy import stats
 
-from paper_tables import (CANON, LABEL, MODELS, RESULTS, ROOT, RU_EXPOSED, RU_OPEN, SEQ_LABEL,
-                          header_verdicts, latest, library_zero, load, row_cells, stamp, write_table)
+from paper_tables import (CANON, GROUP, LABEL, MODELS, RESULTS, ROOT, RU_EXPOSED, RU_OPEN,
+                          SEQ_LABEL, header_verdicts, latest, library_zero, load, row_cells, stamp, write_table)
 
 SHORT = {
     "mistralai/Mistral-Nemo-Instruct-2407": "Nemo",
@@ -135,7 +135,7 @@ def appendix_canon(rows, headers):
     feature, ft, shape = library_tests("feature"), first_token(), feature_shape()
     table = ["| model | file | header | rows, library | rows, after rules | p | feature | first token | p |",
              "|---|---|---|---|---|---|---|---|---|"]
-    max_feature, inconclusive = 0, []
+    max_feature, inconclusive, tests, row_p = 0, [], 0, []
     for model, label, *_ in MODELS:
         printed = False
         for dataset, name in CANON:
@@ -149,6 +149,9 @@ def appendix_canon(rows, headers):
                 fe["inc"] = fe["matches"] == 0 and shape.get((model, dataset), 1.0) < 0.5
                 if fe["inc"]:
                     inconclusive.append(f"{label} {name} {shape[(model, dataset)]:.2f}")
+            tests += sum(bool(x) for x in (row, fe, fi))
+            if row and row.get("p") is not None and row["p"] < ALPHA:
+                row_p.append(row["p"])
             after = f"{row['matches']}/{row['n']}" if row and row.get("n") is not None else "—"
             table.append(" | ".join([
                 f"| {'' if printed else label}", name, head or "—",
@@ -158,7 +161,11 @@ def appendix_canon(rows, headers):
                 fmt_p(fi["p_value"]) if fi else "—"]) + " |")
             printed = True
     write_table("appendix_a1_canon", table)
-    return {"max_canon_feature_matches": max_feature, "inconclusive_feature": inconclusive}
+    # every positive row cell survives even a Bonferroni correction over all
+    # count tests of the table, hence Holm as well
+    assert tests * max(row_p) < ALPHA
+    return {"max_canon_feature_matches": max_feature, "inconclusive_feature": inconclusive,
+            "count_tests": tests, "positive_row_cells": len(row_p), "largest_bonferroni_p": tests * max(row_p)}
 
 
 # ---------------------------------------------------------------- A.2 the H2 family
@@ -374,9 +381,32 @@ def appendix_exposure():
 
 # ------------------------------------------------------------- C the files
 
-def appendix_files():
-    """Per file: rows, mean digits per row (AMENDMENT_5) and the share of the
-    row queries that R1 drops as near-duplicates (AMENDMENT_7)."""
+def appendix_description():
+    """Names from codes split by whether the prompt shows the description."""
+    models = load(latest("okved_descriptions_*.json"))["models"]
+    n = {k: {m[k]["n"] for m in models.values()} for k in ("no_description", "description")}
+    assert all(len(v) == 1 for v in n.values())
+    a, b = n["no_description"].pop(), n["description"].pop()
+    table = [f"| model | exact (of {a}) | unread | first line | close, 0.6 | close, 0.7 | close, 0.8 | "
+             f"with description: exact (of {b}) |", "|---|---|---|---|---|---|---|---|"]
+    order = {m: i for i, (m, *_) in enumerate(MODELS)}
+    for model in sorted(models, key=lambda m: (GROUP[m] != "scratch", order[m])):
+        bare, full = models[model]["no_description"], models[model]["description"]
+        close = [f"{bare['near'][c]} ({bare['near_expected_mismatched'][c]:.1f})" for c in ("0.6", "0.7", "0.8")]
+        table.append(f"| {LABEL[model]} | {bare['exact']} | {bare['unread']} | {bare['exact_first_line']} | "
+                     + " | ".join(close) + f" | {full['exact']} |")
+    write_table("appendix_a4_description", table)
+    return {"no_description": a, "description": b}
+
+
+# the registry counts the Russian header line of these exports (AMENDMENT_9 §5)
+SECOND_HEADER = ("mos_streets_omk_um_2022.csv", "mos_metro_stations_2022.csv")
+
+
+def appendix_files(rows):
+    """Per file: rows, mean digits per row and the rate a row cell detects with
+    80% power (AMENDMENT_5), and the share of the row queries that R1 drops as
+    near-duplicates (AMENDMENT_7)."""
     registry = load(os.path.join(ROOT, "data", "registry.json"))
     registry = registry.get("datasets", registry)
     near = {}
@@ -384,15 +414,22 @@ def appendix_files():
         for key, cell in load(path)["cells"].items():
             if cell["n"] >= 97:
                 near[key.split("|")[1]] = (cell["near_duplicate_queries"], cell.get("fragment_queries") or 0, cell["n"])
-    table = ["| file | rows | digits per row | characters per row | near-duplicate queries |",
-             "|---|---|---|---|---|"]
-    out = {}
+    table = ["| file | rows | digits per row | characters per row | near-duplicate queries | detectable rate |",
+             "|---|---|---|---|---|---|"]
+    out, cells = {}, {}
+    for (model, dataset), row in rows.items():
+        if row.get("n") and row.get("p0") is not None:
+            cells[dataset] = (row["n"], row["p0"])
     for dataset, label in CANON + RU_OPEN + RU_EXPOSED:
         entry = registry[EXPOSURE_KEY[dataset]]
         diag, (k, frag, n) = entry["diagnostics"], near[dataset]
-        table.append(f"| {label} | {entry['n_rows']:,} | {diag['mean_digits_per_row']:.0f} | "
-                     f"{diag['mean_chars_per_row']:,.0f} | {k} of {n} ({100 * k / n:.0f}%) |")
-        out[dataset] = {"digits_per_row": diag["mean_digits_per_row"], "near_duplicate": k, "queries": n}
+        kept, p0 = cells[dataset]
+        rate = 100 * power_rate(kept, needed(kept, p0))
+        table.append(f"| {label} | {entry['n_rows'] - (dataset in SECOND_HEADER):,} | "
+                     f"{diag['mean_digits_per_row']:.0f} | {diag['mean_chars_per_row']:,.0f} | "
+                     f"{k} of {n} ({100 * k / n:.0f}%) | {rate:.1f}% |")
+        out[dataset] = {"digits_per_row": diag["mean_digits_per_row"], "near_duplicate": k, "queries": n,
+                        "kept": kept, "detectable_rate": rate}
     write_table("appendix_c_files", table)
     return out
 
@@ -401,9 +438,9 @@ def build():
     rows, headers = row_cells(), header_verdicts()
     h2, h2e = load(latest("h2_family_*.json")), load(latest("h2e_family_joint_*.json"))
     summary = {"a1": appendix_canon(rows, headers), "a2": appendix_h2(rows, h2),
-               "a3": appendix_h2e(h2e), "a4": appendix_bins(), "b": appendix_tau(),
+               "a3": appendix_h2e(h2e), "a4": appendix_bins(), "a4_description": appendix_description(), "b": appendix_tau(),
                "b_holm_h2": holm_by_tau(h2), "b_holm_h2e": holm_by_tau(h2e),
-               "c": appendix_files(), "d": appendix_exposure()}
+               "c": appendix_files(rows), "d": appendix_exposure()}
     path = os.path.join(ROOT, "paper", "numbers.json")
     numbers = load(path) if os.path.exists(path) else {}
     numbers["appendix"] = summary

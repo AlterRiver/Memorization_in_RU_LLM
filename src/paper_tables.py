@@ -42,17 +42,20 @@ MODELS = [
     ("t-tech/T-lite-it-1.0", "T-lite", "adapted", "continued pretraining of Qwen2.5-7B"),
     ("RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct", "ruadapt-Qwen", "adapted",
      "vocabulary-extended Qwen2.5-7B"),
-    ("yandex/YandexGPT-5-Lite-8B-pretrain", "YandexGPT base", "scratch", "Yandex, from scratch"),
-    ("yandex/YandexGPT-5-Lite-8B-instruct", "YandexGPT instruct", "scratch", "Yandex, from scratch"),
-    ("ai-sage/GigaChat-20B-A3B-base", "GigaChat base", "scratch", "Sber, from scratch, MoE"),
-    ("ai-sage/GigaChat-20B-A3B-instruct", "GigaChat instruct", "scratch", "Sber, from scratch, MoE"),
+    ("yandex/YandexGPT-5-Lite-8B-pretrain", "YandexGPT base", "scratch", "Yandex"),
+    ("yandex/YandexGPT-5-Lite-8B-instruct", "YandexGPT instruct", "scratch", "Yandex"),
+    ("ai-sage/GigaChat-20B-A3B-base", "GigaChat base", "scratch", "Sber, MoE"),
+    ("ai-sage/GigaChat-20B-A3B-instruct", "GigaChat instruct", "scratch", "Sber, MoE"),
 ]
 LABEL = {m: label for m, label, _, _ in MODELS}
 GROUP = {m: group for m, _, group, _ in MODELS}
+# "scratch": pretrained by a Russian developer with a large Russian share, not
+# adapted from another model. The multilingual models are pretrained from
+# scratch too, so the paper calls this group Russian-pretrained.
 GROUP_NAME = {"control": "multilingual", "adapted": "Russian adaptation",
-              "scratch": "from scratch"}
-# figure labels: the text's names, with OLMo marked as the method check
-FIG_LABEL = {**LABEL, "allenai/OLMo-7B-hf": "OLMo (check)"}
+              "scratch": "Russian-pretrained"}
+# figure labels: the text's names
+FIG_LABEL = {**LABEL, "allenai/OLMo-7B-hf": "OLMo"}
 FIG_COLUMN = {"iris.csv": "Iris", "uci-wine.csv": "Wine", "openml-diabetes.csv": "Diabetes",
               "titanic-train.csv": "Titanic", "adult-train.csv": "Adult",
               "hflabs_city.csv": "Cities", "govdomains.csv": "Domains",
@@ -244,7 +247,7 @@ def build(figures=True):
                 if row and row.get("p") is not None and row["p"] < 0.05:
                     mark = share(row["matches"], row["n"])
                 else:
-                    mark = "H"
+                    verdict, mark = "first rows", "H"
             elif verdict == "negative":
                 mark = share((row or {}).get("matches"), (row or {}).get("n"))
             grid[(model, dataset)] = (verdict, mark)
@@ -284,29 +287,26 @@ def build(figures=True):
                 scored.sort(key=lambda c: c["test"] != "row")
                 k, n = map(int, scored[0]["count"].split("/")) if scored else (0, 0)
                 grid[(model, dataset)] = ("negative", share(k, n))
-    # A classifier cell is drawn as memorized only if the content measure says so
-    # (§5.3): the far bin for ICD-10, names from codes for OKVED 2. OKSM's
+    # The two classifiers are drawn by the content measure of §5.3, in number and
+    # in color: far names for ICD-10, names from codes for OKVED 2. OKSM's
     # positives are common country names, not the file's own spellings.
     far_bins = seq["datasets"]["mkb10_v2.csv"]["bins"]
     far_of = {SEQ_LABEL[k]: (b[FAR_BIN]["name"], b[FAR_BIN]["n"]) for k, b in far_bins.items()}
-    pool = [v for m, v in far_of.items() if GROUP[m] != "scratch"]
-    pool_k, pool_n = sum(k for k, _ in pool), sum(n for _, n in pool)
+    far_test = load(latest("far_bin_words_*.json"))["models"]
     for model, *_ in MODELS:
         for dataset in ("mkb10_v2.csv", "okved2.csv", "oksm.csv"):
             verdict, mark = grid[(model, dataset)]
             if verdict != "positive":
                 continue
+            held = False
             if dataset == "mkb10_v2.csv":
-                k, n = far_of[model]
-                held = GROUP[model] == "scratch" and stats.fisher_exact(
-                    [[k, n - k], [pool_k, pool_n - pool_k]])[1] < 0.05
+                mark = share(*far_of[model])
+                held = model in far_test and far_test[model]["exchange_p"] < 0.05
             elif dataset == "okved2.csv":
-                held = any(c["test"] == "feature" and c["verdict"].lower() == "positive"
-                           for c in family_cells[(model, dataset)])
-            else:
-                held = False
-            if not held:
-                grid[(model, dataset)] = ("explained", mark)
+                names = next(c for c in family_cells[(model, dataset)] if c["test"] == "feature")
+                mark = share(*map(int, names["count"].split("/")))
+                held = names["verdict"].lower() == "positive"
+            grid[(model, dataset)] = ("positive" if held else "explained", mark)
     numbers["map"] = {f"{LABEL[m]} | {d}": list(v) for (m, d), v in grid.items()}
 
     # ---- section 4: what each transformed format costs
@@ -331,7 +331,7 @@ def build(figures=True):
         passes = [name for d, name in CANON if headers.get((model, d)) == "pass"]
         others = [rows.get((model, d)) or library_zero(model, d) for d, _ in CANON[1:]]
         other_hits = sum((o or {}).get("matches") or 0 for o in others)
-        positives = [d for d, _ in CANON if grid[(model, d)][0] == "positive"]
+        positives = [d for d, _ in CANON if grid[(model, d)][0] in ("positive", "first rows")]
         h1[label] = {"iris_library": iris["library"], "iris_after": iris["matches"],
                      "iris_n_after": iris["n"], "iris_p": iris["p"], "header_passes": passes,
                      "positive_canon_files": len(positives), "other_canon_row_matches": other_hits}
@@ -480,9 +480,6 @@ def build(figures=True):
     pooled_k, pooled_n = sum(v["far_bin"] for v in others), sum(v["far_n"] for v in others)
     for v in text.values():
         v["far_p_vs_pooled_others"] = stats.binom.sf(v["far_bin"] - 1, v["far_n"], pooled_k / pooled_n)
-        if v["group"] == "scratch":   # the inferential test: both rates are estimated
-            v["far_fisher_vs_pooled_others"] = stats.fisher_exact(
-                [[v["far_bin"], v["far_n"] - v["far_bin"]], [pooled_k, pooled_n - pooled_k]])[1]
     # paired far-bin comparisons on identical prompts, the name field, from every file
     pairs = {}
     for path in sorted(glob.glob(os.path.join(RESULTS, "sequence_recall_*.json")), key=stamp):
@@ -490,40 +487,19 @@ def build(figures=True):
             if pr["bin"] == FAR_BIN and pr["measure"] == "name":
                 pairs[f"{LABEL[SEQ_LABEL[pr['a']]]} vs {LABEL[SEQ_LABEL[pr['b']]]}"] = {
                     k: pr[k] for k in ("n", "a_total", "b_total", "a_only", "b_only", "p")}
-    # every from-scratch model against every other model. Where the paired run
-    # exists, its exact McNemar p; otherwise the range of exact McNemar p over
-    # every overlap that the totals and the stored pairs allow (the per-query
-    # hits need the frozen ICD-10 file, which is not in the repository). Names from
-    # codes: two-sided Fisher against each other model's count, unpaired.
-    def mcnemar_p(x, y):
-        return min(1.0, 2 * stats.binom.cdf(min(x, y), x + y, 0.5)) if x + y else 1.0
-    def subset_of(c, x):
-        """True if a stored pair shows that every hit of c is also a hit of x."""
-        if c == x:
-            return True
-        if f"{x} vs {c}" in pairs:
-            return pairs[f"{x} vs {c}"]["b_only"] == 0
-        return f"{c} vs {x}" in pairs and pairs[f"{c} vs {x}"]["a_only"] == 0
-
-    all_pairs = {}
-    for a, va in text.items():
-        if va["group"] != "scratch":
-            continue
-        for b, vb in text.items():
-            if vb["group"] == "scratch":
-                continue
-            entry = pairs.get(f"{a} vs {b}")
-            ka, kb, n = va["far_bin"], vb["far_bin"], va["far_n"]
-            # hits of a third model that both a and b are known to share
-            shared = max([text[c]["far_bin"] for c in text if subset_of(c, a) and subset_of(c, b)], default=0)
-            ps = [mcnemar_p(ka - k, kb - k) for k in range(max(shared, ka + kb - n), min(ka, kb) + 1)]
-            okved = None
-            if va["okved_names"] is not None and vb["okved_names"] is not None:
-                okved = stats.fisher_exact([[va["okved_names"], va["okved_n"] - va["okved_names"]],
-                                            [vb["okved_names"], vb["okved_n"] - vb["okved_names"]]])[1]
-            all_pairs[f"{a} vs {b}"] = {
-                "far_paired_p": entry["p"] if entry else None,
-                "far_p_range": [min(ps), max(ps)], "okved_fisher_p": okved}
+    # against the other models: the exact exchange test and McNemar per pair for
+    # the far bin (src/far_bin_words.py), Fisher per pair for names from codes
+    tests = load(latest("far_bin_words_*.json"))["models"]
+    against_others = {}
+    for model, t in tests.items():
+        va = text[LABEL[model]]
+        assert va["far_bin"] == t["hits"]
+        va["far_exchange_p"] = t["exchange_p"]
+        against_others[LABEL[model]] = {
+            "far_mcnemar": {LABEL[o]: v for o, v in t["mcnemar"].items()},
+            "okved_fisher": {o: stats.fisher_exact([[va["okved_names"], va["okved_n"] - va["okved_names"]],
+                                                    [vb["okved_names"], vb["okved_n"] - vb["okved_names"]]])[1]
+                             for o, vb in text.items() if vb["group"] != "scratch"}}
     # AMENDMENT_10 §4: both criteria, per GigaChat member
     replication = {label: {"okved_criterion": bool((v["okved_names"] or 0) >= 14 and v["okved_p_vs_baseline"] < 0.05),
                            "far_bin_criterion": bool(v["far_bin"] >= 4 and v["far_p_vs_pooled_others"] < 0.05)}
@@ -531,28 +507,26 @@ def build(figures=True):
     # names from codes, split by whether the record shows the class description
     split = load(sorted(glob.glob(os.path.join(RESULTS, "okved_descriptions_*.json")), key=stamp)[-1])
     for model, row in split["models"].items():
-        text[LABEL[model]].update({
-            "okved_no_description": row["no_description"], "okved_description": row["description"],
-            "okved_unidentified": row["unidentified"],
-            "okved_no_description_fisher": row.get("fisher_p_no_description"),
-            "okved_description_fisher": row.get("fisher_p_description")})
+        text[LABEL[model]]["okved_no_description"] = row["no_description"]
+        text[LABEL[model]]["okved_description"] = row["description"]
     numbers["classifier_text"] = {"models": text, "pooled_others_far": f"{pooled_k}/{pooled_n}",
-                                  "okved_split_pooled_others": split["others_pooled"],
-                                  "far_bin_pairs": pairs, "scratch_vs_others": all_pairs,
+                                  "okved_split": {**split["summary"], "others_pooled": split["others_pooled"]},
+                                  "far_bin_pairs": pairs, "against_others": against_others,
                                   "amendment_10_criteria": replication,
                                   "okved_baseline": OKVED_BASELINE,
                                   "thresholds_amendment_10": {"okved": 14, "far_bin": 4}}
-    n_no = {tuple(v["okved_no_description"])[1] for v in text.values()}
+    n_no = {v["okved_no_description"]["n"] for v in text.values()}
     assert len(n_no) == 1
-    table = ["| model | group | ICD-10, far bin (of 121) | OKVED 2 names (of 250) | "
-             f"of these, no description shown (of {n_no.pop()}) |", "|---|---|---|---|---|"]
+    n_no = n_no.pop()
+    table = [f"| model | ICD-10 far names (of 121) | OKVED 2 names (of 250) | no description: exact (of {n_no}) | "
+             f"no description: close (of {n_no}) |", "|---|---|---|---|---|"]
     for label in sorted(text, key=lambda k: ("scratch", "control", "adapted").index(text[k]["group"])):
         v = text[label]
         bold = "**" if v["group"] == "scratch" else ""
-        table.append(f"| {label} | {GROUP_NAME[v['group']]} | {bold}{v['far_bin']}{bold} | "
-                     f"{bold}{v['okved_names']}{bold}"
-                     f"{' (inc.)' if v['okved_verdict'] == 'inconclusive' else ''} | "
-                     f"{bold}{v['okved_no_description'][0]}{bold} |")
+        bare = v["okved_no_description"]
+        inc = " (inc.)" if v["okved_verdict"] == "inconclusive" else ""
+        table.append(f"| {label} | {bold}{v['far_bin']}{bold} | {bold}{v['okved_names']}{bold}{inc} | "
+                     f"{bold}{bare['exact']}{bold}{inc} | {bold}{bare['near']['0.6']}{bold} |")
     write_table("classifier_text", table)
 
     json.dump(numbers, open(os.path.join(OUT, "numbers.json"), "w", encoding="utf-8"),
@@ -574,6 +548,7 @@ def write_table(name, lines):
 
 INK, INK2, SURFACE = "#191919", "#666666", "#ffffff"
 POSITIVE, EXPLAINED, NEGATIVE, INCONCLUSIVE = "#2b3a55", "#8fa3c4", "#e3e7ee", "#ffffff"
+FIRST_ROWS = "#e2b34c"
 GROUP_COLOR = {"control": "#257de0", "adapted": "#f47230", "scratch": "#00b894"}
 
 
@@ -599,9 +574,10 @@ def figure_map(grid):
         x += 0.5
     # rows, with a gap and a heading above each lineage
     rows, y, headings = {}, 0.0, []
+    check = "allenai/OLMo-7B-hf"
     for group, name in (("control", "Multilingual"), ("adapted", "Russian adaptations"),
-                        ("scratch", "Trained from scratch")):
-        members = [m for m in models if GROUP[m] == group]
+                        ("scratch", "Russian-pretrained"), ("check", "Method check")):
+        members = [m for m in models if ("check" if m == check else GROUP[m]) == group]
         if not members:
             continue
         headings.append((name, y))
@@ -615,7 +591,7 @@ def figure_map(grid):
     for model, y0 in rows.items():
         for dataset, x0 in zip(columns, xs):
             verdict, mark = grid.get((model, dataset), ("not run", ""))
-            face = {"positive": POSITIVE, "explained": EXPLAINED, "negative": NEGATIVE,
+            face = {"positive": POSITIVE, "explained": EXPLAINED, "first rows": FIRST_ROWS, "negative": NEGATIVE,
                     "inconclusive": INCONCLUSIVE,
                     "not run": SURFACE}.get(verdict, NEGATIVE)
             ax.add_patch(Rectangle((x0 + 0.05, y0 + 0.07), 0.9, 0.86, facecolor=face,
@@ -647,13 +623,14 @@ def figure_map(grid):
     for side in ("top", "right", "left", "bottom"):
         ax.spines[side].set_visible(False)
     ax.tick_params(length=0, pad=1.5)
-    legend = [Patch(facecolor=POSITIVE, label="memorized"),
-              Patch(facecolor=EXPLAINED, label="test positive, explained without memory (§5.3)"),
+    legend = [Patch(facecolor=POSITIVE, label="positive"),
+              Patch(facecolor=EXPLAINED, label="positive, explained without memory (§5.3)"),
+              Patch(facecolor=FIRST_ROWS, label="first rows only"),
               Patch(facecolor=NEGATIVE, label="negative"),
               Patch(facecolor=INCONCLUSIVE, edgecolor="#bdbdbd", hatch="/////", label="inconclusive"),
               Patch(facecolor=SURFACE, edgecolor="#bdbdbd", linestyle=(0, (2, 2)), label="not run")]
-    ax.legend(handles=legend, loc="upper center", bbox_to_anchor=(0.42, -0.01), ncol=5, frameon=False,
-              fontsize=6.5, handlelength=1.2, columnspacing=1.1)
+    ax.legend(handles=legend, loc="upper center", bbox_to_anchor=(0.42, -0.01), ncol=6, frameon=False,
+              fontsize=6.2, handlelength=1.2, columnspacing=1.1)
     fig.tight_layout(pad=0.2)
     for ext in ("png", "pdf"):
         fig.savefig(os.path.join(OUT, "figures", f"verdict_map.{ext}"), dpi=300, bbox_inches="tight")
