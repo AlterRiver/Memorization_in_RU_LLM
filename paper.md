@@ -5,7 +5,7 @@ bibliography: paper/references.bib
 ---
 
 <!--
-DRAFT v0.9, 2026-12-22 (revised after the third internal review).
+DRAFT v0.10, 2026-12-23 (content measures recomputed on the full frozen files; style pass).
 - Every number is produced by `bash paper/build.sh` (paper/numbers.json,
   paper/tables/, paper/figures/) or quoted from a report in reports/ that
   names its source file in results/.
@@ -27,29 +27,29 @@ adaptation does not remove it. No model reproduces single-source Russian
 open data above the null (38 cells on five files, one of them barely
 tested). Every model tested passes the standard row test on the Russian
 ICD-10 and the OKVED 2 industry codes, but mostly by varying neighboring
-entries. Only the two Russian-pretrained families go further. They name
-26–32 of 250 OKVED 2 classes from their codes (other models: 3–12), though
-only 2–5 of 103 where the record shows no description (others: none), and
-they write 6–18 of 121 ICD-10 names that differ from every name in the
-prompt (others: 0–3). We singled out this contrast after YandexGPT had run;
-GigaChat then met criteria fixed in advance. For audits in general: ordered
-data need a near-duplicate rule, and in one model pair chat prompting hid a
-difference that raw completion shows.
+entries. Only the two Russian-pretrained families go further. They
+name 26–32 of 250 OKVED 2 classes from their codes (other models: 3–12) and
+write 6–18 of 121 ICD-10 names that differ from every name in the prompt
+(others: 0–3). Under stricter controls the rates are low, but the other
+models score zero: 3–7 of 158 classes whose record shows no description, and
+3–12 of 110 ICD-10 names that contain a word absent from the prompt. We singled out this contrast after YandexGPT had run;
+GigaChat then met criteria fixed in advance. Two methodological results apply to audits in general:
+ordered data require a near-duplicate rule, and in one model pair chat
+prompting concealed a difference that raw completion reveals.
 
 ## 1 Introduction
 
-Show a language model eight consecutive rows of the Iris dataset, and it
-will often write the next one correctly, to the last digit. The rows are
-measurements of different flowers, so the eight do not determine the ninth,
-and a correct answer is evidence that the model has seen the file. Bordt et
+Given eight consecutive rows of the Iris dataset, a large language model
+often writes the ninth correctly, to the last digit. The rows are
+measurements of different flowers, so the first eight do not determine the
+ninth, and a correct answer is evidence that the model has seen the file. Bordt et
 al. turned this observation into four tests and showed that GPT-3.5 and
 GPT-4 had memorized many of the datasets on which language models are
-evaluated [@bordt2023testing; @bordt2024elephants]. The finding matters for
-evaluation, not only for privacy: on a dataset the model has seen, few-shot
-accuracy partly measures recall.
+evaluated [@bordt2023testing; @bordt2024elephants]. The finding matters for evaluation as well as for privacy: on a dataset the
+model has seen, few-shot accuracy partly measures recall.
 
-This work covers English data and mostly English-centric models. That leaves
-two gaps. The first is the models. Most
+This line of work covers English data and mostly English-centric models. Two
+gaps remain. The first concerns the models. Most
 Russian-language LLMs start from a multilingual model and adapt it to
 Russian, by continued pretraining, as T-lite [@tlite2024card] and ruadapt
 [@tikhomirov2024ruadapt] do, or by instruction and preference tuning alone,
@@ -58,8 +58,7 @@ GigaChat [@gigachat2025], are not adapted but pretrained on corpora with a
 large Russian share; we call these *Russian-pretrained*, and both kinds
 together *Russian-centric*. Russian
 evaluation suites guard against leakage by keeping test sets closed
-[@fenogenova2024mera], but no one has tested what these models reproduce. The
-second gap is the data. Official classifiers, such as the Russian edition of
+[@fenogenova2024mera], but what these models reproduce has not been tested. The second gap concerns the data. Official classifiers, such as the Russian edition of
 ICD-10, are reprinted across the Russian web, while the open-data exports of
 government portals are published once. A model trained on Russian text may
 therefore know Russian tables in ways that no English study could observe.
@@ -68,7 +67,7 @@ We ask four questions. Have Russian-centric models memorized the *Western
 canon*, the six popular benchmark tables of Bordt et al. (H1)? Does
 adaptation to Russian retain, attenuate, or amplify what the source model
 memorized (H1b)? Have these models memorized Russian open datasets (H2)?
-And do they hold the Russian tables that the web repeats (H2e)? The first
+And have they memorized Russian tables that are widely reprinted on the web (H2e)? The first
 three were preregistered before any model was queried [@prereg2026]; the
 fourth was added by amendment after the open datasets came back negative.
 Two further hypotheses, on few-shot accuracy (H3) and prompt language (H4),
@@ -160,7 +159,7 @@ a one-sided exact binomial test against a baseline that sees only what the
 model sees, with a Holm correction within each hypothesis family at α = 0.05.
 Each baseline is computed from the file and treated as known. Where we
 compare counts between models, we use paired or two-sample tests instead.
-Beside the zeros we report the smallest rate the test could have detected
+For zero counts we also report the smallest rate that the test could have detected
 (Amendment 5; Tables A3 and C3).
 
 ### 3.2 Prompting
@@ -302,8 +301,7 @@ GPT-4 on the task format alone it is 6.4 as well. Their §4.2 finds no
 significant change on novel data between the original, perturbed, and task
 formats, and their §4.3 notes that accuracy "significantly drops for the
 statistical format", which hides the feature names and natural scales that
-LLMs rely on [see also @hegselmann2023tabllm]. We put numbers on both
-remarks, using the 171,768 responses the authors released
+LLMs rely on [see also @hegselmann2023tabllm]. We quantify both remarks, using the 171,768 responses the authors released
 [@bordt2024data]; each published value we compared is reproduced to within
 about 0.01.
 
@@ -315,11 +313,9 @@ and five novel datasets. Difference: memorized minus novel, rounded after
 subtraction, with a Welch interval over datasets; p: exact permutation test
 over datasets.*
 
-The perturbed and task formats cost memorized data 3.6 points and novel data
-nothing. The difference is 3.9 points, and 2.5 [0.9, 4.2] without Titanic,
+The perturbed and task formats lower accuracy by 3.6 points on memorized data and do not lower it on novel data. The difference is 3.9 points, and 2.5 [0.9, 4.2] without Titanic,
 the dataset with the largest drop. This supports the authors' reading that
-the drop reflects memorization. The statistical format costs the novel
-datasets 8.7 points as well, though with only five of them the interval is
+the drop reflects memorization. The statistical format lowers accuracy on the novel datasets as well, by 8.7 points, though with only five of them the interval is
 wide (95% CI −1.8 to 19.1, p = 0.08), and under it memorized and novel data
 cannot be told apart. A comparison of seen with unseen data should therefore
 rest on the first two formats, as in the authors' §4.2, and not on an
@@ -339,8 +335,7 @@ memory. †: post-cutoff control. Dashed cells were not run.](paper/figures/verd
 ### 5.1 The Western canon: Iris and the first rows of Diabetes
 
 Ten of eleven models reproduce random Iris rows, on 9–65% of the 103 queries
-that R1–R4 keep (Figure 1; Table A1). The null is 2.1%, and all ten survive
-even a Bonferroni correction over the 104 count tests of the canon (largest
+that R1–R4 keep (Figure 1; Table A1). The null is 2.1%, and all ten remain significant even under a Bonferroni correction over the 104 count tests of the canon (largest
 adjusted p = 0.037). The exception, Llama-3.1, with 5 of 103, passes the
 header and first-token tests but not row completion. No model reproduces a
 random row of Wine, Diabetes, Titanic, or Adult, in 97–250 queries per file:
@@ -392,10 +387,9 @@ in the city reference, none of 493 in the land plots, and one or two of 394
 in the retail sites, in three models. The
 post-cutoff control stays at 0 of 207 for all nine models tested.
 
-What could we have missed? On three files a true rate of 1.2–1.7% would have
+**Detection limits.** On three files a true rate of 1.2–1.7% would have
 been detected with probability 0.8, or 1.7–2.7% at the strictest step of the
-Holm correction; on the federal-domain register, 7.0% and 10.1%. The fifth file, the retail chains, is close
-to untested: with rows of 1,300 characters on average, Mistral-Nemo
+Holm correction; on the federal-domain register, 7.0% and 10.1%. The fifth file, the retail chains, remains largely untested: with rows of 1,300 characters on average, Mistral-Nemo
 and Vikhr-Nemo ran out of memory, and only the YandexGPT pair completed it (negative
 for the instruct model, inconclusive for the base). GigaChat enters H2
 through its base model alone, as Amendment 10 set out.
@@ -407,7 +401,7 @@ or a fragment of a record.
 
 H2 is not confirmed. By its preregistered rule it would be *refuted* if
 every Russian-centric cell were negative while Iris is positive and the
-control negative; the two inconclusive cells stand in the way. Low exposure
+control negative; the two inconclusive cells prevent this verdict. Low exposure
 alone could explain the null: a text seen once is rarely regenerated
 [@kandpal2022dedup], and pipelines that drop data-heavy files, as Dolma's
 does [@soldaini2024dolma], may never show such tables to a model. The null bounds what these models reproduce, not what
@@ -415,13 +409,11 @@ they saw.
 
 ### 5.3 Two Russian classifiers: every model passes the row test, only Russian-pretrained models go beyond it
 
-**The standard test is positive everywhere.** Row completion is positive on
+**The standard test is positive for every model.** Row completion is positive on
 the Russian ICD-10 for all ten models and on OKVED 2 for all eight models
 tested. In the whole H2e family of nine tables, 18 of 76 row cells are
 positive, and none of 68 header tests passes. By the rule fixed in Amendment
-9, H2e is confirmed. Read at face value, this says that every model,
-Llama-3.1 included, has memorized the Russian ICD-10. The verdicts are not
-robust: 11 of the 18 depend on the near-duplicate threshold (Appendix B).
+9, H2e is confirmed. Taken at face value, this would mean that every model, Llama-3.1 included, has memorized the Russian ICD-10. The verdicts are, however, not robust: 11 of the 18 depend on the near-duplicate threshold (Appendix B).
 
 **What the positives reflect.** On these files the next row is often a
 variation of a name already shown: *multiple closed fractures of the femur*
@@ -452,44 +444,49 @@ the six others none (Appendix A.4).
 
 <!-- include: paper/tables/classifier_text.md -->
 
-*Table 4. Exact official names. Bold: Russian-pretrained models. The last
-two columns cover the 103 OKVED 2 records identified in the released logs
-whose prompt shows no description of the class; close: similarity to the
-official name of at least 0.6 (one minus the normalized edit distance), with
-fewer than one expected from mismatched names. "Inc.": the library could read
+*Table 4. Official names produced. Bold: Russian-pretrained models. New word:
+the far names that contain at least one content word absent from the prompt.
+No description: the 158 OKVED 2 records whose prompt shows no description of
+the class; close: similarity to the official name of at least 0.6 (one minus
+the normalized edit distance), with fewer than one expected from mismatched
+names. All other columns count exact names. "Inc.": the library could read
 fewer than half of the answers. OLMo was not run on Russian files.*
 
 **The Russian-pretrained models stand apart.** From codes they name 26–32 of
 250 classes and the others 3–12; each of the four exceeds the best other
 model, Mistral-Nemo (Fisher p ≤ 0.03). Llama-3.1's 3 is a floor, because the
-library reads only 68 of its answers; read in full, 9 are correct. In the far
-bin YandexGPT writes 18 of 121 names in both versions, GigaChat base 9, and
-GigaChat instruct 6. The six others write 7 together, and all seven belong to
-three entries whose words the prompt already shows, such as *N43.4
-Spermatocele* after *N43 Hydrocele and spermatocele*. The four write these
-three as well, but also entries that follow only in the official text: after
+library reads only 68 of its answers; read in full, 9 are correct. In the far bin YandexGPT writes 18 of 121 names in both versions,
+GigaChat base 9, and GigaChat instruct 6. The six others write 7 in total,
+and all seven belong to three entries whose words the prompt already shows,
+such as *N43.4 Spermatocele* after *N43 Hydrocele and spermatocele*. In 110
+of the 121 queries the name contains a content word that the prompt does not
+show. On these the six others score zero, and the Russian-pretrained models
+write 11, 12, 5, and 3 names in the order of Table 4. For example, after
 *F41 Other anxiety disorders*, YandexGPT base and both GigaChat models write
 *F41.0 Panic disorder [episodic paroxysmal anxiety]*. An exact test that
 exchanges a model with the three base families of the others within each
 query, so that shared prompts and related models are not counted as
 independent, gives p < 10^−9^ for both YandexGPT models, 9 × 10^−5^ for
-GigaChat base, and 0.006 for GigaChat instruct.
+GigaChat base, and 0.006 for GigaChat instruct on all 121 queries, and
+p < 10^−6^, 0.002, and 0.03 on the 110.
 
-**How much of this is the description?** For part of the OKVED 2 records the
+**The role of the class description.** For 92 of the 250 OKVED 2 records the
 prompt also contains the official description of the class, from which a
-fluent model can compose the name, and most hits of every model fall on such
-records. We split the 167 records whose names can be read from the released
-logs. With a description, the Russian-pretrained models name 14–20 of 64 and
-the others 2–7. Without one, where only the code and administrative fields
-are given, they name 2, 3, 5, and 3 of 103 in the order of Table 4, and the
-six others none (exchange test p = 0.13, 0.03, 0.002, and 0.03). These are
-13 hits on eight classes, five of them template names of the form "other …,
-not elsewhere classified". Close names show the gap better: 12–22 of 103
-against 1–4 (p ≤ 7 × 10^−4^). In the answers we read, the others' misses name
-a different industry rather than the right one in other words. The Russian-pretrained
-models thus know what many codes stand for without being told, but the 26–32
-of 250 measure this memory and command of official Russian together. We made
-the split and the count of close names after all runs.
+fluent model can compose the name, and most hits of every model fall on these
+records: 22–29 of 92 for the Russian-pretrained models and 3–12 for the
+others. In the remaining 158 records only the code and administrative fields
+are given. Here the Russian-pretrained models name 3, 3, 7, and 4 classes in
+the order of Table 4, and the six others none (exchange test p = 0.03, 0.03,
+10^−4^, and 0.008). These are 17 hits on 12 classes; six of the hits are
+template names of the form "other …, not elsewhere classified". The
+difference is larger for close names, 16–27 of 158 against 1–5
+(p ≤ 6 × 10^−5^). In the answers we read, the others' misses name a different
+industry and do not paraphrase the right one. For roughly one code in ten to
+one in six, the Russian-pretrained models thus produce the name of the class,
+or a close variant, from the code alone. The 26–32 of 250, by contrast,
+reflect such recall and command of official Russian together. The splits by
+description and by new word, and the count of close names, were made after all
+runs.
 
 **The criteria for GigaChat.** After YandexGPT's results and before
 GigaChat's first valid run (an earlier one produced noise and was voided),
@@ -505,14 +502,13 @@ YandexGPT counterparts (post hoc McNemar p = 0.035 and 0.004). Outside the
 H2e family, no p-value in this section is corrected.
 
 **The adaptations** score like their parents: 0–3 far names and 4–10 names
-from codes, against 1–2 and 11–12, and none without a description. In our
-three cases, neither instruction tuning, nor a new vocabulary with continued
+from codes, against 1–2 and 11–12. They write none that contains a new word and none without a description. In these three cases, neither instruction tuning, nor a new vocabulary with continued
 pretraining, nor up to 140B further tokens taught a model these names.
 
 **The other tables.** OKSM, the country classifier, is positive by feature
 completion for eight models. They write common country names correctly, but of
 25 names that carry the file's own spelling, one model writes one and the
-others none; we read this as knowledge of the world, not of the table. The
+others none; we interpret this as general knowledge, not as memory of the table. The
 remaining tables are negative or inconclusive, including the cardiovascular
 dataset, which we had predicted to be positive for every model.
 
@@ -524,9 +520,7 @@ reproduces 13 and Vikhr-Nemo 19 (p = 0.29); in completion mode, 51 and 32
 (p = 0.003). The interaction is −18 points (95% CI [−28, −7], p = 0.001).
 After rules R1–R4 the completion-mode gap is 36 against 24 of 103
 (p = 0.029). Chat mode adds a system prompt, five examples from other
-datasets, and each model's own template. This is one pair and one file, but
-it is enough to show that an audit run through chat interfaces measures the
-interface along with the memory.
+datasets, and each model's own template. Although this is one pair and one file, it shows that an audit conducted through a chat interface can measure the interface together with the memory.
 
 **Ordered data need their own null.** Sorted exports, numbered series, and
 hierarchical classifiers let a model predict the next row. Rules R1–R4
@@ -562,18 +556,19 @@ planned analyses that were not run.
 
 ## 8 Conclusion
 
-Do Russian elephants forget? Not Iris: Russian-centric models reproduce it as
-the multilingual models do, and adaptation to Russian leaves it in place. Of
-the Russian open data that a single source publishes, we could make them
-reproduce nothing. The Russian classifiers fall in between. Every model
+The answer to the question in our title depends on the data. Iris is not
+forgotten: Russian-centric models reproduce it as the multilingual models do,
+and we detect no loss after adaptation to Russian. For Russian open data
+published by a single source, we observe no reproduction above the null. The
+Russian classifiers lie between these cases. Every model
 continues ICD-10 and OKVED 2 by varying what it has just read, and only the
-two families pretrained with a large Russian share also produce official
-names that the prompt does not suggest, in 2–15% of cases depending on the
-measure. We found this in YandexGPT, fixed criteria for GigaChat, and
-GigaChat met them; whether the cause is the volume of Russian text, two
-families cannot say. The standard test alone would have told a different
-story, in which every model has memorized the Russian ICD-10. A positive on ordered data says little until
-one asks what the prompt already gives away.
+two families pretrained with a large Russian share also produce official names that the prompt does not suggest, in 2–11% of
+cases under the strictest measures. We observed this in YandexGPT, fixed
+criteria for GigaChat, and GigaChat met them; whether the cause is the volume
+of Russian text cannot be decided from two families. The standard test alone
+would have led to a different conclusion, that every model has memorized the
+Russian ICD-10. A positive result on ordered data is informative only once
+one has controlled for what the prompt already reveals.
 
 ## Limitations
 
@@ -601,9 +596,7 @@ the language from exposure.
 
 **Base and instruct checkpoints.** The multilingual models and the
 adaptations were run as instruct checkpoints only, while the
-Russian-pretrained side includes base checkpoints, which reproduce more. The
-fair comparison is between instruct models: YandexGPT stands apart on both
-indicators there, and GigaChat on names from codes, while its 6 far names do
+Russian-pretrained side includes base checkpoints, which reproduce more. The like-for-like comparison is between instruct models: YandexGPT differs from the others on both indicators there, and GigaChat on names from codes, while its 6 far names do
 not differ significantly from any single model with 1–3. The base models
 Mistral-Nemo-Base-2407, Qwen2.5-7B, and Llama-3.1-8B were not run.
 
@@ -632,7 +625,7 @@ file cannot separate "never seen" from "rows of this shape are hard to
 reproduce"; our negatives rest on the Iris positives obtained by the same
 procedure and on the stated detection limits.
 
-**Smaller points.** Our Titanic file is byte-identical to the copy shipped
+**Further notes.** Our Titanic file is byte-identical to the copy shipped
 with `tabmemcheck`; our zeros on it contrast with the 194 of 250 that Bordt
 et al. report for GPT-3.5. A recent release of `transformers` warns that the
 pre-tokenizer pattern shipped with Mistral-Nemo and Vikhr-Nemo is incorrect.
@@ -768,9 +761,7 @@ Dotted lines: the pooled rate of the six other models
 *Shared entries.* The seven far names of the six other models are *N43.4
 Spermatocele* (Mistral-Nemo, Vikhr-Nemo, Qwen2.5, T-lite), *E78.5
 Hyperlipidemia, unspecified* (Mistral-Nemo, Vikhr-Nemo), and *Q30.8 Other
-congenital malformations of nose* (Vikhr-Nemo). In all three every content
-word of the name already stands in the prompt, and all four
-Russian-pretrained models write all three. This fixes the overlap of every
+congenital malformations of nose* (Vikhr-Nemo). In all three every content word of the name already appears in the prompt, and all four Russian-pretrained models write all three. This fixes the overlap of every
 pair, so the exact McNemar tests on identical prompts are known. Each
 Russian-pretrained model writes every far name of the others. For YandexGPT,
 base and instruct alike, p ≤ 6 × 10^−5^ against each of the six. For
@@ -778,6 +769,13 @@ GigaChat base p is 0.004 against Llama-3.1 and ruadapt-Qwen, 0.008 against
 Qwen2.5 and T-lite, 0.016 against Mistral-Nemo, and 0.031 against Vikhr-Nemo;
 for GigaChat instruct it is 0.031, 0.063, 0.125, and 0.25 in the same order.
 None of these tests is corrected.
+
+*New words.* Content words are compared by stem (their first five letters). In 11 of the 121 far queries
+every content word of the next name already appears in the prompt; there
+YandexGPT base and instruct write 7 and 6 names, GigaChat base and instruct 4
+and 3, and the six others 0–3. In the other 110 the counts are 11, 12, 5, and
+3 against zero for each of the six (exchange test p = 5 × 10^−7^,
+1 × 10^−7^, 0.002, and 0.03).
 
 *The exchange test* of §5.3 treats the three base families of the other
 models (Mistral, Qwen, and Llama) as three units; a family scores on a query
@@ -787,9 +785,7 @@ and the p-value is twice the upper tail.
 
 <!-- include: paper/tables/appendix_a4_description.md -->
 
-*Table A8. Names from codes in OKVED 2, split by whether the prompt shows the
-official description of the class, for the 167 of 250 targets whose names can
-be read from the released logs. Exact: names matched under the library's
+*Table A8. Names from codes in OKVED 2, split by whether the prompt shows the official description of the class. Exact: names matched under the library's
 reading. Unread: answers that start with a blank line or omit the field's
 name, which the library does not score. First line: exact names when the
 first line of every answer is read. Close: first lines whose similarity to
@@ -907,8 +903,7 @@ identical counts.
 fixed before the first OKVED 2 feature run, but in a report. The check that
 an answer has the shape of a row was changed from counting delimiters to
 parsing CSV after quoted fields broke the count; this moved one cell from
-inconclusive to negative (retail chains, YandexGPT instruct). The split of
-OKVED 2 by description was made on December 22, 2026, after all runs.
+inconclusive to negative (retail chains, YandexGPT instruct). The split of OKVED 2 by description, the count of close names, and the count of far names with a new word were made on December 22–23, 2026, after all runs reported here.
 
 **Written after seeing data.** Amendment 7 (rules R1–R5) followed one scored
 run on the Russian files; its witness columns for the city reference were
@@ -951,18 +946,17 @@ over the whole file it is 9.4%, the figure that R5 uses.*
 | Titanic | Kaggle; shipped with `tabmemcheck` | competition data, redistributed by the library | full |
 | City reference | HFLabs (GitHub) | CC BY-SA 4.0 | full |
 | Federal domains | Infoculture (GitHub) | CC BY-SA 3.0 | full |
-| Moscow land plots, retail sites (2013) | data.mos.ru, via the Infoculture mirror | CC BY 4.0 (portal)‡ | full |
-| Moscow metro, streets (2022) | data.mos.ru | CC BY 4.0 (portal)‡ | full |
-| ICD-10 (Russian ed.) | St Petersburg open-data portal | official document (Civil Code of the RF, art. 1259(6)); WHO classifications under CC BY-ND 3.0 IGO‡ | full |
-| OKVED 2, OKSM, OKPDTR | St Petersburg open-data portal | official documents (art. 1259(6))‡ | full |
-| Vacancies 2026 | Rabota Rossii open data | federal open data‡ | full |
+| Moscow land plots, retail sites (2013) | data.mos.ru, via the Infoculture mirror | CC BY 4.0; reproduction allowed with a link to the portal‡ | full |
+| Moscow metro, streets (2022) | data.mos.ru | CC BY 4.0; reproduction allowed with a link to the portal‡ | full |
+| ICD-10 (Russian ed.) | St Petersburg open-data portal | city terms for open data: free reuse with a link to the source‡; WHO classifications under CC BY-ND 3.0 IGO | full |
+| OKVED 2, OKSM, OKPDTR | St Petersburg open-data portal | city terms for open data: free reuse with a link to the source‡ | full |
+| Vacancies 2026 | Rabota Rossii open data | federal open data, attribution required‡ | full |
 | Cardio, Telecom churn | mlcourse.ai (GitHub) and Kaggle | CC BY-NC-SA 4.0 | full, same license |
 | Retail chains | Kaggle | no license stated | rows replaced by hashes |
 | Alice sessions | Kaggle InClass competition | competition rules‡ | rows replaced by hashes |
 
 *Table C4. Sources and licenses, checked on December 21, 2026, except the
-entries marked ‡, which rest on the publisher's footer or on the legal status
-of the document and are still to be confirmed at the source.*
+entries marked ‡, whose terms are still to be re-read on the publisher's page before submission.*
 
 ## Appendix D. Training data and exposure
 
