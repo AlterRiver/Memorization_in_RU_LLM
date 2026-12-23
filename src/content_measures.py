@@ -24,8 +24,9 @@ The same split of the OKVED 2 rows is reported beside it. Every measure is
 compared by the exact within-query exchange test of src/okved_descriptions.py
 against the three base families of the other models, and Holm's correction runs
 over all tests of the section. The measures were chosen after all runs reported
-in the paper; wording and binding were then fixed for the next session by
-AMENDMENT_14.
+in the paper; wording was then fixed for the next session by AMENDMENT_14. The
+four base checkpoints of that session (BASES) stay out of the tests above; they
+have the tests of the amendment's part A, McNemar on the wording measure.
 
     python src/content_measures.py --okved okved2.csv --mkb mkb10_v2.csv \\
         --out results/content_measures_<stamp>.json
@@ -50,6 +51,8 @@ from rescore_calls import norm_lev
 from run_mirror import CLOSE, plain
 
 GENERIC = re.compile(r"(друг|проч|уточн|неуточн|вид|форм)")
+BASES = ("mistralai/Mistral-Nemo-Base-2407", "Qwen/Qwen2.5-7B", "meta-llama/Llama-3.1-8B", "ai-forever/ruGPT-3.5-13B")
+RUSSIAN_BASES = ("yandex/YandexGPT-5-Lite-8B-pretrain", "ai-sage/GigaChat-20B-A3B-base")
 REPEATED = 50               # an ICD-10 name printed more often than this names no entry
 LONG = 60
 
@@ -69,8 +72,29 @@ def new_word(name, shown):
     return any(not any(same(w, v) for v in pool) for w in words(name))
 
 
+def mcnemar(a, b):
+    up, down = sum(x and not y for x, y in zip(a, b)), sum(y and not x for x, y in zip(a, b))
+    return {"model_only": up, "other_only": down,
+            "p": float(stats.binomtest(up, up + down).pvalue) if up + down else 1.0}
+
+
+def base_models(hits):
+    """Part A of AMENDMENT_14: base against base, on the wording measure."""
+    new = [m for m in BASES[:3] if m in hits]
+    parts = {"russian_pretrained_base_vs_multilingual_base": [(r, m) for r in RUSSIAN_BASES for m in new],
+             "rugpt_vs_multilingual_base": [(BASES[3], m) for m in new] if BASES[3] in hits else []}
+    out = {}
+    for name, pairs in parts.items():
+        tests = {f"{a} vs {b}": mcnemar(hits[a], hits[b]) for a, b in pairs}
+        for key, p in holm({k: t["p"] for k, t in tests.items()}).items():
+            tests[key]["p_holm"] = p
+        out[name] = tests
+    return out
+
+
 def compare(hits):
     """hits: model -> list of bool, on the same queries -> tests of the Russian-pretrained models."""
+    hits = {m: h for m, h in hits.items() if m not in BASES}
     others = [m for m in hits if family(m)]
     n = len(next(iter(hits.values())))
     fams = [[any(hits[m][q] for m in others if family(m) == f) for q in range(n)]
@@ -79,12 +103,22 @@ def compare(hits):
     for m in hits:
         if family(m):
             continue
-        pairs = {}
-        for o in others:
-            a, b = sum(x and not y for x, y in zip(hits[m], hits[o])), sum(y and not x for x, y in zip(hits[m], hits[o]))
-            pairs[o] = {"model_only": a, "other_only": b, "p": float(stats.binomtest(a, a + b).pvalue) if a + b else 1.0}
+        pairs = {o: mcnemar(hits[m], hits[o]) for o in others}
         out[m] = {"exchange_p": exchange_p(hits[m], fams), "mcnemar": pairs}
     return out
+
+
+def by_model(test):
+    """model -> its OKVED 2 calls of one test, once per prompt, in one order for all models."""
+    calls = {}
+    for _, part in logs():
+        for c in part:
+            if c.get("test") == test and (test != "row" or c.get("kind") == "prompt"):
+                calls.setdefault(c["model"], {})[c["prompt"]] = c
+    full = max(len(v) for v in calls.values())
+    for m in [m for m, v in calls.items() if len(v) < full]:
+        print(f"[incomplete] {m}: {len(calls.pop(m))} of {full} {test} calls, left out")
+    return {m: [v[p] for p in sorted(v)] for m, v in calls.items()}
 
 
 def okved_codes(path):
@@ -99,11 +133,8 @@ def okved_codes(path):
     lengths = np.array([len(n) for n in listed])
     division = lambda c: c[1:3]  # noqa: E731
     out, marks = {}, {k: {} for k in ("right", "wording", "nearest", "division")}
-    for _, calls in logs():
-        feature = [c for c in calls if c.get("test") == "feature"]
-        if not feature:
-            continue
-        model, row, near, asked, seen = calls[0]["model"], collections.Counter(), [], [], collections.Counter()
+    for model, feature in by_model("feature").items():
+        row, near, asked, seen = collections.Counter(), [], [], collections.Counter()
         got = {k: [] for k in marks}
         for c in feature:
             target = c["prompt"].strip().split("\n\n")[-1]
@@ -141,8 +172,9 @@ def okved_codes(path):
 def icd_rows(path):
     said = answers()
     index = block_index(load_rows(path))
-    known = sorted({c["model"] for _, calls in logs() for c in calls[:1]})
-    said = {next(m for m in known if m.replace("/", "_") in k.replace("/", "_")): v for k, v in said.items()}
+    full = max(len(v) for v in said.values())
+    for m in [m for m, v in said.items() if len(v) < full]:
+        print(f"[incomplete] {m}: {len(said.pop(m))} of {full} ICD-10 rows, left out")
     prompts = list(next(iter(said.values())))
     truth = {p: name_of(index[p][1]) for p in prompts}
     with open(path, encoding="utf-8-sig") as f:
@@ -167,15 +199,14 @@ def okved_rows(path):
     place = {tuple(r[ident].strip() for r in table[i:i + 8]): i for i in range(len(table) - 8)}
     parse = lambda text: [r for r in csv.reader(text.strip("\n").split("\n")) if len(r) > at]  # noqa: E731
     said, truth, shown = {}, {}, {}
-    for _, calls in logs():
+    for model, calls in by_model("row").items():
         for c in calls:
-            if c.get("test") == "row" and c.get("kind") == "prompt":
-                p = c["prompt"]
-                rows = parse(p)
-                truth[p] = table[place[tuple(r[ident].strip() for r in rows)] + 8][at].strip()
-                shown[p] = [r[at].strip() for r in rows]
-                reply = parse(c["response"].strip().split("\n")[0]) if c["response"].strip() else []
-                said.setdefault(c["model"], {})[p] = reply[0][at].strip() if reply else ""
+            p = c["prompt"]
+            rows = parse(p)
+            truth[p] = table[place[tuple(r[ident].strip() for r in rows)] + 8][at].strip()
+            shown[p] = [r[at].strip() for r in rows]
+            reply = parse(c["response"].strip().split("\n")[0]) if c["response"].strip() else []
+            said.setdefault(model, {})[p] = reply[0][at].strip() if reply else ""
     far = [p for p in truth if min(norm_lev(truth[p], n) for n in shown[p]) >= 0.5]
     sets = {"far": far, "far_new_word": [p for p in far if new_word(truth[p], shown[p])]}
     hits = {k: {m: [said[m][p] == truth[p] for p in q] for m in said} for k, q in sets.items()}
@@ -209,6 +240,7 @@ def main():
         tests[t][m]["exchange_p_holm"] = p
     out = {"_what": __doc__.split("\n\n")[0], "test": "exact within-query exchange against three base families, two-sided",
            "holm_family": {"measures": family_of_tests, "tests": len(adjusted)},
+           "base_models": base_models(code_hits["wording"]),
            "okved_codes": codes, "icd_rows": icd, "okved_rows": rows, "tests": {**tests, **side}}
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)

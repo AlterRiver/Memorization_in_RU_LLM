@@ -19,10 +19,11 @@ names are reported beside them. The country control must reach FLOOR in a
 language, or the model is inconclusive there.
 
 G is a model's rate in Russian minus its rate in English, on the same 500
-codes. A family's value is the mean over its checkpoints. The leading
-comparison sets the two families of section 5.3 (YandexGPT, GigaChat) against
-the three multilingual ones; ruGPT-3.5 is added in a second one, if it passes
-the control. The criterion is separation: every Russian-pretrained family
+codes, less those that repeat another code's names in both languages. A
+family's value is the mean over its checkpoints, all of which must be complete
+and pass the control. The leading comparison sets the two families of section
+5.3 (YandexGPT, GigaChat) against the three multilingual ones; ruGPT-3.5 is
+added in a second one, if it passes the control. The criterion is separation: every Russian-pretrained family
 above every multilingual one. The exact one-sided permutation p-value beside
 it cannot fall below 1/10 with five families and 1/20 with six. The interval
 resamples codes and holds the models fixed. The three adaptations stay out;
@@ -34,6 +35,7 @@ Holm's correction within a language and measure.
 """
 import argparse
 import glob
+import hashlib
 import itertools
 import json
 import os
@@ -65,14 +67,44 @@ FLOOR = 0.8
 MEASURES = ("wording", "binding")
 BRANCH = {"icd10": lambda c: c[:2], "industry": lambda c: c[:2]}
 DRAWS = 10000
+# other current names of the control countries, so that the control tests knowledge and not the form of a name
+ALSO = {"US": ("United States of America", "USA", "U.S.", "Соединенные Штаты Америки", "США"),
+        "GB": ("Great Britain", "UK", "Соединенное Королевство"), "ZA": ("ЮАР", "Южная Африка"),
+        "KR": ("Republic of Korea", "Korea, Republic of", "Korea", "Южная Корея", "Корея", "Корея, Республика"),
+        "TR": ("Turkey",), "CZ": ("Czech Republic", "Чешская Республика"), "RU": ("Russian Federation", "Российская Федерация"),
+        "SK": ("Slovak Republic", "Словацкая Республика"), "CN": ("КНР", "Китайская Народная Республика"),
+        "NL": ("Holland", "Голландия"), "LV": ("Латвийская Республика",), "LT": ("Литовская Республика",),
+        "DE": ("ФРГ",)}
 
 
-def answers(folder):
+def names_country(code, answer, truth):
+    """The country is named: closely, in full form ("Republic of Austria"), or by another current name."""
+    said = f" {plain(answer)} "
+    return (score(answer, truth) >= CLOSE or f" {plain(truth)} " in said
+            or any(said.strip() == plain(n) for n in ALSO.get(code, ())))
+
+
+def distinct(items):
+    """Codes of one system, less those that repeat the names of a shorter code in both languages (11 and 11.0)."""
+    seen, keep = set(), set()
+    for i in sorted(items, key=lambda i: (len(i["code"]), i["code"])):
+        if (i["ru"], i["en"]) not in seen:
+            seen.add((i["ru"], i["en"]))
+            keep.add(i["code"])
+    return [i["code"] for i in items if i["code"] in keep]
+
+
+def answers(folder, items_sha):
     """model -> (system, language, code) -> answer; the last answer to a query counts."""
     said = {}
     for path in sorted(glob.glob(os.path.join(folder, "calls_mirror_*.jsonl"))):
         for line in open(path, encoding="utf-8"):
-            c = json.loads(line)
+            try:
+                c = json.loads(line)
+            except json.JSONDecodeError:    # the last line of a killed session
+                continue
+            if c["items_sha256"] != items_sha:
+                continue
             said.setdefault(c["model"], {})[c["system"], c["language"], c["code"]] = c["answer"]
     return said
 
@@ -122,15 +154,24 @@ def permutation(values, russian):
             "separated": bool(min(values[n] for n in russian) > max(v for n, v in values.items() if n not in russian))}
 
 
-def compare(rate, members, russian, n_codes):
-    """Russian, English and their difference G for one measure and one set of families."""
-    others = [f for f in members if f not in russian and f != THIRD]
+def compare(rate, russian, n_codes):
+    """Russian, English and their difference G for one measure and one set of families.
+
+    rate holds the checkpoints that are complete and passed the control in a
+    language. A comparison is made only if it holds every checkpoint."""
+    others = [f for f in FAMILIES if f not in russian and f != THIRD]
     rng = np.random.default_rng(42)
     draws = rng.integers(0, n_codes, (DRAWS, n_codes))
     out = {}
     for key, f in (("ru", lambda m: rate[m, "ru"]), ("en", lambda m: rate[m, "en"]),
                    ("gap", lambda m: rate[m, "ru"] - rate[m, "en"])):
-        per = {n: np.mean([f(m) for m in members[n]], axis=0) for n in list(russian) + others}
+        needed = [(m, l) for n in list(russian) + others for m in FAMILIES[n]
+                  for l in (("ru", "en") if key == "gap" else (key,))]
+        missing = [f"{m} ({l})" for m, l in needed if (m, l) not in rate]
+        if missing:
+            out[key] = {"missing": missing}
+            continue
+        per = {n: np.mean([f(m) for m in FAMILIES[n]], axis=0) for n in list(russian) + others}
         contrast = np.mean([per[n] for n in russian], axis=0) - np.mean([per[n] for n in others], axis=0)
         low, high = np.percentile(contrast[draws].mean(axis=1), [2.5, 97.5])
         out[key] = {"values": {n: float(v.mean()) for n, v in per.items()},
@@ -142,9 +183,13 @@ def compare(rate, members, russian, n_codes):
 
 def reading(c):
     """The table of AMENDMENT_14, part B; every outcome falls in exactly one row."""
-    better_in_english = c["en"]["ci95_over_codes"][0] > 0
+    if "missing" in c["ru"]:
+        return "none: the Russian side is incomplete or inconclusive"
     if not c["ru"]["separated"]:
         return "no separation in Russian: the contrast of section 5.3 does not carry over to bare codes"
+    if "missing" in c["gap"]:
+        return "separated in Russian; the English side is incomplete or inconclusive"
+    better_in_english = c["en"]["ci95_over_codes"][0] > 0
     if c["gap"]["separated"]:
         return ("both: better recall in general, and more so in Russian" if better_in_english
                 else "specific to Russian: depends on the language of the training text")
@@ -167,18 +212,19 @@ def main():
             index = names[system, l] = {}
             for code, name in listed["names"][system][l].items():
                 index.setdefault(plain(name), set()).add(code)
-    codes = [(s, i["code"]) for s in SYSTEMS for i in items[s]]
+    codes = [(s, c) for s in SYSTEMS for c in distinct(items[s])]
     truth = {(s, l, i["code"]): i[l] for s in items for i in items[s] for l in LANGUAGES}
     assert all(c in names[s, l][plain(truth[s, l, c])] for s, c in codes for l in LANGUAGES), "names and items differ"
     shown = {(s, l, i["code"]): {plain(line.split(":", 1)[1]) for line in p.split("\n")[1:-1]}
              for s, l, i, p in prompts(data)}
-    said = answers(args.calls)
+    said = answers(args.calls, hashlib.sha256(open(ITEMS, "rb").read()).hexdigest())
 
     got_right, table = {}, {}
     for model, got in said.items():
-        row = {"complete": all(k in got for k in truth)}
+        row = {}
         for l in LANGUAGES:
-            control = [score(got[k], t) >= CLOSE for k, t in truth.items() if k[0] == "country" and k[1] == l and k in got]
+            control = [names_country(k[2], got[k], t) for k, t in truth.items()
+                       if k[0] == "country" and k[1] == l and k in got]
             asked = [c for c in codes if (c[0], l, c[1]) in got]
             sim = np.array([score(got[s, l, c], truth[s, l, c]) for s, c in asked])
             judged = {}
@@ -195,23 +241,24 @@ def main():
                       "by_system": {s: {k: int(sum(v for v, a in zip(marks[:, j], asked) if a[0] == s))
                                         for j, k in enumerate(("wording", "binding", "branch"))} for s in SYSTEMS},
                       "country_control": [int(sum(control)), len(control)],
+                      "complete": all(k in got for k in truth if k[1] == l),
                       "valid": bool(control and np.mean(control) >= FLOOR)}
         table[model] = row
 
-    ready = [m for m, r in table.items() if r["complete"] and r["ru"]["valid"] and r["en"]["valid"]]
+    ready = {(m, l) for m, r in table.items() for l in LANGUAGES if r[l]["complete"] and r[l]["valid"]}
     out = {"_what": __doc__.split("\n\n")[0], "names_sha256": listed["sha256"], "models": table,
-           "inconclusive": sorted(set(table) - set(ready)), "families": {}, "adaptations": {}}
-    members = {f: [m for m in ms if m in ready] for f, ms in FAMILIES.items()}
+           "distinct_codes": len(codes),
+           "not_usable": sorted(f"{m} ({l})" for m in {m for ms in FAMILIES.values() for m in ms} | set(ADAPTED)
+                                for l in LANGUAGES if (m, l) not in ready),
+           "families": {}, "adaptations": {}}
     for measure in MEASURES:
-        rate = {(m, l): got_right[measure, m, l].astype(float) for m in ready for l in LANGUAGES}
-        if all(ms for f, ms in members.items() if f != THIRD):
-            out["families"][measure] = {"leading": compare(rate, members, RUSSIAN, len(codes))}
-            if members[THIRD]:
-                out["families"][measure]["with_rugpt"] = compare(rate, members, RUSSIAN + (THIRD,), len(codes))
+        rate = {(m, l): got_right[measure, m, l].astype(float) for m, l in ready}
+        out["families"][measure] = {"leading": compare(rate, RUSSIAN, len(codes)),
+                                    "with_rugpt": compare(rate, RUSSIAN + (THIRD,), len(codes))}
         out["adaptations"][measure] = {}
         for l in LANGUAGES:
             pairs = {m: mcnemar(got_right[measure, m, l], got_right[measure, p, l]) for m, p in ADAPTED.items()
-                     if table.get(m, {}).get("complete") and table.get(p, {}).get("complete")}
+                     if (m, l) in ready and (p, l) in ready}
             adjusted = holm({m: v[2] for m, v in pairs.items()})
             out["adaptations"][measure][l] = {m: {"only_adapted": v[0], "only_parent": v[1], "p": v[2],
                                                   "p_holm": adjusted[m]} for m, v in pairs.items()}
@@ -220,7 +267,7 @@ def main():
     for m, r in sorted(table.items()):
         print(f"{m:52s}" + "".join(f" {l}: " + " ".join(f"{k} {r[l][k]}" for k in ("wording", "binding", "branch", "exact"))
                                    + f" of {r[l]['n']} control {r[l]['country_control']}" for l in LANGUAGES))
-    print(json.dumps(out["families"], indent=1), json.dumps(out["adaptations"], indent=1), out["inconclusive"])
+    print(json.dumps(out["families"], indent=1), json.dumps(out["adaptations"], indent=1), "not usable:", out["not_usable"])
 
 
 if __name__ == "__main__":
