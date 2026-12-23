@@ -180,11 +180,23 @@ def drop_closed_models(session):
             print("[access] no HF_TOKEN", flush=True)
     from huggingface_hub import hf_hub_download
     for model in gated:
-        try:
-            hf_hub_download(model, "config.json", revision=lock[model]["revision"],
-                            token=os.environ.get("HF_TOKEN"))
-            print(f"[access] {model}: open to this account", flush=True)
-        except Exception as e:  # noqa: BLE001 — whatever the reason, it cannot be run
+        refusal = None
+        for wait in (5, 20, 60, 0):
+            try:
+                hf_hub_download(model, "config.json", revision=lock[model]["revision"],
+                                token=os.environ.get("HF_TOKEN"))
+                print(f"[access] {model}: open to this account", flush=True)
+                break
+            except Exception as e:  # noqa: BLE001 — told apart by the status code
+                if getattr(getattr(e, "response", None), "status_code", None) in (401, 403):
+                    refusal = e
+                    break
+                print(f"[access] {model}: {type(e).__name__}: {str(e)[:200]}", flush=True)
+                time.sleep(wait)
+        else:       # no answer is not a refusal: the runs stay
+            print(f"[access] {model}: not verified, its runs are kept", flush=True)
+        if refusal is not None:
+            e = refusal
             session["runs"] = [run for run in session["runs"] if run["model"] != model]
             print("!" * 78 + f"\n[access] {model} CANNOT BE DOWNLOADED ({type(e).__name__}). Its runs are "
                   f"left out.\n[access] Accept the licence at https://huggingface.co/{model} with the "
@@ -357,12 +369,13 @@ def _drop_broken_model(log_path, model, pending):
     text = open(log_path, encoding="utf-8", errors="replace").read()
     if MALFORMED_MARKER not in text:
         return pending
-    skipped = [entry for entry in pending if entry[1]["model"] == model]
+    # a runner of its own (src/run_mirror.py) has a control of its own
+    skipped = [entry for entry in pending if entry[1]["model"] == model and not entry[1].get("script")]
     for index, one in skipped:
         print(f"[skip] run {index} ({model}, {one.get('extra', '')[:60]}...): "
               f"this model's iris anchor came back malformed in {os.path.basename(log_path)}",
               flush=True)
-    return [entry for entry in pending if entry[1]["model"] != model]
+    return [entry for entry in pending if entry not in skipped]
 
 
 def run(session):
