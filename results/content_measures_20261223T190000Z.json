@@ -12,6 +12,10 @@
   ],
   "tests": 24
  },
+ "base_models": {
+  "russian_pretrained_base_vs_multilingual_base": {},
+  "rugpt_vs_multilingual_base": {}
+ },
  "okved_codes": {
   "official_names": 2702,
   "models": {
@@ -509,7 +513,7 @@
     "exchange_p_holm": 4.0850438695789017e-19
    },
    "yandex/YandexGPT-5-Lite-8B-instruct": {
-    "exchange_p": 2.890479497818877e-32,
+    "exchange_p": 2.890479497818876e-32,
     "mcnemar": {
      "Qwen/Qwen2.5-7B-Instruct": {
       "model_only": 83,
@@ -545,7 +549,7 @@
     "exchange_p_holm": 6.6481028449834155e-31
    },
    "yandex/YandexGPT-5-Lite-8B-pretrain": {
-    "exchange_p": 7.374413525380796e-37,
+    "exchange_p": 7.374413525380797e-37,
     "mcnemar": {
      "Qwen/Qwen2.5-7B-Instruct": {
       "model_only": 96,
@@ -578,7 +582,7 @@
       "p": 9.904811308210189e-25
      }
     },
-    "exchange_p_holm": 1.769859246091391e-35
+    "exchange_p_holm": 1.7698592460913913e-35
    }
   },
   "okved_nearest": {
@@ -801,7 +805,7 @@
     "exchange_p_holm": 1.4945412750705317e-24
    },
    "yandex/YandexGPT-5-Lite-8B-instruct": {
-    "exchange_p": 5.161029969384099e-16,
+    "exchange_p": 5.161029969384098e-16,
     "mcnemar": {
      "Qwen/Qwen2.5-7B-Instruct": {
       "model_only": 54,
@@ -834,10 +838,10 @@
       "p": 2.295386103412511e-14
      }
     },
-    "exchange_p_holm": 9.289853944891378e-15
+    "exchange_p_holm": 9.289853944891376e-15
    },
    "yandex/YandexGPT-5-Lite-8B-pretrain": {
-    "exchange_p": 5.61780123192425e-14,
+    "exchange_p": 5.617801231924251e-14,
     "mcnemar": {
      "Qwen/Qwen2.5-7B-Instruct": {
       "model_only": 57,
