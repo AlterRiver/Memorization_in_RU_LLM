@@ -604,8 +604,8 @@ For an audit of a table that may be ordered, we recommend five steps:
 ## 7 What was confirmatory
 
 Hypotheses H1, H1b, and H2 are confirmatory and were preregistered on July 17,
-2026; that date and those of Amendments 1–9 are attested by us, and no third
-party recorded them (Appendix C.2). H2e was added after H2's first results and
+2026; that date and those of Amendments 1–9 come from our own Git history, and
+no third party recorded them (Appendix C.2). H2e was added after H2's first results and
 before any run on its files. It is confirmed by its rule, but its strong form,
 positive for a Russian-centric model and negative for every multilingual one,
 is not established, and the predicted rise of the rate with exposure is not
@@ -1015,8 +1015,16 @@ call of both, but the result file of one run was overwritten. Its counts
 were rebuilt from that run's console log and checked against an independent
 rescoring of the call log; the script is in the repository.
 
-**Dates.** The dates of the preregistration and of Amendments 1–9 are attested by us: these files entered the present repository in one
-commit on December 13, 2026. Amendment 10 was committed on December 18 at
+**Dates.** The preregistration and Amendments 1–9 entered the present
+repository in one commit on December 13, 2026. Their earlier history is in a
+repository kept on the first author's computer. There the preregistration was
+committed on July 17, 2026, at 11:52 (UTC+3), two weeks before the first query
+to any model on July 31, and the copy of the file kept there is identical to
+the released one (SHA-256 `9150c644…a325`). Commits that name the dataset
+freeze and the later changes of protocol run from August 1 to September 18, and
+the last of them, Amendment 9, precedes the first run on its files by two days.
+Git takes these times from the committing computer, so they are our own
+evidence and not a third party's. Amendment 10 was committed on December 18 at
 14:51 UTC, and the first valid GigaChat run started at 15:38 UTC. On December
 19 the commit messages were rewritten; file contents and commit dates were
 kept, except that the last commit was split into four.
