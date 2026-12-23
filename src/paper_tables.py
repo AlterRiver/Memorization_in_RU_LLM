@@ -313,7 +313,7 @@ def build(figures=True):
     effects = format_effects()
     numbers["bordt_formats"] = effects
     table = ["| formats averaged | memorized | novel | difference [95% CI] | p |", "|---|---|---|---|---|"]
-    for name, _ in FORMATS:
+    for name in ("perturbed", "task", "perturbed + task", "statistical", "all three"):
         e = effects[name]
         table.append(f"| {name} | {e['memorized']:+.1f} | {e['novel']:+.1f} | {e['difference']:+.1f} "
                      f"[{e['ci95'][0]:+.1f}, {e['ci95'][1]:+.1f}] | {e['p_permutation']:.2g} |")
@@ -488,24 +488,24 @@ def build(figures=True):
                 pairs[f"{LABEL[SEQ_LABEL[pr['a']]]} vs {LABEL[SEQ_LABEL[pr['b']]]}"] = {
                     k: pr[k] for k in ("n", "a_total", "b_total", "a_only", "b_only", "p")}
     # against the other models: the exact exchange test and McNemar per pair for
-    # the far bin (src/far_bin_words.py), Fisher per pair for names from codes
+    # the far bin (src/far_bin_words.py), and the measures on the content
+    # (src/content_measures.py)
     far_file = load(latest("far_bin_words_*.json"))
     tests, words = far_file["models"], far_file["words"]
     assert words["agrees_with_stored_scoring"]
-    for model, hits in words["hits_new_word"].items():
-        text[LABEL[model]]["far_new_word"] = hits
-        if model in words["new_word_tests"]:
-            text[LABEL[model]]["far_new_word_exchange_p"] = words["new_word_tests"][model]["exchange_p"]
+    content = load(latest("content_measures_*.json"))
+    for model, hits in content["icd_rows"]["models"].items():
+        if LABEL.get(model) not in text:
+            continue
+        assert hits["far"] == text[LABEL[model]]["far_bin"]
+        text[LABEL[model]]["far_new_word"] = hits["far_new_word"]
     against_others = {}
     for model, t in tests.items():
         va = text[LABEL[model]]
         assert va["far_bin"] == t["hits"]
         va["far_exchange_p"] = t["exchange_p"]
         against_others[LABEL[model]] = {
-            "far_mcnemar": {LABEL[o]: v for o, v in t["mcnemar"].items()},
-            "okved_fisher": {o: stats.fisher_exact([[va["okved_names"], va["okved_n"] - va["okved_names"]],
-                                                    [vb["okved_names"], vb["okved_n"] - vb["okved_names"]]])[1]
-                             for o, vb in text.items() if vb["group"] != "scratch"}}
+            "far_mcnemar": {LABEL[o]: v for o, v in t["mcnemar"].items()}}
     # AMENDMENT_10 §4: both criteria, per GigaChat member
     replication = {label: {"okved_criterion": bool((v["okved_names"] or 0) >= 14 and v["okved_p_vs_baseline"] < 0.05),
                            "far_bin_criterion": bool(v["far_bin"] >= 4 and v["far_p_vs_pooled_others"] < 0.05)}
@@ -515,9 +515,11 @@ def build(figures=True):
     for model, row in split["models"].items():
         text[LABEL[model]]["okved_no_description"] = row["no_description"]
         text[LABEL[model]]["okved_description"] = row["description"]
+        text[LABEL[model]]["okved_codes"] = content["okved_codes"]["models"][model]
     numbers["classifier_text"] = {"models": text, "pooled_others_far": f"{pooled_k}/{pooled_n}",
                                   "okved_split": {**split["summary"], "others_pooled": split["others_pooled"]},
-                                  "far_new_word_n": words["new_word"],
+                                  "far_new_word_n": content["icd_rows"]["queries"]["far_new_word"],
+                                  "content_tests": content["tests"], "okved_rows": content["okved_rows"],
                                   "far_bin_pairs": pairs, "against_others": against_others,
                                   "amendment_10_criteria": replication,
                                   "okved_baseline": OKVED_BASELINE,
@@ -525,15 +527,17 @@ def build(figures=True):
     n_no = {v["okved_no_description"]["n"] for v in text.values()}
     assert len(n_no) == 1
     n_no = n_no.pop()
-    table = [f"| model | ICD-10 far names (of 121) | with a new word (of {words['new_word']}) | OKVED 2 names (of 250) | "
-             f"no description: exact (of {n_no}) | no description: close (of {n_no}) |", "|---|---|---|---|---|---|"]
+    table = [f"| model | ICD-10 far names (of 121) | with a new word (of {content['icd_rows']['queries']['far_new_word']}) | "
+             f"OKVED 2 names from codes (of 250) | no description: right name (of {n_no}) | "
+             f"no description: official wording, any class (of {n_no}) | no description: right division (of {n_no}) |",
+             "|---|---|---|---|---|---|---|"]
     for label in sorted(text, key=lambda k: ("scratch", "control", "adapted").index(text[k]["group"])):
         v = text[label]
         bold = "**" if v["group"] == "scratch" else ""
-        bare = v["okved_no_description"]
+        bare = v["okved_codes"]
         inc = " (inc.)" if v["okved_verdict"] == "inconclusive" else ""
         table.append(f"| {label} | {bold}{v['far_bin']}{bold} | {bold}{v['far_new_word']}{bold} | {bold}{v['okved_names']}{bold}{inc} | "
-                     f"{bold}{bare['exact']}{bold}{inc} | {bold}{bare['near']['0.6']}{bold} |")
+                     f"{bold}{bare['right']}{bold} | {bold}{bare['wording']}{bold} | {bold}{bare['division']}{bold} |")
     write_table("classifier_text", table)
 
     json.dump(numbers, open(os.path.join(OUT, "numbers.json"), "w", encoding="utf-8"),

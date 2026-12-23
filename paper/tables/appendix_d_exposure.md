@@ -10,7 +10,7 @@
 | Moscow land plots | single-source | 0 | 0 | — | — |
 | Moscow retail sites | single-source | 0 | 0 | — | — |
 | Retail chains | single-source | 0 | 0 | — | — |
-| Vacancies 2026 (control) | fresh control | 0 | 0 | — | — |
+| Vacancies 2026 (control) | post-cutoff control | 0 | 0 | — | — |
 | ICD-10 (Russian ed.) | high-exposure | 8 | 1 | — | 257,778 |
 | OKVED 2 industries | high-exposure | 21 | 73 | — | 19,205 |
 | OKSM countries | high-exposure | 1,124 | 4,256 | — | 63,535 |

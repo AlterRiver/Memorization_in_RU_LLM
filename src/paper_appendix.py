@@ -358,7 +358,7 @@ def appendix_exposure():
     data = load(os.path.join(ROOT, "data", "exposure_counts.json"))
     table = ["| file | group | fragment 1 | fragment 2 | file name | Wikipedia views, 2025 |",
              "|---|---|---|---|---|---|"]
-    group_name = {"canon": "canon", "ru_pre_cutoff": "single-source", "fresh_control": "fresh control",
+    group_name = {"canon": "canon", "ru_pre_cutoff": "single-source", "fresh_control": "post-cutoff control",
                   "ru_exposure": "high-exposure"}
     shown = 0
     for dataset, label in CANON + RU_OPEN + RU_EXPOSED:
@@ -382,20 +382,38 @@ def appendix_exposure():
 # ------------------------------------------------------------- C the files
 
 def appendix_description():
-    """Names from codes split by whether the prompt shows the description."""
+    """Names from codes split by whether the prompt shows the description, and
+    the tests of every measure of section 5.3."""
+    content = load(latest("content_measures_*.json"))
+    codes = content["okved_codes"]["models"]
     models = load(latest("okved_descriptions_*.json"))["models"]
     n = {k: {m[k]["n"] for m in models.values()} for k in ("no_description", "description")}
     assert all(len(v) == 1 for v in n.values())
     a, b = n["no_description"].pop(), n["description"].pop()
-    table = [f"| model | exact (of {a}) | unread | first line | close, 0.6 | close, 0.7 | close, 0.8 | "
-             f"with description: exact (of {b}) |", "|---|---|---|---|---|---|---|---|"]
+    table = [f"| model | right name, library (of {a}) | unread | right name, first line | official wording | distinct | "
+             f"60+ characters | nearest is right | right division | with description: right name (of {b}) |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     order = {m: i for i, (m, *_) in enumerate(MODELS)}
     for model in sorted(models, key=lambda m: (GROUP[m] != "scratch", order[m])):
         bare, full = models[model]["no_description"], models[model]["description"]
-        close = [f"{bare['near'][c]} ({bare['near_expected_mismatched'][c]:.1f})" for c in ("0.6", "0.7", "0.8")]
-        table.append(f"| {LABEL[model]} | {bare['exact']} | {bare['unread']} | {bare['exact_first_line']} | "
-                     + " | ".join(close) + f" | {full['exact']} |")
+        c = codes[model]
+        assert c["n"] == a and c["right"] == bare["exact_first_line"]
+        table.append(f"| {LABEL[model]} | {bare['exact']} | {bare['unread']} | {c['right']} | {c['wording']} | "
+                     f"{c['wording_distinct']} | {c['wording_long']} | {c['nearest']} | {c['division']} "
+                     f"({c['division_expected']:.1f}) | {full['exact']} |")
     write_table("appendix_a4_description", table)
+    names = {"icd_far": "ICD-10 far names", "icd_far_new_word": "with a new word", "okved_right": "right name",
+             "okved_nearest": "nearest is right", "okved_wording": "official wording", "okved_division": "right division"}
+    russian = [m for m, *_ in MODELS if m in content["tests"]["icd_far"]]
+    table = ["| measure | queries | " + " | ".join(LABEL[m] for m in russian) + " |", "|---|---|" + "---|" * len(russian)]
+    rows = content["icd_rows"]["queries"]
+    for key, name in names.items():
+        t = content["tests"][key]
+        n_q = rows["far"] if key == "icd_far" else rows["far_new_word"] if key == "icd_far_new_word" else a
+        table.append(f"| {name} | {n_q} | " + " | ".join(
+            f"{fmt_p(t[m]['exchange_p'])}; {fmt_p(t[m]['exchange_p_holm'])}; "
+            f"{fmt_p(max(v['p'] for v in t[m]['mcnemar'].values()))}" for m in russian) + " |")
+    write_table("appendix_a4_tests", table)
     return {"no_description": a, "description": b}
 
 

@@ -13,7 +13,7 @@ text = open("paper.md", encoding="utf-8").read()
 text = re.sub(r"<!-- include: (\S+) -->", lambda m: open(m.group(1), encoding="utf-8").read().rstrip(), text)
 open("paper/build/paper_full.md", "w", encoding="utf-8").write(text)
 PY
-pandoc paper/build/paper_full.md --citeproc --standalone --embed-resources \
+pandoc paper/build/paper_full.md --citeproc --standalone --embed-resources --mathml \
   --resource-path=. --css paper/build/style.css --metadata link-citations=true \
   -o paper/build/paper.html
 pandoc paper/build/paper_full.md --citeproc --resource-path=. -o paper/build/paper.docx
