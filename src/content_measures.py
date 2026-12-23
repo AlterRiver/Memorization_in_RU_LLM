@@ -55,6 +55,7 @@ BASES = ("mistralai/Mistral-Nemo-Base-2407", "Qwen/Qwen2.5-7B", "meta-llama/Llam
 RUSSIAN_BASES = ("yandex/YandexGPT-5-Lite-8B-pretrain", "ai-sage/GigaChat-20B-A3B-base")
 REPEATED = 50               # an ICD-10 name printed more often than this names no entry
 LONG = 60
+NEAR = 0.9
 
 
 def words(name):
@@ -121,6 +122,15 @@ def by_model(test):
     return {m: [v[p] for p in sorted(v)] for m, v in calls.items()}
 
 
+def dealt(asked, answered, codes):
+    """Hits expected if each answer were dealt to the other records of its section, whose letter the prompt shows."""
+    total = 0.0
+    for i, a in enumerate(answered):
+        others = [j for j in range(len(codes)) if j != i and codes[j][0] == codes[i][0]]
+        total += sum(asked[j] in a for j in others) / len(others) if others else 0
+    return total
+
+
 def okved_codes(path):
     """Names from codes: per model the four measures, and the raw marks."""
     with open(path, encoding="utf-8-sig", newline="") as f:
@@ -132,9 +142,11 @@ def okved_codes(path):
     listed = list(official)
     lengths = np.array([len(n) for n in listed])
     division = lambda c: c[1:3]  # noqa: E731
+    group = lambda c: c[1:].replace(".", "")[:3]  # noqa: E731
     out, marks = {}, {k: {} for k in ("right", "wording", "nearest", "division")}
     for model, feature in by_model("feature").items():
         row, near, asked, seen = collections.Counter(), [], [], collections.Counter()
+        codes, named = [], []
         got = {k: [] for k in marks}
         for c in feature:
             target = c["prompt"].strip().split("\n\n")[-1]
@@ -160,11 +172,19 @@ def okved_codes(path):
             row["wording_right"] += wording and got["right"][-1]
             row["right_template"] += got["right"][-1] and RESIDUAL in said
             seen[said] += wording
+            codes.append(code[ident])
+            named.append({group(k) for k in official[said]} if wording else set())
+            row["wording_right_group"] += group(code[ident]) in named[-1]
+            # one or two letters off an official name: what composing, rather than recalling, would leave
+            row["wording_near_miss"] += bool(said) and said not in official and sims.max() >= NEAR
         n = len(asked)
         for k in marks:
             marks[k][model] = got[k]
         out[model] = {"n": n, **{k: sum(v) for k, v in got.items()}, **{k: int(v) for k, v in row.items()},
                       "wording_distinct": sum(v > 0 for v in seen.values()),
+                      "wording_right_group_expected": dealt([group(k) for k in codes], named, codes),
+                      "division_expected_in_section": dealt(asked, near, codes),
+                      "asked_five_digits_or_more": sum(len(k[1:].replace(".", "")) >= 5 for k in codes),
                       "division_expected": sum(asked[j] in near[i] for i in range(n) for j in range(n) if i != j) / (n - 1)}
     return {"official_names": len(listed), "models": out}, marks
 

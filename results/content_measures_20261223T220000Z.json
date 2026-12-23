@@ -32,7 +32,12 @@
     "wording_right_division": 1,
     "wording_right": 0,
     "right_template": 0,
+    "wording_right_group": 0,
+    "wording_near_miss": 3,
     "wording_distinct": 3,
+    "wording_right_group_expected": 0.09090909090909091,
+    "division_expected_in_section": 8.856317411402157,
+    "asked_five_digits_or_more": 139,
     "division_expected": 2.0445859872611467
    },
    "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
@@ -48,7 +53,12 @@
     "wording_right_division": 1,
     "wording_right": 0,
     "right_template": 0,
+    "wording_right_group": 0,
+    "wording_near_miss": 2,
     "wording_distinct": 1,
+    "wording_right_group_expected": 0.045454545454545456,
+    "division_expected_in_section": 5.173703133025165,
+    "asked_five_digits_or_more": 139,
     "division_expected": 0.8089171974522293
    },
    "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
@@ -64,7 +74,12 @@
     "wording_right_division": 3,
     "wording_right": 0,
     "right_template": 0,
+    "wording_right_group": 0,
+    "wording_near_miss": 8,
     "wording_distinct": 5,
+    "wording_right_group_expected": 0.4624036979969184,
+    "division_expected_in_section": 9.18728813559322,
+    "asked_five_digits_or_more": 139,
     "division_expected": 2.159235668789809
    },
    "ai-sage/GigaChat-20B-A3B-base": {
@@ -80,7 +95,12 @@
     "wording_right_division": 62,
     "wording_right": 7,
     "right_template": 2,
+    "wording_right_group": 53,
+    "wording_near_miss": 3,
     "wording_distinct": 72,
+    "wording_right_group_expected": 7.325706214689264,
+    "division_expected_in_section": 27.510066769388803,
+    "asked_five_digits_or_more": 139,
     "division_expected": 3.694267515923567
    },
    "ai-sage/GigaChat-20B-A3B-instruct": {
@@ -96,7 +116,12 @@
     "wording_right_division": 52,
     "wording_right": 4,
     "right_template": 0,
+    "wording_right_group": 40,
+    "wording_near_miss": 7,
     "wording_distinct": 58,
+    "wording_right_group_expected": 4.6825372367745235,
+    "division_expected_in_section": 25.434283513097075,
+    "asked_five_digits_or_more": 139,
     "division_expected": 3.611464968152866
    },
    "meta-llama/Llama-3.1-8B-Instruct": {
@@ -112,7 +137,12 @@
     "wording_right_division": 0,
     "wording_right": 0,
     "right_template": 0,
+    "wording_right_group": 0,
+    "wording_near_miss": 1,
     "wording_distinct": 2,
+    "wording_right_group_expected": 0.0,
+    "division_expected_in_section": 9.008397534668719,
+    "asked_five_digits_or_more": 139,
     "division_expected": 3.127388535031847
    },
    "mistralai/Mistral-Nemo-Instruct-2407": {
@@ -128,7 +158,12 @@
     "wording_right_division": 6,
     "wording_right": 0,
     "right_template": 0,
+    "wording_right_group": 3,
+    "wording_near_miss": 17,
     "wording_distinct": 9,
+    "wording_right_group_expected": 0.6172316384180792,
+    "division_expected_in_section": 16.776553672316403,
+    "asked_five_digits_or_more": 139,
     "division_expected": 2.375796178343949
    },
    "t-tech/T-lite-it-1.0": {
@@ -144,7 +179,12 @@
     "wording_right_division": 3,
     "wording_right": 0,
     "right_template": 0,
+    "wording_right_group": 1,
+    "wording_near_miss": 3,
     "wording_distinct": 4,
+    "wording_right_group_expected": 0.790909090909091,
+    "division_expected_in_section": 8.69807395993837,
+    "asked_five_digits_or_more": 139,
     "division_expected": 1.464968152866242
    },
    "yandex/YandexGPT-5-Lite-8B-instruct": {
@@ -160,7 +200,12 @@
     "wording_right_division": 39,
     "wording_right": 3,
     "right_template": 2,
+    "wording_right_group": 20,
+    "wording_near_miss": 4,
     "wording_distinct": 62,
+    "wording_right_group_expected": 6.397406266050332,
+    "division_expected_in_section": 24.363995891114527,
+    "asked_five_digits_or_more": 139,
     "division_expected": 3.3630573248407645
    },
    "yandex/YandexGPT-5-Lite-8B-pretrain": {
@@ -176,7 +221,12 @@
     "wording_right_division": 52,
     "wording_right": 4,
     "right_template": 3,
+    "wording_right_group": 30,
+    "wording_near_miss": 8,
     "wording_distinct": 73,
+    "wording_right_group_expected": 10.472008217770933,
+    "division_expected_in_section": 27.630585516178726,
+    "asked_five_digits_or_more": 139,
     "division_expected": 3.286624203821656
    }
   }

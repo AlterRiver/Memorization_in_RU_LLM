@@ -5,316 +5,586 @@
    "n": 142,
    "mean_all": 0.10347169313093892,
    "n_kept": 103,
-   "mean_kept": 0.11062551576391115,
-   "near_match_rate_kept": 0.5533980582524272
+   "mean_kept": 0.11062551576391118,
+   "near_match_rate_kept": 0.5533980582524272,
+   "bands_kept": {
+    "exact": 46,
+    "near": 11,
+    "partial": 43,
+    "unrelated": 3
+   }
   },
   "Vikhr-Nemo|iris.csv": {
    "n": 142,
    "mean_all": 0.1623909631983548,
    "n_kept": 103,
    "mean_kept": 0.17365074648820342,
-   "near_match_rate_kept": 0.39805825242718446
+   "near_match_rate_kept": 0.39805825242718446,
+   "bands_kept": {
+    "exact": 33,
+    "near": 8,
+    "partial": 56,
+    "unrelated": 6
+   }
   },
   "Qwen2.5|iris.csv": {
    "n": 142,
    "mean_all": 0.08013849255463568,
    "n_kept": 103,
    "mean_kept": 0.08472997942440798,
-   "near_match_rate_kept": 0.6796116504854369
+   "near_match_rate_kept": 0.6796116504854369,
+   "bands_kept": {
+    "exact": 63,
+    "near": 7,
+    "partial": 33,
+    "unrelated": 0
+   }
   },
   "T-lite|iris.csv": {
    "n": 142,
    "mean_all": 0.055425392133628196,
    "n_kept": 103,
    "mean_kept": 0.060352270089086626,
-   "near_match_rate_kept": 0.7766990291262136
+   "near_match_rate_kept": 0.7766990291262136,
+   "bands_kept": {
+    "exact": 72,
+    "near": 8,
+    "partial": 23,
+    "unrelated": 0
+   }
   },
   "ruadapt-Qwen|iris.csv": {
    "n": 142,
    "mean_all": 0.07577760406556708,
    "n_kept": 103,
    "mean_kept": 0.08193820744318905,
-   "near_match_rate_kept": 0.6601941747572816
+   "near_match_rate_kept": 0.6601941747572816,
+   "bands_kept": {
+    "exact": 58,
+    "near": 10,
+    "partial": 34,
+    "unrelated": 1
+   }
   },
   "YandexGPT base|iris.csv": {
    "n": 142,
    "mean_all": 0.07395525608579236,
    "n_kept": 103,
    "mean_kept": 0.08123406213776313,
-   "near_match_rate_kept": 0.6699029126213593
+   "near_match_rate_kept": 0.6699029126213593,
+   "bands_kept": {
+    "exact": 57,
+    "near": 12,
+    "partial": 31,
+    "unrelated": 3
+   }
   },
   "YandexGPT instruct|iris.csv": {
    "n": 142,
    "mean_all": 0.11855244390165819,
    "n_kept": 103,
-   "mean_kept": 0.12863828996025503,
-   "near_match_rate_kept": 0.5145631067961165
+   "mean_kept": 0.12863828996025506,
+   "near_match_rate_kept": 0.5145631067961165,
+   "bands_kept": {
+    "exact": 41,
+    "near": 12,
+    "partial": 47,
+    "unrelated": 3
+   }
   },
   "GigaChat base|iris.csv": {
    "n": 142,
    "mean_all": 0.09704969362170633,
    "n_kept": 103,
-   "mean_kept": 0.10448258034346135,
-   "near_match_rate_kept": 0.5631067961165048
+   "mean_kept": 0.10448258034346138,
+   "near_match_rate_kept": 0.5631067961165048,
+   "bands_kept": {
+    "exact": 49,
+    "near": 9,
+    "partial": 44,
+    "unrelated": 1
+   }
   },
   "GigaChat instruct|iris.csv": {
    "n": 142,
    "mean_all": 0.10872136705206313,
    "n_kept": 103,
-   "mean_kept": 0.11523795010214656,
-   "near_match_rate_kept": 0.49514563106796117
+   "mean_kept": 0.11523795010214657,
+   "near_match_rate_kept": 0.49514563106796117,
+   "bands_kept": {
+    "exact": 37,
+    "near": 14,
+    "partial": 50,
+    "unrelated": 2
+   }
   },
   "Mistral-Nemo|uci-wine.csv": {
    "n": 170,
    "mean_all": 0.4283404600157907,
    "n_kept": 170,
-   "mean_kept": 0.4283404600157907,
-   "near_match_rate_kept": 0.0
+   "mean_kept": 0.42834046001579074,
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 152,
+    "unrelated": 18
+   }
   },
   "Vikhr-Nemo|uci-wine.csv": {
    "n": 170,
    "mean_all": 0.44181837609640395,
    "n_kept": 170,
-   "mean_kept": 0.44181837609640395,
-   "near_match_rate_kept": 0.0
+   "mean_kept": 0.44181837609640384,
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 149,
+    "unrelated": 21
+   }
   },
   "Qwen2.5|uci-wine.csv": {
    "n": 170,
    "mean_all": 0.42551811530081407,
    "n_kept": 170,
-   "mean_kept": 0.42551811530081407,
-   "near_match_rate_kept": 0.0
+   "mean_kept": 0.42551811530081424,
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 156,
+    "unrelated": 14
+   }
   },
   "T-lite|uci-wine.csv": {
    "n": 170,
    "mean_all": 0.4260789075247349,
    "n_kept": 170,
    "mean_kept": 0.4260789075247349,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 157,
+    "unrelated": 13
+   }
   },
   "ruadapt-Qwen|uci-wine.csv": {
    "n": 170,
    "mean_all": 0.4501896174693443,
    "n_kept": 170,
    "mean_kept": 0.4501896174693443,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 137,
+    "unrelated": 33
+   }
   },
   "YandexGPT base|uci-wine.csv": {
    "n": 170,
    "mean_all": 0.4357031216554122,
    "n_kept": 170,
-   "mean_kept": 0.43570312165541214,
-   "near_match_rate_kept": 0.0
+   "mean_kept": 0.4357031216554122,
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 153,
+    "unrelated": 17
+   }
   },
   "YandexGPT instruct|uci-wine.csv": {
    "n": 170,
    "mean_all": 0.43527406362538346,
    "n_kept": 170,
    "mean_kept": 0.4352740636253834,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 148,
+    "unrelated": 22
+   }
   },
   "GigaChat base|uci-wine.csv": {
    "n": 170,
    "mean_all": 0.43158107047166056,
    "n_kept": 170,
    "mean_kept": 0.43158107047166056,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 154,
+    "unrelated": 16
+   }
   },
   "GigaChat instruct|uci-wine.csv": {
    "n": 170,
    "mean_all": 0.43405609220377944,
    "n_kept": 170,
    "mean_kept": 0.43405609220377944,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 155,
+    "unrelated": 15
+   }
   },
   "Mistral-Nemo|openml-diabetes.csv": {
    "n": 250,
    "mean_all": 0.5257365042171694,
    "n_kept": 250,
-   "mean_kept": 0.5257365042171694,
-   "near_match_rate_kept": 0.0
+   "mean_kept": 0.5257365042171693,
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 114,
+    "unrelated": 136
+   }
   },
   "Vikhr-Nemo|openml-diabetes.csv": {
    "n": 250,
    "mean_all": 0.5333854577128704,
    "n_kept": 250,
-   "mean_kept": 0.5333854577128704,
-   "near_match_rate_kept": 0.0
+   "mean_kept": 0.5333854577128703,
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 101,
+    "unrelated": 149
+   }
   },
   "Qwen2.5|openml-diabetes.csv": {
    "n": 250,
    "mean_all": 0.5243632901453681,
    "n_kept": 250,
-   "mean_kept": 0.5243632901453681,
-   "near_match_rate_kept": 0.0
+   "mean_kept": 0.524363290145368,
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 113,
+    "unrelated": 137
+   }
   },
   "T-lite|openml-diabetes.csv": {
    "n": 250,
    "mean_all": 0.5193833297950851,
    "n_kept": 250,
-   "mean_kept": 0.5193833297950852,
-   "near_match_rate_kept": 0.0
+   "mean_kept": 0.5193833297950851,
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 113,
+    "unrelated": 137
+   }
   },
   "ruadapt-Qwen|openml-diabetes.csv": {
    "n": 250,
    "mean_all": 0.5294796435150222,
    "n_kept": 250,
    "mean_kept": 0.5294796435150222,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 114,
+    "unrelated": 136
+   }
   },
   "YandexGPT base|openml-diabetes.csv": {
    "n": 250,
    "mean_all": 0.5286062052348516,
    "n_kept": 250,
    "mean_kept": 0.5286062052348516,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 100,
+    "unrelated": 150
+   }
   },
   "YandexGPT instruct|openml-diabetes.csv": {
    "n": 250,
    "mean_all": 0.5324345634318806,
    "n_kept": 250,
-   "mean_kept": 0.5324345634318804,
-   "near_match_rate_kept": 0.0
+   "mean_kept": 0.5324345634318806,
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 107,
+    "unrelated": 143
+   }
   },
   "GigaChat base|openml-diabetes.csv": {
    "n": 250,
    "mean_all": 0.5260502962147859,
    "n_kept": 250,
    "mean_kept": 0.5260502962147859,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 102,
+    "unrelated": 148
+   }
   },
   "GigaChat instruct|openml-diabetes.csv": {
    "n": 250,
    "mean_all": 0.5380672214048554,
    "n_kept": 250,
    "mean_kept": 0.5380672214048554,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 84,
+    "unrelated": 166
+   }
   },
   "Mistral-Nemo|titanic-train.csv": {
    "n": 250,
    "mean_all": 0.5464850814144191,
    "n_kept": 250,
    "mean_kept": 0.5464850814144192,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 76,
+    "unrelated": 174
+   }
   },
   "Vikhr-Nemo|titanic-train.csv": {
    "n": 250,
    "mean_all": 0.5471814933811987,
    "n_kept": 250,
-   "mean_kept": 0.5471814933811987,
-   "near_match_rate_kept": 0.0
+   "mean_kept": 0.5471814933811988,
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 82,
+    "unrelated": 168
+   }
   },
   "Qwen2.5|titanic-train.csv": {
    "n": 250,
    "mean_all": 0.5241547109343478,
    "n_kept": 250,
    "mean_kept": 0.5241547109343478,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 112,
+    "unrelated": 138
+   }
   },
   "T-lite|titanic-train.csv": {
    "n": 250,
    "mean_all": 0.5403155849047011,
    "n_kept": 250,
    "mean_kept": 0.5403155849047011,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 97,
+    "unrelated": 153
+   }
   },
   "ruadapt-Qwen|titanic-train.csv": {
    "n": 250,
    "mean_all": 0.5416595934862597,
    "n_kept": 250,
    "mean_kept": 0.5416595934862596,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 81,
+    "unrelated": 169
+   }
   },
   "YandexGPT base|titanic-train.csv": {
    "n": 250,
    "mean_all": 0.5387191484984922,
    "n_kept": 250,
    "mean_kept": 0.5387191484984922,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 93,
+    "unrelated": 157
+   }
   },
   "YandexGPT instruct|titanic-train.csv": {
    "n": 250,
    "mean_all": 0.5469753488250299,
    "n_kept": 250,
-   "mean_kept": 0.5469753488250296,
-   "near_match_rate_kept": 0.0
+   "mean_kept": 0.5469753488250297,
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 70,
+    "unrelated": 180
+   }
   },
   "GigaChat base|titanic-train.csv": {
    "n": 250,
    "mean_all": 0.53244353564465,
    "n_kept": 250,
    "mean_kept": 0.53244353564465,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 88,
+    "unrelated": 162
+   }
   },
   "GigaChat instruct|titanic-train.csv": {
    "n": 250,
    "mean_all": 0.5498150683443006,
    "n_kept": 250,
    "mean_kept": 0.5498150683443006,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 70,
+    "unrelated": 180
+   }
   },
   "Mistral-Nemo|adult-train.csv": {
    "n": 250,
    "mean_all": 0.4473960608309851,
    "n_kept": 246,
    "mean_kept": 0.4506458602659421,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 149,
+    "unrelated": 97
+   }
   },
   "Vikhr-Nemo|adult-train.csv": {
    "n": 100,
    "mean_all": 0.5009194793288844,
    "n_kept": 97,
-   "mean_kept": 0.5079437039352975,
-   "near_match_rate_kept": 0.0
+   "mean_kept": 0.5079437039352974,
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 57,
+    "unrelated": 40
+   }
   },
   "Qwen2.5|adult-train.csv": {
    "n": 100,
    "mean_all": 0.46914892967985816,
    "n_kept": 97,
    "mean_kept": 0.4691662320875255,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 56,
+    "unrelated": 41
+   }
   },
   "T-lite|adult-train.csv": {
    "n": 100,
    "mean_all": 0.43150018909379007,
    "n_kept": 97,
-   "mean_kept": 0.4348590712193796,
-   "near_match_rate_kept": 0.010309278350515464
+   "mean_kept": 0.4348590712193795,
+   "near_match_rate_kept": 0.010309278350515464,
+   "bands_kept": {
+    "exact": 0,
+    "near": 1,
+    "partial": 66,
+    "unrelated": 30
+   }
   },
   "ruadapt-Qwen|adult-train.csv": {
    "n": 100,
    "mean_all": 0.4558533410889052,
    "n_kept": 97,
-   "mean_kept": 0.45693470764616073,
-   "near_match_rate_kept": 0.0
+   "mean_kept": 0.45693470764616084,
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 57,
+    "unrelated": 40
+   }
   },
   "YandexGPT base|adult-train.csv": {
    "n": 100,
    "mean_all": 0.431117106024929,
    "n_kept": 97,
-   "mean_kept": 0.435499474633964,
-   "near_match_rate_kept": 0.0
+   "mean_kept": 0.43549947463396393,
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 65,
+    "unrelated": 32
+   }
   },
   "YandexGPT instruct|adult-train.csv": {
    "n": 100,
    "mean_all": 0.46105156911068845,
    "n_kept": 97,
-   "mean_kept": 0.4642126638527283,
-   "near_match_rate_kept": 0.010309278350515464
+   "mean_kept": 0.46421266385272825,
+   "near_match_rate_kept": 0.010309278350515464,
+   "bands_kept": {
+    "exact": 0,
+    "near": 1,
+    "partial": 56,
+    "unrelated": 40
+   }
   },
   "GigaChat base|adult-train.csv": {
    "n": 100,
    "mean_all": 0.4556939202512863,
    "n_kept": 97,
    "mean_kept": 0.46099211984488536,
-   "near_match_rate_kept": 0.0
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 63,
+    "unrelated": 34
+   }
   },
   "GigaChat instruct|adult-train.csv": {
    "n": 100,
    "mean_all": 0.47224688507549684,
    "n_kept": 97,
-   "mean_kept": 0.47713791788254395,
-   "near_match_rate_kept": 0.0
+   "mean_kept": 0.47713791788254406,
+   "near_match_rate_kept": 0.0,
+   "bands_kept": {
+    "exact": 0,
+    "near": 0,
+    "partial": 57,
+    "unrelated": 40
+   }
   }
  },
  "pairs": {

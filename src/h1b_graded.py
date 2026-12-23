@@ -80,6 +80,13 @@ def queries(model_key, dataset, index):
     return found
 
 
+def bands(distances):
+    """AMENDMENT_5 §3: the distance is reported with its distribution, never as a mean alone."""
+    d = np.array(distances)
+    return {"exact": int((d == 0).sum()), "near": int(((d > 0) & (d <= 0.1)).sum()),
+            "partial": int(((d > 0.1) & (d <= 0.5)).sum()), "unrelated": int((d > 0.5).sum())}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -108,7 +115,8 @@ def main():
         out["cells"][f"{label}|{dataset}"] = {
             "n": len(dist), "mean_all": float(np.mean(list(dist.values()))),
             "n_kept": len(kept), "mean_kept": float(np.mean([dist[p] for p in kept])) if kept else None,
-            "near_match_rate_kept": float(np.mean([dist[p] <= 0.1 for p in kept])) if kept else None}
+            "near_match_rate_kept": float(np.mean([dist[p] <= 0.1 for p in kept])) if kept else None,
+            "bands_kept": bands([dist[p] for p in kept])}
     for comparison, pairs in PAIRS.items():
         results = []
         for base, adapted in pairs:

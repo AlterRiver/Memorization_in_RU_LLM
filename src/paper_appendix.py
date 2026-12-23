@@ -391,8 +391,9 @@ def appendix_description():
     assert all(len(v) == 1 for v in n.values())
     a, b = n["no_description"].pop(), n["description"].pop()
     table = [f"| model | right name, library (of {a}) | unread | right name, first line | official wording | distinct | "
-             f"60+ characters | nearest is right | right division | with description: right name (of {b}) |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
+             f"60+ characters | nearest is right | right division | official wording, right group | near miss | "
+             f"with description: right name (of {b}) |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     order = {m: i for i, (m, *_) in enumerate(MODELS)}
     for model in sorted(models, key=lambda m: (GROUP[m] != "scratch", order[m])):
         bare, full = models[model]["no_description"], models[model]["description"]
@@ -400,7 +401,8 @@ def appendix_description():
         assert c["n"] == a and c["right"] == bare["exact_first_line"]
         table.append(f"| {LABEL[model]} | {bare['exact']} | {bare['unread']} | {c['right']} | {c['wording']} | "
                      f"{c['wording_distinct']} | {c['wording_long']} | {c['nearest']} | {c['division']} "
-                     f"({c['division_expected']:.1f}) | {full['exact']} |")
+                     f"({c['division_expected_in_section']:.0f}) | {c['wording_right_group']} ({c['wording_right_group_expected']:.0f}) | "
+                     f"{c['wording_near_miss']} | {full['exact']} |")
     write_table("appendix_a4_description", table)
     names = {"icd_far": "ICD-10 far names", "icd_far_new_word": "with a new word", "okved_right": "right name",
              "okved_nearest": "nearest is right", "okved_wording": "official wording", "okved_division": "right division"}
