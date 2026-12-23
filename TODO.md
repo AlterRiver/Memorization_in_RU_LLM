@@ -522,7 +522,7 @@ Before submission, author:
       `ru_exposure`). `src/okved_descriptions.py --csv` then splits all 250
       records and not 167; `src/far_bin_words.py --csv` separates far names
       whose words the prompt shows. CPU, seconds.
-- [ ] Decide on the optional run of base checkpoints and ruGPT-3.5-13B.
+- [ ] Session D2 (Amendment 14): base checkpoints, ruGPT-3.5-13B, mirror set.
 - [ ] Choose the licence of the code (LICENSE file).
 - [ ] arXiv endorsement.
 
