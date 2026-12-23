@@ -489,7 +489,13 @@ def build(figures=True):
                     k: pr[k] for k in ("n", "a_total", "b_total", "a_only", "b_only", "p")}
     # against the other models: the exact exchange test and McNemar per pair for
     # the far bin (src/far_bin_words.py), Fisher per pair for names from codes
-    tests = load(latest("far_bin_words_*.json"))["models"]
+    far_file = load(latest("far_bin_words_*.json"))
+    tests, words = far_file["models"], far_file["words"]
+    assert words["agrees_with_stored_scoring"]
+    for model, hits in words["hits_new_word"].items():
+        text[LABEL[model]]["far_new_word"] = hits
+        if model in words["new_word_tests"]:
+            text[LABEL[model]]["far_new_word_exchange_p"] = words["new_word_tests"][model]["exchange_p"]
     against_others = {}
     for model, t in tests.items():
         va = text[LABEL[model]]
@@ -511,6 +517,7 @@ def build(figures=True):
         text[LABEL[model]]["okved_description"] = row["description"]
     numbers["classifier_text"] = {"models": text, "pooled_others_far": f"{pooled_k}/{pooled_n}",
                                   "okved_split": {**split["summary"], "others_pooled": split["others_pooled"]},
+                                  "far_new_word_n": words["new_word"],
                                   "far_bin_pairs": pairs, "against_others": against_others,
                                   "amendment_10_criteria": replication,
                                   "okved_baseline": OKVED_BASELINE,
@@ -518,14 +525,14 @@ def build(figures=True):
     n_no = {v["okved_no_description"]["n"] for v in text.values()}
     assert len(n_no) == 1
     n_no = n_no.pop()
-    table = [f"| model | ICD-10 far names (of 121) | OKVED 2 names (of 250) | no description: exact (of {n_no}) | "
-             f"no description: close (of {n_no}) |", "|---|---|---|---|---|"]
+    table = [f"| model | ICD-10 far names (of 121) | with a new word (of {words['new_word']}) | OKVED 2 names (of 250) | "
+             f"no description: exact (of {n_no}) | no description: close (of {n_no}) |", "|---|---|---|---|---|---|"]
     for label in sorted(text, key=lambda k: ("scratch", "control", "adapted").index(text[k]["group"])):
         v = text[label]
         bold = "**" if v["group"] == "scratch" else ""
         bare = v["okved_no_description"]
         inc = " (inc.)" if v["okved_verdict"] == "inconclusive" else ""
-        table.append(f"| {label} | {bold}{v['far_bin']}{bold} | {bold}{v['okved_names']}{bold}{inc} | "
+        table.append(f"| {label} | {bold}{v['far_bin']}{bold} | {bold}{v['far_new_word']}{bold} | {bold}{v['okved_names']}{bold}{inc} | "
                      f"{bold}{bare['exact']}{bold}{inc} | {bold}{bare['near']['0.6']}{bold} |")
     write_table("classifier_text", table)
 
