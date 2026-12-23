@@ -17,7 +17,8 @@ Next:
 - [ ] Choose the journal; cut or reshape the text for it; add DOIs
 - [ ] AI-use statement in the form the journal asks for
 - [ ] Review round on the final text
-- [ ] LICENSE, redacted public copy (`src/redact_logs.py`), novelty re-check
+- [x] LICENSE (MIT, code only)
+- [ ] Redacted public copy (`src/redact_logs.py`), novelty re-check
 
 ---
 

@@ -7,8 +7,9 @@ pretrained with a large Russian share (YandexGPT-5 Lite, GigaChat-20B-A3B), and 
 method check, on 21 tables: the Western canon, single-source Russian open
 data, Russian tables that the web reprints, and a post-cutoff control.
 
-**Status:** measurements complete; the paper is a draft (`paper.md`, PDF in
-`paper/build/paper_draft.pdf`).
+**Status:** the preregistered measurements are complete; one added session
+(Amendment 14: base models and a two-language test) is running. The paper is a
+draft (`paper.md`, PDF in `paper/build/paper_draft.pdf`).
 
 Builds on the memorization tests of Bordt et al. (COLM 2024, [arXiv:2404.06209](https://arxiv.org/abs/2404.06209)) and the [`tabmemcheck`](https://github.com/interpretml/LLM-Tabular-Memorization-Checker) tool, adapted to HuggingFace models and Russian-language prompts.
 
@@ -83,3 +84,10 @@ transformers 5.0.0 (earliest runs) and 5.14.1, bitsandbytes 0.50.1-0.51.0,
 accelerate 1.13.0 and tabmemcheck 0.1.6. Each `results/gateA_*.json` records
 the versions of its own run under `versions`. `requirements.txt` pins a local
 environment, not the Kaggle one.
+
+## License
+
+The code is under the MIT license ([LICENSE](LICENSE)). The license does not
+cover the manuscript (`paper.md`, `paper/`) or the third-party table rows
+quoted in `results/`: those rows keep the terms of their sources, listed in
+[DATA_LICENCES.md](DATA_LICENCES.md).
