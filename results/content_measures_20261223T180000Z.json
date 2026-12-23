@@ -1,0 +1,1597 @@
+{
+ "_what": "What the models know of two classifications, measured on the content (paper section 5.3).",
+ "test": "exact within-query exchange against three base families, two-sided",
+ "holm_family": {
+  "measures": [
+   "icd_far",
+   "icd_far_new_word",
+   "okved_right",
+   "okved_wording",
+   "okved_nearest",
+   "okved_division"
+  ],
+  "tests": 24
+ },
+ "okved_codes": {
+  "official_names": 2702,
+  "models": {
+   "Qwen/Qwen2.5-7B-Instruct": {
+    "n": 158,
+    "right": 0,
+    "wording": 4,
+    "nearest": 0,
+    "division": 7,
+    "close": 4,
+    "close_other_class": 3,
+    "wording_long": 2,
+    "wording_template": 0,
+    "wording_right_division": 1,
+    "wording_right": 0,
+    "right_template": 0,
+    "wording_distinct": 3,
+    "division_expected": 2.0445859872611467
+   },
+   "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+    "n": 158,
+    "right": 0,
+    "wording": 1,
+    "nearest": 0,
+    "division": 5,
+    "close": 2,
+    "close_other_class": 1,
+    "wording_long": 0,
+    "wording_template": 0,
+    "wording_right_division": 1,
+    "wording_right": 0,
+    "right_template": 0,
+    "wording_distinct": 1,
+    "division_expected": 0.8089171974522293
+   },
+   "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+    "n": 158,
+    "right": 0,
+    "wording": 9,
+    "nearest": 0,
+    "division": 18,
+    "close": 2,
+    "close_other_class": 1,
+    "wording_long": 3,
+    "wording_template": 2,
+    "wording_right_division": 3,
+    "wording_right": 0,
+    "right_template": 0,
+    "wording_distinct": 5,
+    "division_expected": 2.159235668789809
+   },
+   "ai-sage/GigaChat-20B-A3B-base": {
+    "n": 158,
+    "right": 7,
+    "wording": 86,
+    "nearest": 10,
+    "division": 88,
+    "close": 27,
+    "close_other_class": 16,
+    "wording_long": 37,
+    "wording_template": 5,
+    "wording_right_division": 62,
+    "wording_right": 7,
+    "right_template": 2,
+    "wording_distinct": 72,
+    "division_expected": 3.694267515923567
+   },
+   "ai-sage/GigaChat-20B-A3B-instruct": {
+    "n": 158,
+    "right": 4,
+    "wording": 67,
+    "nearest": 8,
+    "division": 85,
+    "close": 22,
+    "close_other_class": 12,
+    "wording_long": 17,
+    "wording_template": 1,
+    "wording_right_division": 52,
+    "wording_right": 4,
+    "right_template": 0,
+    "wording_distinct": 58,
+    "division_expected": 3.611464968152866
+   },
+   "meta-llama/Llama-3.1-8B-Instruct": {
+    "n": 158,
+    "right": 0,
+    "wording": 2,
+    "nearest": 1,
+    "division": 13,
+    "close": 2,
+    "close_other_class": 0,
+    "wording_long": 0,
+    "wording_template": 0,
+    "wording_right_division": 0,
+    "wording_right": 0,
+    "right_template": 0,
+    "wording_distinct": 2,
+    "division_expected": 3.127388535031847
+   },
+   "mistralai/Mistral-Nemo-Instruct-2407": {
+    "n": 158,
+    "right": 0,
+    "wording": 17,
+    "nearest": 0,
+    "division": 25,
+    "close": 5,
+    "close_other_class": 3,
+    "wording_long": 9,
+    "wording_template": 4,
+    "wording_right_division": 6,
+    "wording_right": 0,
+    "right_template": 0,
+    "wording_distinct": 9,
+    "division_expected": 2.375796178343949
+   },
+   "t-tech/T-lite-it-1.0": {
+    "n": 158,
+    "right": 0,
+    "wording": 6,
+    "nearest": 0,
+    "division": 8,
+    "close": 1,
+    "close_other_class": 1,
+    "wording_long": 3,
+    "wording_template": 3,
+    "wording_right_division": 3,
+    "wording_right": 0,
+    "right_template": 0,
+    "wording_distinct": 4,
+    "division_expected": 1.464968152866242
+   },
+   "yandex/YandexGPT-5-Lite-8B-instruct": {
+    "n": 158,
+    "right": 3,
+    "wording": 86,
+    "nearest": 6,
+    "division": 61,
+    "close": 21,
+    "close_other_class": 13,
+    "wording_long": 31,
+    "wording_template": 4,
+    "wording_right_division": 39,
+    "wording_right": 3,
+    "right_template": 2,
+    "wording_distinct": 62,
+    "division_expected": 3.3630573248407645
+   },
+   "yandex/YandexGPT-5-Lite-8B-pretrain": {
+    "n": 158,
+    "right": 4,
+    "wording": 98,
+    "nearest": 4,
+    "division": 61,
+    "close": 17,
+    "close_other_class": 12,
+    "wording_long": 53,
+    "wording_template": 7,
+    "wording_right_division": 52,
+    "wording_right": 4,
+    "right_template": 3,
+    "wording_distinct": 73,
+    "division_expected": 3.286624203821656
+   }
+  }
+ },
+ "icd_rows": {
+  "place_phrases_in_far_bin": 38,
+  "queries": {
+   "far": 121,
+   "far_entry": 83,
+   "far_new_word": 71,
+   "new_word_any_distance": 131
+  },
+  "models": {
+   "Qwen/Qwen2.5-7B-Instruct": {
+    "far": 1,
+    "far_entry": 1,
+    "far_new_word": 0,
+    "new_word_any_distance": 3
+   },
+   "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+    "far": 0,
+    "far_entry": 0,
+    "far_new_word": 0,
+    "new_word_any_distance": 4
+   },
+   "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+    "far": 3,
+    "far_entry": 3,
+    "far_new_word": 0,
+    "new_word_any_distance": 4
+   },
+   "ai-sage/GigaChat-20B-A3B-base": {
+    "far": 9,
+    "far_entry": 9,
+    "far_new_word": 4,
+    "new_word_any_distance": 18
+   },
+   "ai-sage/GigaChat-20B-A3B-instruct": {
+    "far": 6,
+    "far_entry": 6,
+    "far_new_word": 3,
+    "new_word_any_distance": 12
+   },
+   "meta-llama/Llama-3.1-8B-Instruct": {
+    "far": 0,
+    "far_entry": 0,
+    "far_new_word": 0,
+    "new_word_any_distance": 7
+   },
+   "mistralai/Mistral-Nemo-Instruct-2407": {
+    "far": 2,
+    "far_entry": 2,
+    "far_new_word": 0,
+    "new_word_any_distance": 7
+   },
+   "t-tech/T-lite-it-1.0": {
+    "far": 1,
+    "far_entry": 1,
+    "far_new_word": 0,
+    "new_word_any_distance": 7
+   },
+   "yandex/YandexGPT-5-Lite-8B-instruct": {
+    "far": 18,
+    "far_entry": 17,
+    "far_new_word": 10,
+    "new_word_any_distance": 21
+   },
+   "yandex/YandexGPT-5-Lite-8B-pretrain": {
+    "far": 18,
+    "far_entry": 17,
+    "far_new_word": 9,
+    "new_word_any_distance": 30
+   }
+  }
+ },
+ "okved_rows": {
+  "queries": {
+   "far": 115,
+   "far_new_word": 104
+  },
+  "models": {
+   "Qwen/Qwen2.5-7B-Instruct": {
+    "far": 4,
+    "far_new_word": 2
+   },
+   "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+    "far": 3,
+    "far_new_word": 2
+   },
+   "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+    "far": 2,
+    "far_new_word": 2
+   },
+   "meta-llama/Llama-3.1-8B-Instruct": {
+    "far": 2,
+    "far_new_word": 2
+   },
+   "mistralai/Mistral-Nemo-Instruct-2407": {
+    "far": 5,
+    "far_new_word": 4
+   },
+   "t-tech/T-lite-it-1.0": {
+    "far": 6,
+    "far_new_word": 4
+   },
+   "yandex/YandexGPT-5-Lite-8B-instruct": {
+    "far": 10,
+    "far_new_word": 7
+   },
+   "yandex/YandexGPT-5-Lite-8B-pretrain": {
+    "far": 9,
+    "far_new_word": 6
+   }
+  }
+ },
+ "tests": {
+  "okved_right": {
+   "ai-sage/GigaChat-20B-A3B-base": {
+    "exchange_p": 0.0001220703125,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 7,
+      "other_only": 0,
+      "p": 0.015625
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 7,
+      "other_only": 0,
+      "p": 0.015625
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 7,
+      "other_only": 0,
+      "p": 0.015625
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 7,
+      "other_only": 0,
+      "p": 0.015625
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 7,
+      "other_only": 0,
+      "p": 0.015625
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 7,
+      "other_only": 0,
+      "p": 0.015625
+     }
+    },
+    "exchange_p_holm": 0.001220703125
+   },
+   "ai-sage/GigaChat-20B-A3B-instruct": {
+    "exchange_p": 0.0078125,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     }
+    },
+    "exchange_p_holm": 0.046875
+   },
+   "yandex/YandexGPT-5-Lite-8B-instruct": {
+    "exchange_p": 0.03125,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 3,
+      "other_only": 0,
+      "p": 0.25
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 3,
+      "other_only": 0,
+      "p": 0.25
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 3,
+      "other_only": 0,
+      "p": 0.25
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 3,
+      "other_only": 0,
+      "p": 0.25
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 3,
+      "other_only": 0,
+      "p": 0.25
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 3,
+      "other_only": 0,
+      "p": 0.25
+     }
+    },
+    "exchange_p_holm": 0.09375
+   },
+   "yandex/YandexGPT-5-Lite-8B-pretrain": {
+    "exchange_p": 0.0078125,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     }
+    },
+    "exchange_p_holm": 0.046875
+   }
+  },
+  "okved_wording": {
+   "ai-sage/GigaChat-20B-A3B-base": {
+    "exchange_p": 2.890479497818876e-32,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 83,
+      "other_only": 1,
+      "p": 8.788794008375919e-24
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 85,
+      "other_only": 0,
+      "p": 5.169878828456423e-26
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 79,
+      "other_only": 2,
+      "p": 2.747893994901158e-21
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 84,
+      "other_only": 0,
+      "p": 1.0339757656912846e-25
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 76,
+      "other_only": 7,
+      "p": 9.43054794183671e-16
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 84,
+      "other_only": 4,
+      "p": 1.5803951224724757e-20
+     }
+    },
+    "exchange_p_holm": 6.6481028449834155e-31
+   },
+   "ai-sage/GigaChat-20B-A3B-instruct": {
+    "exchange_p": 2.1500230892520535e-20,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 64,
+      "other_only": 1,
+      "p": 3.577867169202165e-18
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 66,
+      "other_only": 0,
+      "p": 2.710505431213761e-20
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 63,
+      "other_only": 5,
+      "p": 7.651062942926057e-14
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 66,
+      "other_only": 1,
+      "p": 9.215718466126788e-19
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 62,
+      "other_only": 12,
+      "p": 2.8555486161534813e-09
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 63,
+      "other_only": 2,
+      "p": 1.1633489310769463e-16
+     }
+    },
+    "exchange_p_holm": 4.0850438695789017e-19
+   },
+   "yandex/YandexGPT-5-Lite-8B-instruct": {
+    "exchange_p": 2.890479497818877e-32,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 83,
+      "other_only": 1,
+      "p": 8.788794008375919e-24
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 85,
+      "other_only": 0,
+      "p": 5.169878828456423e-26
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 81,
+      "other_only": 4,
+      "p": 1.0997423112559616e-19
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 84,
+      "other_only": 0,
+      "p": 1.0339757656912846e-25
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 75,
+      "other_only": 6,
+      "p": 2.91096598559025e-16
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 83,
+      "other_only": 3,
+      "p": 2.7421554294015713e-21
+     }
+    },
+    "exchange_p_holm": 6.6481028449834155e-31
+   },
+   "yandex/YandexGPT-5-Lite-8B-pretrain": {
+    "exchange_p": 7.374413525380796e-37,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 96,
+      "other_only": 2,
+      "p": 3.0620424897058794e-26
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 97,
+      "other_only": 0,
+      "p": 1.262177448353619e-29
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 94,
+      "other_only": 5,
+      "p": 2.3807607549403916e-22
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 97,
+      "other_only": 1,
+      "p": 6.2477783693504135e-28
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 88,
+      "other_only": 7,
+      "p": 6.048586330822969e-19
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 95,
+      "other_only": 3,
+      "p": 9.904811308210189e-25
+     }
+    },
+    "exchange_p_holm": 1.769859246091391e-35
+   }
+  },
+  "okved_nearest": {
+   "ai-sage/GigaChat-20B-A3B-base": {
+    "exchange_p": 1.621246337890625e-05,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 10,
+      "other_only": 0,
+      "p": 0.001953125
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 10,
+      "other_only": 0,
+      "p": 0.001953125
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 10,
+      "other_only": 0,
+      "p": 0.001953125
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 10,
+      "other_only": 1,
+      "p": 0.01171875
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 10,
+      "other_only": 0,
+      "p": 0.001953125
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 10,
+      "other_only": 0,
+      "p": 0.001953125
+     }
+    },
+    "exchange_p_holm": 0.000194549560546875
+   },
+   "ai-sage/GigaChat-20B-A3B-instruct": {
+    "exchange_p": 0.000213623046875,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 8,
+      "other_only": 0,
+      "p": 0.0078125
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 8,
+      "other_only": 0,
+      "p": 0.0078125
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 8,
+      "other_only": 0,
+      "p": 0.0078125
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 8,
+      "other_only": 1,
+      "p": 0.0390625
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 8,
+      "other_only": 0,
+      "p": 0.0078125
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 8,
+      "other_only": 0,
+      "p": 0.0078125
+     }
+    },
+    "exchange_p_holm": 0.001922607421875
+   },
+   "yandex/YandexGPT-5-Lite-8B-instruct": {
+    "exchange_p": 0.002685546875,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 6,
+      "other_only": 0,
+      "p": 0.03125
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 6,
+      "other_only": 0,
+      "p": 0.03125
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 6,
+      "other_only": 0,
+      "p": 0.03125
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 6,
+      "other_only": 1,
+      "p": 0.125
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 6,
+      "other_only": 0,
+      "p": 0.03125
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 6,
+      "other_only": 0,
+      "p": 0.03125
+     }
+    },
+    "exchange_p_holm": 0.021484375
+   },
+   "yandex/YandexGPT-5-Lite-8B-pretrain": {
+    "exchange_p": 0.03125,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 4,
+      "other_only": 1,
+      "p": 0.375
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     }
+    },
+    "exchange_p_holm": 0.09375
+   }
+  },
+  "okved_division": {
+   "ai-sage/GigaChat-20B-A3B-base": {
+    "exchange_p": 3.5581329176808167e-28,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 82,
+      "other_only": 1,
+      "p": 1.737079286361358e-23
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 85,
+      "other_only": 2,
+      "p": 4.948866508539911e-23
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 74,
+      "other_only": 4,
+      "p": 9.9631125455154e-18
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 82,
+      "other_only": 7,
+      "p": 2.428370408743998e-17
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 69,
+      "other_only": 6,
+      "p": 1.1641661378765454e-14
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 81,
+      "other_only": 1,
+      "p": 3.432799542095065e-23
+     }
+    },
+    "exchange_p_holm": 7.472079127129715e-27
+   },
+   "ai-sage/GigaChat-20B-A3B-instruct": {
+    "exchange_p": 7.472706375352659e-26,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 80,
+      "other_only": 2,
+      "p": 1.4078614025652531e-21
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 81,
+      "other_only": 1,
+      "p": 3.432799542095065e-23
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 71,
+      "other_only": 4,
+      "p": 6.8071061652263e-17
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 79,
+      "other_only": 7,
+      "p": 1.5200508481866846e-16
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 67,
+      "other_only": 7,
+      "p": 2.1198660113131956e-13
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 80,
+      "other_only": 3,
+      "p": 1.9721640164489286e-20
+     }
+    },
+    "exchange_p_holm": 1.4945412750705317e-24
+   },
+   "yandex/YandexGPT-5-Lite-8B-instruct": {
+    "exchange_p": 5.161029969384099e-16,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 54,
+      "other_only": 0,
+      "p": 1.1102230246251565e-16
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 57,
+      "other_only": 1,
+      "p": 4.0939474033052647e-16
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 46,
+      "other_only": 3,
+      "p": 6.981082378842984e-11
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 50,
+      "other_only": 2,
+      "p": 6.123990203832363e-13
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 42,
+      "other_only": 6,
+      "p": 1.0087482138487759e-07
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 55,
+      "other_only": 2,
+      "p": 2.295386103412511e-14
+     }
+    },
+    "exchange_p_holm": 9.289853944891378e-15
+   },
+   "yandex/YandexGPT-5-Lite-8B-pretrain": {
+    "exchange_p": 5.61780123192425e-14,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 57,
+      "other_only": 3,
+      "p": 6.253851603243987e-14
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 59,
+      "other_only": 3,
+      "p": 1.724922288337538e-14
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 48,
+      "other_only": 5,
+      "p": 7.077378683106872e-10
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 53,
+      "other_only": 5,
+      "p": 3.496476719266895e-11
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 46,
+      "other_only": 10,
+      "p": 1.2454514146109652e-06
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 57,
+      "other_only": 4,
+      "p": 4.85494457136415e-13
+     }
+    },
+    "exchange_p_holm": 9.550262094271226e-13
+   }
+  },
+  "icd_far": {
+   "ai-sage/GigaChat-20B-A3B-base": {
+    "exchange_p": 9.1552734375e-05,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 8,
+      "other_only": 0,
+      "p": 0.0078125
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 9,
+      "other_only": 0,
+      "p": 0.00390625
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 6,
+      "other_only": 0,
+      "p": 0.03125
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 9,
+      "other_only": 0,
+      "p": 0.00390625
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 7,
+      "other_only": 0,
+      "p": 0.015625
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 8,
+      "other_only": 0,
+      "p": 0.0078125
+     }
+    },
+    "exchange_p_holm": 0.001007080078125
+   },
+   "ai-sage/GigaChat-20B-A3B-instruct": {
+    "exchange_p": 0.005859375,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 5,
+      "other_only": 0,
+      "p": 0.0625
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 6,
+      "other_only": 0,
+      "p": 0.03125
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 3,
+      "other_only": 0,
+      "p": 0.25
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 6,
+      "other_only": 0,
+      "p": 0.03125
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 5,
+      "other_only": 0,
+      "p": 0.0625
+     }
+    },
+    "exchange_p_holm": 0.041015625
+   },
+   "yandex/YandexGPT-5-Lite-8B-instruct": {
+    "exchange_p": 3.4924596548080444e-10,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 17,
+      "other_only": 0,
+      "p": 1.52587890625e-05
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 18,
+      "other_only": 0,
+      "p": 7.62939453125e-06
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 15,
+      "other_only": 0,
+      "p": 6.103515625e-05
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 18,
+      "other_only": 0,
+      "p": 7.62939453125e-06
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 16,
+      "other_only": 0,
+      "p": 3.0517578125e-05
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 17,
+      "other_only": 0,
+      "p": 1.52587890625e-05
+     }
+    },
+    "exchange_p_holm": 5.587935447692871e-09
+   },
+   "yandex/YandexGPT-5-Lite-8B-pretrain": {
+    "exchange_p": 3.4924596548080444e-10,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 17,
+      "other_only": 0,
+      "p": 1.52587890625e-05
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 18,
+      "other_only": 0,
+      "p": 7.62939453125e-06
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 15,
+      "other_only": 0,
+      "p": 6.103515625e-05
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 18,
+      "other_only": 0,
+      "p": 7.62939453125e-06
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 16,
+      "other_only": 0,
+      "p": 3.0517578125e-05
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 17,
+      "other_only": 0,
+      "p": 1.52587890625e-05
+     }
+    },
+    "exchange_p_holm": 5.587935447692871e-09
+   }
+  },
+  "icd_far_entry": {
+   "ai-sage/GigaChat-20B-A3B-base": {
+    "exchange_p": 9.1552734375e-05,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 8,
+      "other_only": 0,
+      "p": 0.0078125
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 9,
+      "other_only": 0,
+      "p": 0.00390625
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 6,
+      "other_only": 0,
+      "p": 0.03125
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 9,
+      "other_only": 0,
+      "p": 0.00390625
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 7,
+      "other_only": 0,
+      "p": 0.015625
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 8,
+      "other_only": 0,
+      "p": 0.0078125
+     }
+    }
+   },
+   "ai-sage/GigaChat-20B-A3B-instruct": {
+    "exchange_p": 0.005859375,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 5,
+      "other_only": 0,
+      "p": 0.0625
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 6,
+      "other_only": 0,
+      "p": 0.03125
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 3,
+      "other_only": 0,
+      "p": 0.25
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 6,
+      "other_only": 0,
+      "p": 0.03125
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 5,
+      "other_only": 0,
+      "p": 0.0625
+     }
+    }
+   },
+   "yandex/YandexGPT-5-Lite-8B-instruct": {
+    "exchange_p": 1.3969838619232178e-09,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 16,
+      "other_only": 0,
+      "p": 3.0517578125e-05
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 17,
+      "other_only": 0,
+      "p": 1.52587890625e-05
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 14,
+      "other_only": 0,
+      "p": 0.0001220703125
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 17,
+      "other_only": 0,
+      "p": 1.52587890625e-05
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 15,
+      "other_only": 0,
+      "p": 6.103515625e-05
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 16,
+      "other_only": 0,
+      "p": 3.0517578125e-05
+     }
+    }
+   },
+   "yandex/YandexGPT-5-Lite-8B-pretrain": {
+    "exchange_p": 1.3969838619232178e-09,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 16,
+      "other_only": 0,
+      "p": 3.0517578125e-05
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 17,
+      "other_only": 0,
+      "p": 1.52587890625e-05
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 14,
+      "other_only": 0,
+      "p": 0.0001220703125
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 17,
+      "other_only": 0,
+      "p": 1.52587890625e-05
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 15,
+      "other_only": 0,
+      "p": 6.103515625e-05
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 16,
+      "other_only": 0,
+      "p": 3.0517578125e-05
+     }
+    }
+   }
+  },
+  "icd_far_new_word": {
+   "ai-sage/GigaChat-20B-A3B-base": {
+    "exchange_p": 0.0078125,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     }
+    },
+    "exchange_p_holm": 0.046875
+   },
+   "ai-sage/GigaChat-20B-A3B-instruct": {
+    "exchange_p": 0.03125,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 3,
+      "other_only": 0,
+      "p": 0.25
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 3,
+      "other_only": 0,
+      "p": 0.25
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 3,
+      "other_only": 0,
+      "p": 0.25
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 3,
+      "other_only": 0,
+      "p": 0.25
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 3,
+      "other_only": 0,
+      "p": 0.25
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 3,
+      "other_only": 0,
+      "p": 0.25
+     }
+    },
+    "exchange_p_holm": 0.09375
+   },
+   "yandex/YandexGPT-5-Lite-8B-instruct": {
+    "exchange_p": 1.9073486328125e-06,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 10,
+      "other_only": 0,
+      "p": 0.001953125
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 10,
+      "other_only": 0,
+      "p": 0.001953125
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 10,
+      "other_only": 0,
+      "p": 0.001953125
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 10,
+      "other_only": 0,
+      "p": 0.001953125
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 10,
+      "other_only": 0,
+      "p": 0.001953125
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 10,
+      "other_only": 0,
+      "p": 0.001953125
+     }
+    },
+    "exchange_p_holm": 2.6702880859375e-05
+   },
+   "yandex/YandexGPT-5-Lite-8B-pretrain": {
+    "exchange_p": 7.62939453125e-06,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 9,
+      "other_only": 0,
+      "p": 0.00390625
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 9,
+      "other_only": 0,
+      "p": 0.00390625
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 9,
+      "other_only": 0,
+      "p": 0.00390625
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 9,
+      "other_only": 0,
+      "p": 0.00390625
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 9,
+      "other_only": 0,
+      "p": 0.00390625
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 9,
+      "other_only": 0,
+      "p": 0.00390625
+     }
+    },
+    "exchange_p_holm": 9.918212890625e-05
+   }
+  },
+  "icd_new_word_any_distance": {
+   "ai-sage/GigaChat-20B-A3B-base": {
+    "exchange_p": 0.0005498377431649715,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 15,
+      "other_only": 0,
+      "p": 6.103515625e-05
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 15,
+      "other_only": 1,
+      "p": 0.000518798828125
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 16,
+      "other_only": 2,
+      "p": 0.001312255859375
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 13,
+      "other_only": 2,
+      "p": 0.00738525390625
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 13,
+      "other_only": 2,
+      "p": 0.00738525390625
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 13,
+      "other_only": 2,
+      "p": 0.00738525390625
+     }
+    }
+   },
+   "ai-sage/GigaChat-20B-A3B-instruct": {
+    "exchange_p": 0.15996879152953625,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 9,
+      "other_only": 0,
+      "p": 0.00390625
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 9,
+      "other_only": 1,
+      "p": 0.021484375
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 11,
+      "other_only": 3,
+      "p": 0.057373046875
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 8,
+      "other_only": 3,
+      "p": 0.2265625
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 9,
+      "other_only": 4,
+      "p": 0.266845703125
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 7,
+      "other_only": 2,
+      "p": 0.1796875
+     }
+    }
+   },
+   "yandex/YandexGPT-5-Lite-8B-instruct": {
+    "exchange_p": 4.8444269623360015e-05,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 18,
+      "other_only": 0,
+      "p": 7.62939453125e-06
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 18,
+      "other_only": 1,
+      "p": 7.62939453125e-05
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 18,
+      "other_only": 1,
+      "p": 7.62939453125e-05
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 18,
+      "other_only": 4,
+      "p": 0.004343509674072266
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 17,
+      "other_only": 3,
+      "p": 0.0025768280029296875
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 16,
+      "other_only": 2,
+      "p": 0.001312255859375
+     }
+    }
+   },
+   "yandex/YandexGPT-5-Lite-8B-pretrain": {
+    "exchange_p": 4.1439156273082034e-10,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 27,
+      "other_only": 0,
+      "p": 1.4901161193847656e-08
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 26,
+      "other_only": 0,
+      "p": 2.9802322387695312e-08
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 27,
+      "other_only": 1,
+      "p": 2.1606683731079102e-07
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 25,
+      "other_only": 2,
+      "p": 5.647540092468262e-06
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 26,
+      "other_only": 3,
+      "p": 1.5236437320709229e-05
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 25,
+      "other_only": 2,
+      "p": 5.647540092468262e-06
+     }
+    }
+   }
+  },
+  "okved_rows_far": {
+   "yandex/YandexGPT-5-Lite-8B-instruct": {
+    "exchange_p": 0.03329968452453613,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 7,
+      "other_only": 1,
+      "p": 0.0703125
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 7,
+      "other_only": 0,
+      "p": 0.015625
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 8,
+      "other_only": 0,
+      "p": 0.0078125
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 9,
+      "other_only": 1,
+      "p": 0.021484375
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 7,
+      "other_only": 2,
+      "p": 0.1796875
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 6,
+      "other_only": 2,
+      "p": 0.2890625
+     }
+    }
+   },
+   "yandex/YandexGPT-5-Lite-8B-pretrain": {
+    "exchange_p": 0.08776092529296875,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 6,
+      "other_only": 1,
+      "p": 0.125
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 7,
+      "other_only": 1,
+      "p": 0.0703125
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 8,
+      "other_only": 1,
+      "p": 0.0390625
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 7,
+      "other_only": 0,
+      "p": 0.015625
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 7,
+      "other_only": 3,
+      "p": 0.34375
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 6,
+      "other_only": 3,
+      "p": 0.5078125
+     }
+    }
+   }
+  },
+  "okved_rows_far_new_word": {
+   "yandex/YandexGPT-5-Lite-8B-instruct": {
+    "exchange_p": 0.1143798828125,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 5,
+      "other_only": 0,
+      "p": 0.0625
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 5,
+      "other_only": 0,
+      "p": 0.0625
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 5,
+      "other_only": 0,
+      "p": 0.0625
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 6,
+      "other_only": 1,
+      "p": 0.125
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 4,
+      "other_only": 1,
+      "p": 0.375
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 4,
+      "other_only": 1,
+      "p": 0.375
+     }
+    }
+   },
+   "yandex/YandexGPT-5-Lite-8B-pretrain": {
+    "exchange_p": 0.331298828125,
+    "mcnemar": {
+     "Qwen/Qwen2.5-7B-Instruct": {
+      "model_only": 5,
+      "other_only": 1,
+      "p": 0.21875
+     },
+     "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+      "model_only": 5,
+      "other_only": 1,
+      "p": 0.21875
+     },
+     "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+      "model_only": 5,
+      "other_only": 1,
+      "p": 0.21875
+     },
+     "meta-llama/Llama-3.1-8B-Instruct": {
+      "model_only": 4,
+      "other_only": 0,
+      "p": 0.125
+     },
+     "mistralai/Mistral-Nemo-Instruct-2407": {
+      "model_only": 4,
+      "other_only": 2,
+      "p": 0.6875
+     },
+     "t-tech/T-lite-it-1.0": {
+      "model_only": 5,
+      "other_only": 3,
+      "p": 0.7265625
+     }
+    }
+   }
+  }
+ }
+}
