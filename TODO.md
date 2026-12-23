@@ -14,7 +14,9 @@ Next:
       `notebooks/session.json` (Part A reloads a model before it checks for them)
 - [ ] Score D2: `src/content_measures.py`, `src/mirror_names.py`, `src/mirror_analysis.py`
 - [ ] Rewrite section 5.3, abstract, and conclusion by the tables of Amendment 14
-- [ ] Choose the journal; cut or reshape the text for it; add DOIs
+- [ ] Choose the journal; reshape the text for it; add DOIs. ia.spcras.ru only
+      recommends 4,000 words: the 23 articles of issues 25(5) and 25(6), 2026,
+      have a median of about 5,200, and the English ones 4,400-11,700
 - [ ] AI-use statement in the form the journal asks for
 - [ ] Review round on the final text
 - [x] LICENSE (MIT, code only)
