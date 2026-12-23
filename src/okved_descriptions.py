@@ -76,7 +76,7 @@ def logs():
 
 
 def names_from_csv(path):
-    with open(path, encoding="utf-8", newline="") as f:
+    with open(path, encoding="utf-8-sig", newline="") as f:
         return {r["Идентификатор"].strip(): r[FEATURE].strip() for r in csv.DictReader(f)}
 
 

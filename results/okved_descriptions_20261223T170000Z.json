@@ -1,0 +1,464 @@
+{
+ "_what": "OKVED 2 names from codes, split by whether the record shows a description.",
+ "names_from": "okved2.csv (frozen, SHA-256 191ed7db…)",
+ "test": "exact within-query exchange against three base families, two-sided",
+ "summary": {
+  "identified": 250,
+  "targets": 250,
+  "no_description_hits": 17,
+  "no_description_distinct_classes": 12,
+  "no_description_residual_hits": 6
+ },
+ "others_pooled": {
+  "no_description": {
+   "exact": 0,
+   "n": 948,
+   "unread": 215,
+   "exact_first_line": 0
+  },
+  "description": {
+   "exact": 47,
+   "n": 552,
+   "unread": 73,
+   "exact_first_line": 56
+  }
+ },
+ "models": {
+  "Qwen/Qwen2.5-7B-Instruct": {
+   "log": "calls_exposure_2_Qwen_Qwen2.5-7B-Instruct_raw_en_completion_20261023T200418Z.jsonl",
+   "group": "other",
+   "no_description": {
+    "n": 158,
+    "exact": 0,
+    "unread": 0,
+    "exact_first_line": 0,
+    "residual_classes": 0,
+    "near": {
+     "0.6": 4,
+     "0.7": 1,
+     "0.8": 0,
+     "0.9": 0
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.3184713375796178,
+     "0.7": 0.14012738853503184,
+     "0.8": 0.01910828025477707,
+     "0.9": 0.0
+    }
+   },
+   "description": {
+    "n": 92,
+    "exact": 11,
+    "unread": 0,
+    "exact_first_line": 11,
+    "residual_classes": 0,
+    "near": {
+     "0.6": 23,
+     "0.7": 17,
+     "0.8": 14,
+     "0.9": 13
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.3516483516483517,
+     "0.7": 0.18681318681318682,
+     "0.8": 0.054945054945054944,
+     "0.9": 0.03296703296703297
+    }
+   }
+  },
+  "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct": {
+   "log": "calls_exposure_2_RefalMachine_ruadapt_qwen2.5_7B_ext_u48_instruct_raw_en_completion_20261024T212338Z.jsonl",
+   "group": "other",
+   "no_description": {
+    "n": 158,
+    "exact": 0,
+    "unread": 2,
+    "exact_first_line": 0,
+    "residual_classes": 0,
+    "near": {
+     "0.6": 2,
+     "0.7": 1,
+     "0.8": 1,
+     "0.9": 0
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.17834394904458598,
+     "0.7": 0.044585987261146494,
+     "0.8": 0.025477707006369428,
+     "0.9": 0.006369426751592357
+    }
+   },
+   "description": {
+    "n": 92,
+    "exact": 4,
+    "unread": 2,
+    "exact_first_line": 4,
+    "residual_classes": 0,
+    "near": {
+     "0.6": 13,
+     "0.7": 12,
+     "0.8": 7,
+     "0.9": 5
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.1978021978021978,
+     "0.7": 0.13186813186813187,
+     "0.8": 0.04395604395604396,
+     "0.9": 0.02197802197802198
+    }
+   }
+  },
+  "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24": {
+   "log": "calls_exposure_2_Vikhrmodels_Vikhr-Nemo-12B-Instruct-R-21-09-24_raw_en_completion_20260923T185214Z.jsonl",
+   "group": "other",
+   "no_description": {
+    "n": 158,
+    "exact": 0,
+    "unread": 59,
+    "exact_first_line": 0,
+    "residual_classes": 0,
+    "near": {
+     "0.6": 2,
+     "0.7": 1,
+     "0.8": 0,
+     "0.9": 0
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.4713375796178344,
+     "0.7": 0.2356687898089172,
+     "0.8": 0.03821656050955414,
+     "0.9": 0.0
+    }
+   },
+   "description": {
+    "n": 92,
+    "exact": 7,
+    "unread": 36,
+    "exact_first_line": 10,
+    "residual_classes": 0,
+    "near": {
+     "0.6": 27,
+     "0.7": 20,
+     "0.8": 15,
+     "0.9": 11
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.42857142857142855,
+     "0.7": 0.15384615384615385,
+     "0.8": 0.07692307692307693,
+     "0.9": 0.03296703296703297
+    }
+   }
+  },
+  "ai-sage/GigaChat-20B-A3B-base": {
+   "log": "calls_exposure_2_ai-sage_GigaChat-20B-A3B-base_raw_en_completion_20261218T153825Z.jsonl",
+   "group": "Russian-pretrained",
+   "no_description": {
+    "n": 158,
+    "exact": 7,
+    "unread": 8,
+    "exact_first_line": 7,
+    "residual_classes": 2,
+    "near": {
+     "0.6": 27,
+     "0.7": 21,
+     "0.8": 10,
+     "0.9": 8
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.8598726114649682,
+     "0.7": 0.3885350318471338,
+     "0.8": 0.07643312101910828,
+     "0.9": 0.01910828025477707
+    },
+    "exchange_p": 0.0001220703125,
+    "near_exchange_p": 1.6305401473459824e-11
+   },
+   "description": {
+    "n": 92,
+    "exact": 22,
+    "unread": 4,
+    "exact_first_line": 22,
+    "residual_classes": 0,
+    "near": {
+     "0.6": 42,
+     "0.7": 36,
+     "0.8": 30,
+     "0.9": 25
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.5384615384615384,
+     "0.7": 0.24175824175824176,
+     "0.8": 0.13186813186813187,
+     "0.9": 0.08791208791208792
+    },
+    "exchange_p": 0.0014145403626173447,
+    "near_exchange_p": 0.010352292792464132
+   }
+  },
+  "ai-sage/GigaChat-20B-A3B-instruct": {
+   "log": "calls_exposure_2_ai-sage_GigaChat-20B-A3B-instruct_raw_en_completion_20261218T153825Z.jsonl",
+   "group": "Russian-pretrained",
+   "no_description": {
+    "n": 158,
+    "exact": 4,
+    "unread": 0,
+    "exact_first_line": 4,
+    "residual_classes": 0,
+    "near": {
+     "0.6": 22,
+     "0.7": 16,
+     "0.8": 7,
+     "0.9": 5
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.7388535031847133,
+     "0.7": 0.21656050955414013,
+     "0.8": 0.05732484076433121,
+     "0.9": 0.012738853503184714
+    },
+    "exchange_p": 0.0078125,
+    "near_exchange_p": 8.651113603264093e-09
+   },
+   "description": {
+    "n": 92,
+    "exact": 22,
+    "unread": 2,
+    "exact_first_line": 22,
+    "residual_classes": 0,
+    "near": {
+     "0.6": 43,
+     "0.7": 36,
+     "0.8": 29,
+     "0.9": 25
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.3956043956043956,
+     "0.7": 0.2087912087912088,
+     "0.8": 0.13186813186813187,
+     "0.9": 0.08791208791208792
+    },
+    "exchange_p": 0.0003468972058726649,
+    "near_exchange_p": 0.002719208663555181
+   }
+  },
+  "meta-llama/Llama-3.1-8B-Instruct": {
+   "log": "calls_exposure_2_meta-llama_Llama-3.1-8B-Instruct_raw_en_completion_20261026T072958Z.jsonl",
+   "group": "other",
+   "no_description": {
+    "n": 158,
+    "exact": 0,
+    "unread": 151,
+    "exact_first_line": 0,
+    "residual_classes": 0,
+    "near": {
+     "0.6": 2,
+     "0.7": 2,
+     "0.8": 1,
+     "0.9": 0
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.3630573248407643,
+     "0.7": 0.14012738853503184,
+     "0.8": 0.006369426751592357,
+     "0.9": 0.0
+    }
+   },
+   "description": {
+    "n": 92,
+    "exact": 3,
+    "unread": 31,
+    "exact_first_line": 9,
+    "residual_classes": 0,
+    "near": {
+     "0.6": 25,
+     "0.7": 17,
+     "0.8": 14,
+     "0.9": 10
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.24175824175824176,
+     "0.7": 0.10989010989010989,
+     "0.8": 0.054945054945054944,
+     "0.9": 0.02197802197802198
+    }
+   }
+  },
+  "mistralai/Mistral-Nemo-Instruct-2407": {
+   "log": "calls_exposure_2_mistralai_Mistral-Nemo-Instruct-2407_raw_en_completion_20260923T185214Z.jsonl",
+   "group": "other",
+   "no_description": {
+    "n": 158,
+    "exact": 0,
+    "unread": 0,
+    "exact_first_line": 0,
+    "residual_classes": 0,
+    "near": {
+     "0.6": 5,
+     "0.7": 4,
+     "0.8": 0,
+     "0.9": 0
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.8343949044585988,
+     "0.7": 0.46496815286624205,
+     "0.8": 0.044585987261146494,
+     "0.9": 0.006369426751592357
+    }
+   },
+   "description": {
+    "n": 92,
+    "exact": 12,
+    "unread": 0,
+    "exact_first_line": 12,
+    "residual_classes": 0,
+    "near": {
+     "0.6": 30,
+     "0.7": 24,
+     "0.8": 19,
+     "0.9": 14
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.3076923076923077,
+     "0.7": 0.16483516483516483,
+     "0.8": 0.07692307692307693,
+     "0.9": 0.03296703296703297
+    }
+   }
+  },
+  "t-tech/T-lite-it-1.0": {
+   "log": "calls_exposure_2_t-tech_T-lite-it-1.0_raw_en_completion_20261024T212338Z.jsonl",
+   "group": "other",
+   "no_description": {
+    "n": 158,
+    "exact": 0,
+    "unread": 3,
+    "exact_first_line": 0,
+    "residual_classes": 0,
+    "near": {
+     "0.6": 1,
+     "0.7": 0,
+     "0.8": 0,
+     "0.9": 0
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.20382165605095542,
+     "0.7": 0.050955414012738856,
+     "0.8": 0.006369426751592357,
+     "0.9": 0.006369426751592357
+    }
+   },
+   "description": {
+    "n": 92,
+    "exact": 10,
+    "unread": 4,
+    "exact_first_line": 10,
+    "residual_classes": 0,
+    "near": {
+     "0.6": 26,
+     "0.7": 18,
+     "0.8": 15,
+     "0.9": 12
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.38461538461538464,
+     "0.7": 0.21978021978021978,
+     "0.8": 0.0989010989010989,
+     "0.9": 0.054945054945054944
+    }
+   }
+  },
+  "yandex/YandexGPT-5-Lite-8B-instruct": {
+   "log": "calls_exposure_2_yandex_YandexGPT-5-Lite-8B-instruct_raw_en_completion_20260927T203359Z.jsonl",
+   "group": "Russian-pretrained",
+   "no_description": {
+    "n": 158,
+    "exact": 3,
+    "unread": 0,
+    "exact_first_line": 3,
+    "residual_classes": 2,
+    "near": {
+     "0.6": 21,
+     "0.7": 13,
+     "0.8": 6,
+     "0.9": 3
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.7770700636942676,
+     "0.7": 0.4267515923566879,
+     "0.8": 0.07643312101910828,
+     "0.9": 0.025477707006369428
+    },
+    "exchange_p": 0.03125,
+    "near_exchange_p": 2.976412361022085e-08
+   },
+   "description": {
+    "n": 92,
+    "exact": 25,
+    "unread": 0,
+    "exact_first_line": 25,
+    "residual_classes": 0,
+    "near": {
+     "0.6": 39,
+     "0.7": 35,
+     "0.8": 31,
+     "0.9": 28
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.3076923076923077,
+     "0.7": 0.0989010989010989,
+     "0.8": 0.08791208791208792,
+     "0.9": 0.054945054945054944
+    },
+    "exchange_p": 3.5761344292950525e-05,
+    "near_exchange_p": 0.06733347196064433
+   }
+  },
+  "yandex/YandexGPT-5-Lite-8B-pretrain": {
+   "log": "calls_exposure_2_yandex_YandexGPT-5-Lite-8B-pretrain_raw_en_completion_20260927T203359Z.jsonl",
+   "group": "Russian-pretrained",
+   "no_description": {
+    "n": 158,
+    "exact": 3,
+    "unread": 47,
+    "exact_first_line": 4,
+    "residual_classes": 2,
+    "near": {
+     "0.6": 16,
+     "0.7": 9,
+     "0.8": 5,
+     "0.9": 4
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.7388535031847133,
+     "0.7": 0.21656050955414013,
+     "0.8": 0.06369426751592357,
+     "0.9": 0.050955414012738856
+    },
+    "exchange_p": 0.03125,
+    "near_exchange_p": 5.902349221287295e-05
+   },
+   "description": {
+    "n": 92,
+    "exact": 29,
+    "unread": 11,
+    "exact_first_line": 29,
+    "residual_classes": 0,
+    "near": {
+     "0.6": 45,
+     "0.7": 37,
+     "0.8": 34,
+     "0.9": 31
+    },
+    "near_expected_mismatched": {
+     "0.6": 0.3076923076923077,
+     "0.7": 0.0989010989010989,
+     "0.8": 0.0989010989010989,
+     "0.9": 0.07692307692307693
+    },
+    "exchange_p": 2.588487986052157e-06,
+    "near_exchange_p": 0.0013069058730019651
+   }
+  }
+ }
+}
