@@ -5,7 +5,7 @@ bibliography: paper/references.bib
 ---
 
 <!--
-DRAFT v0.11, 2026-12-23 (content measures of §5.3 replaced after review; language edit).
+DRAFT v0.12, 2026-12-23 (null rate and first-token baseline disclosed; claims narrowed).
 - Every number is produced by `bash paper/build.sh` (paper/numbers.json,
   paper/tables/, paper/figures/) or quoted from a report in reports/ that
   names its source file in results/.
@@ -32,9 +32,9 @@ varying neighboring entries. A test without neighbors separates them. Asked to
 name OKVED 2 industry classes from their codes, without a description, the two
 Russian-pretrained families answer with an official name, word for word, in
 67–98 of 158 cases (six other models: 1–17), but with the right one in only
-3–7 (others: none). They know the wording of the classification and rarely its
-link to the codes. We found the contrast in YandexGPT; GigaChat then met lenient criteria fixed
-in advance. In practice, official wording is no evidence that a code is right,
+3–7 (others: none). They reproduce the wording of the classification but rarely its
+link to the codes. We first saw such a contrast in YandexGPT; GigaChat then met lenient criteria,
+fixed in advance, on two related measures. In practice, official wording is no evidence that a code is right,
 and audits of ordered tables need a near-duplicate rule.
 
 ## 1 Introduction
@@ -360,7 +360,7 @@ memory. †: post-cutoff control. Dashed cells were not run.](paper/figures/verd
 Ten of eleven models reproduce random Iris rows, on 9–65% of the 103 queries
 that R1–R4 keep (Figure 1; Table A1). The null is 2.1%, and all ten remain significant even under a Bonferroni correction over the 104 count tests of the canon (largest
 adjusted p = 0.037). The exception, Llama-3.1, with 5 of 103, passes the
-header and first-token tests but not row completion. No model reproduces a
+header test and, under the baseline of Amendment 6, the first-token test, but not row completion. No model reproduces a
 random row of Wine, Diabetes, Titanic, or Adult, in 97–250 queries per file:
 the answers are well-formed rows with plausible but wrong values. This
 matches what Silvestri et al. found for open models of similar size, including the weak Llama result, and extends it to Russian-centric models. Passing the header test on Diabetes and Adult shows memorization of the first rows, not of the file.
@@ -404,8 +404,16 @@ remains significant for YandexGPT (p = 0.04) but not for GigaChat (p = 0.12).
 ### 5.2 Single-source Russian data: no reproduction above the null, one file largely untested
 
 No cell of the H2 family is positive. Of 38 measured, 36 are negative and 2 are inconclusive because fewer than half of the answers had the shape of a row
-(Table A3). The smallest raw p is 0.73, and all 36 header tests fail. The
-only nonzero counts are 1–2 of 111 per model on the federal-domain register, no more than the null rate predicts. Values that only the file could supply, such as identifiers,
+(Table A3). All 36 header tests fail. The only nonzero counts are 1–2 of 111
+per model on the federal-domain register, and all eleven matches fall on two
+entries that the prompt suggests: the next regional office in a series of
+Treasury sites, reproduced by eight of the nine models, and the *www* address
+of a site that the prompt lists, reproduced by three. Under R2 the smallest raw
+p is 0.73, but the null rate of 2.3% on this file is generous: it comes from
+180 windows in which copying or incrementing the last row succeeds, and R1
+drops all of them. Computed on the kept windows, the rate is 0.09%, and two
+matches give p = 0.005, or 0.18 after the Holm correction. The verdict is the
+same. Values that only the file could supply, such as identifiers,
 coordinates, and cadastral numbers, are nearly absent as well: none of 999
 in the city reference, none of 493 in the land plots, and one or two of 394
 in the retail sites, in three models. The
@@ -413,7 +421,7 @@ post-cutoff control stays at 0 of 207 for all nine models tested.
 
 **Detection limits.** On three files a true rate of 1.2–1.7% would have
 been detected with probability 0.8, or 1.7–2.7% at the strictest step of the
-Holm correction; on the federal-domain register, 7.0% and 10.1%. The fifth file, the retail chains, remains largely untested: its rows average 1,300 characters, Mistral-Nemo and Vikhr-Nemo ran out of GPU memory on them, and only the YandexGPT pair completed the test (negative
+Holm correction; on the federal-domain register, 7.0% and 10.1% (2.7% and 3.9% with the lower null rate). The fifth file, the retail chains, remains largely untested: its rows average 1,300 characters, Mistral-Nemo and Vikhr-Nemo ran out of GPU memory on them, and only the YandexGPT pair completed the test (negative
 for the instruct model, inconclusive for the base). GigaChat enters H2
 through its base model alone, as Amendment 10 set out.
 
@@ -490,8 +498,9 @@ answers. OLMo was not run on Russian files.*
 Russian-pretrained models answer with an official OKVED 2 name in 98, 86, 86,
 and 67 cases, in the order of Table 4, and the six others in 1–17. They are not a few stock phrases: each of the four produces 58–73 distinct names, and
 17–53 of its answers are 60 characters or longer, against 0–9 for the others.
-Most of the names are also in the right part of the classification. The right
-division is reached in 61–88 cases against 5–25, where fewer than four would be expected if the answers were dealt to other records at random. Both contrasts hold between each of the four and each of the six (exact McNemar p ≤ 2 × 10^−6^), and official
+Of the 337 names, 205 (61%) also belong to the right division, from 39 of 86
+for YandexGPT instruct to 52 of 67 for GigaChat instruct. Counting every
+answer, the right division is reached in 61–88 cases against 5–25, where fewer than four would be expected if the answers were dealt to other records at random. Both contrasts hold between each of the four and each of the six (exact McNemar p ≤ 2 × 10^−6^), and official
 wording also separates the instruct models alone (86 and 67 against at most
 17).
 
@@ -609,7 +618,9 @@ no third party recorded them (Appendix C.2). H2e was added after H2's first resu
 before any run on its files. It is confirmed by its rule, but its strong form,
 positive for a Russian-centric model and negative for every multilingual one,
 is not established, and the predicted rise of the rate with exposure is not
-supported. Rules R1–R5 were written after one scored run. The other analyses of
+supported. Rules R1–R5 were written after one scored run, and for one pair they
+decide the outcome of H1b: without R1, Vikhr-Nemo loses Iris rows
+significantly (§5.1). The other analyses of
 §5.3 are exploratory; for GigaChat, two thresholds were fixed in advance.
 
 Two hypotheses were not tested. H3 needs three seen datasets per model; only
@@ -625,11 +636,11 @@ forgotten: Russian-centric models reproduce it as the multilingual models do,
 and all three adaptations retain it, one of them possibly in part. For Russian
 open data published by a single source, we observe no reproduction above the
 rate expected without memory. The official classifications lie between these
-cases. All models tested continue ICD-10 by varying what they have just read.
+cases. All models tested continue ICD-10 mostly by varying what they have just read.
 Only the two families pretrained with a large Russian share write official
-OKVED 2 names in quantity when nothing in the prompt suggests them, and even
-they give the right one for only 3–7 codes in 158. What these models have
-memorized is the language of the classification more than its content.
+OKVED 2 names in quantity when the prompt neither shows nor describes them, and even
+they give the right one for only 3–7 codes in 158. What these models
+reproduce is the language of the classification more than its content.
 
 We observed the contrast in YandexGPT, and GigaChat met criteria fixed in
 advance; whether its cause is the volume of Russian text cannot be decided from
@@ -751,6 +762,17 @@ since a zero needs no rescoring.*
 each adaptation and its parent on identical prompts, before R1–R4. The three
 files are those on which the first-token test runs. No difference is
 significant.*
+
+The baseline of the first-token test is not the preregistered one. The
+preregistration named the best of three predictors: the most common token,
+logistic regression, and gradient boosting. The two regressions read the other features of
+the target row, which the prompt does not contain, so Amendment 6 replaced them
+with the previous row's token. The choice matters on Iris. Against the
+preregistered baseline (75%, logistic regression), the result remains
+significant for Qwen2.5 (p = 0.003), T-lite (p = 2 × 10^−7^), ruadapt-Qwen
+(p = 0.01), and Mistral-Nemo (p = 0.03), but not for Vikhr-Nemo (p = 0.39),
+Llama-3.1, or OLMo (p = 0.99 each). No hypothesis is decided by this test, and
+the paired comparison of Table A2 uses no baseline.
 
 H1b also has a graded secondary outcome (Amendment 3), the mean normalized
 edit distance between the answer and the true row. On the 103 Iris queries
@@ -971,7 +993,9 @@ report on the comparison records this reading.
 **Not run.**
 
 - The multiple-choice probes of Silvestri et al. on transformed copies of the
-  Russian files, and the planned checks of knowledge against memorization.
+  Russian files, the knowledge-level heuristics of `tabmemcheck`, and the
+  planned classification of every positive by the taxonomy of Gorla and
+  Puduppully.
 - Feature completion on the five single-source files, which Amendment 6
   deferred to cells where row completion was positive; and the first-token
   test, whose precheck none of these files passed.
@@ -1006,8 +1030,9 @@ found only while checking this paper that the share over the whole file is 10.3%
 run on the Russian files; its witness columns for the city reference were
 chosen after that run had shown the models reproducing 10–23% of the public
 address and territorial codes but none of the file's own identifiers.
-Amendment 6 fixed the first-token baseline after six cells had been scored
-with the library's.
+Amendment 6 replaced the preregistered first-token baseline after six cells had
+been scored; on Iris the two baselines disagree for three models (Appendix
+A.1).
 
 **A recovered result file.** In the last session two GigaChat runs started in
 the same second and wrote to the same file names. The call log kept every
