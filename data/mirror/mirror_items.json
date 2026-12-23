@@ -1,0 +1,6553 @@
+{
+ "_what": "The mirror set: the same codes with their official names in Russian and English.",
+ "seed": 42,
+ "order": [
+  "country",
+  "icd10",
+  "industry"
+ ],
+ "sources": {
+  "mkb10_v2.csv": "1557d601328f592f738c2ee543f8d4ea4d32746630ea3e3fab587dc37620b31e",
+  "okved2.csv": "191ed7dbd94ea2841bdd0836d5528e0df3c05f569a3fbafdd466dae81e5b3b84",
+  "nace-rev2.csv": "092f00313430235d5b8ea2007adc298460de0a2868566cbf511ab6a4ca55e4af",
+  "nace_source": "https://raw.githubusercontent.com/datasets/nace/4b50364adaf6c06b5a99722638a30e5493b192a4/data/nace-rev2.csv",
+  "who": "https://icd.who.int/browse10/2019/en/",
+  "attribution": "ICD-10, 2019: World Health Organization. NACE Rev. 2: Eurostat, CC BY 4.0. Country names: Unicode CLDR."
+ },
+ "eligible": {
+  "icd10": {
+   "categories_shared": 1948,
+   "subcategories_eligible": 11816
+  },
+  "industry": {
+   "shared": 949
+  },
+  "country": {
+   "shared": 43
+  }
+ },
+ "items": {
+  "icd10": [
+   {
+    "code": "E12.3",
+    "ru": "Сахарный диабет, связанный с недостаточностью питания с поражениями глаз",
+    "en": "Malnutrition-related diabetes mellitus with ophthalmic complications",
+    "examples": [
+     "A05.3",
+     "N90.1",
+     "A79",
+     "Z30.8",
+     "Y85.0"
+    ]
+   },
+   {
+    "code": "Q96.2",
+    "ru": "Кариотип 46, X с аномальной половой хромосомой, за исключением iso (Xq)",
+    "en": "Karyotype 46,X with abnormal sex chromosome, except iso (Xq)",
+    "examples": [
+     "Z33",
+     "N83.8",
+     "K83",
+     "F31.9",
+     "D31"
+    ]
+   },
+   {
+    "code": "E06.3",
+    "ru": "Аутоиммунный тиреоидит",
+    "en": "Autoimmune thyroiditis",
+    "examples": [
+     "F66.2",
+     "L90.8",
+     "L04.1",
+     "H53",
+     "O71.8"
+    ]
+   },
+   {
+    "code": "T05",
+    "ru": "Травматические ампутации, захватывающие несколько областей тела",
+    "en": "Traumatic amputations involving multiple body regions",
+    "examples": [
+     "Z72.9",
+     "S03",
+     "H92.1",
+     "S39.6",
+     "V74"
+    ]
+   },
+   {
+    "code": "K13.6",
+    "ru": "Гиперплазия слизистой оболочки полости рта вследствие раздражения",
+    "en": "Irritative hyperplasia of oral mucosa",
+    "examples": [
+     "S44.5",
+     "T02",
+     "C78.0",
+     "I07",
+     "E53.1"
+    ]
+   },
+   {
+    "code": "S54.9",
+    "ru": "Травма неуточненного нерва на уровне предплечья",
+    "en": "Injury of unspecified nerve at forearm level",
+    "examples": [
+     "T02",
+     "K43",
+     "B72",
+     "B40.3",
+     "Y06.0"
+    ]
+   },
+   {
+    "code": "D73.3",
+    "ru": "Абсцесс селезенки",
+    "en": "Abscess of spleen",
+    "examples": [
+     "Y85.0",
+     "S04",
+     "Q33",
+     "A23.3",
+     "H04.9"
+    ]
+   },
+   {
+    "code": "X78",
+    "ru": "Преднамеренное самоповреждение острым предметом",
+    "en": "Intentional self-harm by sharp object",
+    "examples": [
+     "V94",
+     "V27",
+     "M53.1",
+     "B40.1",
+     "P72.1"
+    ]
+   },
+   {
+    "code": "P57",
+    "ru": "Ядерная желтуха",
+    "en": "Kernicterus",
+    "examples": [
+     "Z72.9",
+     "Z46.6",
+     "B05",
+     "B40.3",
+     "D05.1"
+    ]
+   },
+   {
+    "code": "F54",
+    "ru": "Психологические и поведенческие факторы, связанные с нарушениями или болезнями, классифицированными в других рубриках",
+    "en": "Psychological and behavioural factors associated with disorders or diseases classified elsewhere",
+    "examples": [
+     "A56.1",
+     "O66",
+     "Z46.0",
+     "Q66.1",
+     "T40"
+    ]
+   },
+   {
+    "code": "D05.1",
+    "ru": "Внутрипротоковая карцинома in situ",
+    "en": "Intraductal carcinoma in situ",
+    "examples": [
+     "Y43",
+     "A23.3",
+     "Z30.8",
+     "F54",
+     "E20"
+    ]
+   },
+   {
+    "code": "O24.4",
+    "ru": "Сахарный диабет, развившийся во время беременности",
+    "en": "Diabetes mellitus arising in pregnancy",
+    "examples": [
+     "S33",
+     "Q33.8",
+     "S13",
+     "T69",
+     "G23.0"
+    ]
+   },
+   {
+    "code": "J82",
+    "ru": "Легочная эозинофилия, не классифицированная в других рубриках",
+    "en": "Pulmonary eosinophilia, not elsewhere classified",
+    "examples": [
+     "S68.2",
+     "G23.0",
+     "S17.8",
+     "F66.2",
+     "I23.6"
+    ]
+   },
+   {
+    "code": "M61.0",
+    "ru": "Миозит оссифицирующий травматический",
+    "en": "Myositis ossificans traumatica",
+    "examples": [
+     "A51.0",
+     "Y43",
+     "A18.3",
+     "S54.9",
+     "N32.4"
+    ]
+   },
+   {
+    "code": "A51.0",
+    "ru": "Первичный сифилис половых органов",
+    "en": "Primary genital syphilis",
+    "examples": [
+     "Z27.0",
+     "S17.8",
+     "M89.0",
+     "K45.1",
+     "C11"
+    ]
+   },
+   {
+    "code": "Y62.0",
+    "ru": "При выполнении хирургической операции",
+    "en": "During surgical operation",
+    "examples": [
+     "H34",
+     "C78.0",
+     "Q66.1",
+     "Q33",
+     "J65"
+    ]
+   },
+   {
+    "code": "S13",
+    "ru": "Вывихи, растяжения, и перенапряжение капсульно-связочного аппарата на уровне шеи",
+    "en": "Dislocation, sprain and strain of joints and ligaments at neck level",
+    "examples": [
+     "V84",
+     "C78.0",
+     "M08.4",
+     "T69",
+     "V19"
+    ]
+   },
+   {
+    "code": "Q99",
+    "ru": "Другие аномалии хромосом, не классифицированные в других рубриках",
+    "en": "Other chromosome abnormalities, not elsewhere classified",
+    "examples": [
+     "C68",
+     "D31",
+     "I83",
+     "A56.2",
+     "S12"
+    ]
+   },
+   {
+    "code": "Q33",
+    "ru": "Врожденные аномалии [пороки развития] легкого",
+    "en": "Congenital malformations of lung",
+    "examples": [
+     "J44.0",
+     "X08",
+     "T12",
+     "H26.0",
+     "D89"
+    ]
+   },
+   {
+    "code": "V82.9",
+    "ru": "Лицо, находившееся в трамвае и пострадавшее в результате неуточненного дорожного несчастного случая",
+    "en": "Occupant of streetcar injured in unspecified traffic accident",
+    "examples": [
+     "M61.0",
+     "X33",
+     "A03.2",
+     "T69",
+     "S17.8"
+    ]
+   },
+   {
+    "code": "Z43.5",
+    "ru": "Уход за цистостомой",
+    "en": "Attention to cystostomy",
+    "examples": [
+     "H04.9",
+     "Q23",
+     "K59",
+     "V81.4",
+     "H26.0"
+    ]
+   },
+   {
+    "code": "N83.8",
+    "ru": "Другие невоспалительные болезни яичника, маточной трубы и широкой связки матки",
+    "en": "Other noninflammatory disorders of ovary, fallopian tube and broad ligament",
+    "examples": [
+     "H04.9",
+     "S17.8",
+     "Z46.0",
+     "S44.5",
+     "H92.1"
+    ]
+   },
+   {
+    "code": "C78.0",
+    "ru": "Вторичное злокачественное новообразование легкого",
+    "en": "Secondary malignant neoplasm of lung",
+    "examples": [
+     "B40.1",
+     "G23.0",
+     "H93.3",
+     "J12",
+     "I83"
+    ]
+   },
+   {
+    "code": "P71.3",
+    "ru": "Неонатальная тетания без дефицита кальция и магния",
+    "en": "Neonatal tetany without calcium or magnesium deficiency",
+    "examples": [
+     "S68.2",
+     "S39.6",
+     "S57",
+     "F03",
+     "X51"
+    ]
+   },
+   {
+    "code": "X33",
+    "ru": "Жертва удара молнии",
+    "en": "Victim of lightning",
+    "examples": [
+     "W76",
+     "E06.3",
+     "A56.1",
+     "Z55.3",
+     "D75"
+    ]
+   },
+   {
+    "code": "L04.1",
+    "ru": "Острый лимфаденит туловища",
+    "en": "Acute lymphadenitis of trunk",
+    "examples": [
+     "G24.3",
+     "H26.0",
+     "V82.9",
+     "A79.9",
+     "R32"
+    ]
+   },
+   {
+    "code": "K56.5",
+    "ru": "Кишечные сращения [спайки] с непроходимостью",
+    "en": "Intestinal adhesions [bands] with obstruction",
+    "examples": [
+     "E20",
+     "W69",
+     "M80.4",
+     "S88",
+     "S57"
+    ]
+   },
+   {
+    "code": "Y57.6",
+    "ru": "Другие диагностические препараты",
+    "en": "Other diagnostic agents",
+    "examples": [
+     "V74",
+     "P28.0",
+     "R02",
+     "S66.8",
+     "V19"
+    ]
+   },
+   {
+    "code": "X91",
+    "ru": "Нападение путем повешения, удушения, удавления",
+    "en": "Assault by hanging, strangulation and suffocation",
+    "examples": [
+     "B88.8",
+     "I67.3",
+     "T05",
+     "H93.3",
+     "P54.0"
+    ]
+   },
+   {
+    "code": "T02",
+    "ru": "Переломы, захватывающие несколько областей тела",
+    "en": "Fractures involving multiple body regions",
+    "examples": [
+     "F66.2",
+     "M80.4",
+     "M51.1",
+     "F28",
+     "A23.3"
+    ]
+   },
+   {
+    "code": "H61",
+    "ru": "Другие болезни наружного уха",
+    "en": "Other disorders of external ear",
+    "examples": [
+     "T02",
+     "B72",
+     "A39.9",
+     "F82",
+     "T12"
+    ]
+   },
+   {
+    "code": "Z46.6",
+    "ru": "Примерка и подгонкае приспособления для мочевыделения",
+    "en": "Fitting and adjustment of urinary device",
+    "examples": [
+     "M23",
+     "E53.1",
+     "E12.3",
+     "B40.3",
+     "F52"
+    ]
+   },
+   {
+    "code": "Q72.8",
+    "ru": "Другие дефекты, укорачивающие нижнюю(ие) конечность(ти)",
+    "en": "Other reduction defects of lower limb(s)",
+    "examples": [
+     "F52",
+     "D09.7",
+     "J69.0",
+     "C68",
+     "S03"
+    ]
+   },
+   {
+    "code": "P52",
+    "ru": "Внутричерепное нетравматическое кровоизлияние у плода и новорожденного",
+    "en": "Intracranial nontraumatic haemorrhage of fetus and newborn",
+    "examples": [
+     "Z58.2",
+     "K56.5",
+     "D05.1",
+     "M53.1",
+     "D67"
+    ]
+   },
+   {
+    "code": "X23",
+    "ru": "Контакт с шершнями, осами и пчелами",
+    "en": "Contact with hornets, wasps and bees",
+    "examples": [
+     "H26.0",
+     "V84",
+     "I20",
+     "D00",
+     "T32.6"
+    ]
+   },
+   {
+    "code": "E75",
+    "ru": "Нарушения обмена сфинголипидов и другие болезни накопления липидов",
+    "en": "Disorders of sphingolipid metabolism and other lipid storage disorders",
+    "examples": [
+     "M72.8",
+     "V94",
+     "N90.1",
+     "M53.1",
+     "H53"
+    ]
+   },
+   {
+    "code": "D09.7",
+    "ru": "Карцинома in situ других уточненных локализаций",
+    "en": "Carcinoma in situ of other specified sites",
+    "examples": [
+     "Z93.8",
+     "F59",
+     "J44.0",
+     "K90",
+     "T05"
+    ]
+   },
+   {
+    "code": "N71.1",
+    "ru": "Хроническая воспалительная болезнь матки",
+    "en": "Chronic inflammatory disease of uterus",
+    "examples": [
+     "T45",
+     "W76",
+     "F05.1",
+     "K13.6",
+     "M08.4"
+    ]
+   },
+   {
+    "code": "Q66.1",
+    "ru": "Пяточно-варусная косолапость",
+    "en": "Talipes calcaneovarus",
+    "examples": [
+     "A74",
+     "T39",
+     "K27",
+     "V74",
+     "A19"
+    ]
+   },
+   {
+    "code": "M80.4",
+    "ru": "Лекарственный остеопороз с патологическим переломом",
+    "en": "Drug-induced osteoporosis with pathological fracture",
+    "examples": [
+     "Q72.8",
+     "R45",
+     "C22",
+     "R64",
+     "O71.8"
+    ]
+   },
+   {
+    "code": "O66",
+    "ru": "Другие виды затрудненных родов",
+    "en": "Other obstructed labour",
+    "examples": [
+     "Y85.0",
+     "H04.9",
+     "M48.8",
+     "A56.2",
+     "F82"
+    ]
+   },
+   {
+    "code": "G47.2",
+    "ru": "Нарушения цикличности сна и бодрствования",
+    "en": "Disorders of the sleep-wake schedule",
+    "examples": [
+     "C22",
+     "R02",
+     "S88",
+     "T02",
+     "T69"
+    ]
+   },
+   {
+    "code": "H93.3",
+    "ru": "Болезни слухового нерва",
+    "en": "Disorders of acoustic nerve",
+    "examples": [
+     "I07",
+     "Z72.9",
+     "B92",
+     "N41",
+     "Z30.8"
+    ]
+   },
+   {
+    "code": "A79",
+    "ru": "Другие риккетсиозы",
+    "en": "Other rickettsioses",
+    "examples": [
+     "E20",
+     "H93.3",
+     "K35",
+     "H20.8",
+     "N90.1"
+    ]
+   },
+   {
+    "code": "V81.4",
+    "ru": "Лицо, находившееся в поезде или железнодорожном транспортном средстве и пострадавшее при посадке на поезд или железнодорожное средство или выходе из них",
+    "en": "Person injured while boarding or alighting from railway train or railway vehicle",
+    "examples": [
+     "Z40",
+     "Z33",
+     "T40",
+     "Z27.0",
+     "S57"
+    ]
+   },
+   {
+    "code": "M72.8",
+    "ru": "Другие фибробластические нарушения",
+    "en": "Other fibroblastic disorders",
+    "examples": [
+     "K05.0",
+     "N05",
+     "B15",
+     "R45",
+     "C11"
+    ]
+   },
+   {
+    "code": "B95",
+    "ru": "Стрептококки и стафилококки как причина болезней, классифицированных в других рубриках",
+    "en": "Streptococcus and staphylococcus as the cause of diseases classified to other chapters",
+    "examples": [
+     "K86",
+     "A03.2",
+     "F52",
+     "L04.1",
+     "C78.0"
+    ]
+   },
+   {
+    "code": "H34",
+    "ru": "Окклюзии сосудов сетчатки",
+    "en": "Retinal vascular occlusions",
+    "examples": [
+     "W76",
+     "N81.2",
+     "K56.5",
+     "C78.0",
+     "R27"
+    ]
+   },
+   {
+    "code": "I07",
+    "ru": "Ревматические болезни трехстворчатого клапана",
+    "en": "Rheumatic tricuspid valve diseases",
+    "examples": [
+     "K13.6",
+     "W00",
+     "K86",
+     "G25.8",
+     "K56.5"
+    ]
+   },
+   {
+    "code": "Y01",
+    "ru": "Нападение путем сталкивания с высоты",
+    "en": "Assault by pushing from high place",
+    "examples": [
+     "C22",
+     "W67",
+     "S33",
+     "W69",
+     "Z04.6"
+    ]
+   },
+   {
+    "code": "L12.2",
+    "ru": "Хроническая буллезная болезнь у детей",
+    "en": "Chronic bullous disease of childhood",
+    "examples": [
+     "A56.2",
+     "K56.5",
+     "S79.8",
+     "H20.8",
+     "V27"
+    ]
+   },
+   {
+    "code": "F59",
+    "ru": "Поведенческие синдромы, связанные с физиологическими нарушениями и физическими факторами неуточненные",
+    "en": "Unspecified behavioural syndromes associated with physiological disturbances and physical factors",
+    "examples": [
+     "E20",
+     "B40",
+     "P57",
+     "A39.9",
+     "A05.3"
+    ]
+   },
+   {
+    "code": "H26.0",
+    "ru": "Детская, юношеская и пресенильная катаракта",
+    "en": "Infantile, juvenile and presenile cataract",
+    "examples": [
+     "Z33",
+     "I83",
+     "M53.1",
+     "F40.2",
+     "N17"
+    ]
+   },
+   {
+    "code": "Y06.0",
+    "ru": "Супругом или партнером",
+    "en": "By spouse or partner",
+    "examples": [
+     "O71.8",
+     "F03",
+     "S75",
+     "Z46.6",
+     "I23.6"
+    ]
+   },
+   {
+    "code": "Y84.0",
+    "ru": "Катетеризация сердца",
+    "en": "Cardiac catheterization",
+    "examples": [
+     "Z33",
+     "W65",
+     "P52",
+     "F05.1",
+     "B72"
+    ]
+   },
+   {
+    "code": "I23.6",
+    "ru": "Тромбоз предсердия, ушка предсердия и желудочка сердца как текущее осложнение острого инфаркта миокарда",
+    "en": "Thrombosis of atrium, auricular appendage, and ventricle as current complications following acute myocardial infarction",
+    "examples": [
+     "S39.6",
+     "C68",
+     "G25.8",
+     "A74",
+     "M88.9"
+    ]
+   },
+   {
+    "code": "Z93.8",
+    "ru": "Наличие другого искусственного отверстия",
+    "en": "Other artificial opening status",
+    "examples": [
+     "R27",
+     "D67",
+     "M48.8",
+     "L74.8",
+     "F31.9"
+    ]
+   },
+   {
+    "code": "Y43",
+    "ru": "Препараты преимущественно системного действия",
+    "en": "Primarily systemic agents",
+    "examples": [
+     "Q96.2",
+     "N41",
+     "G23.0",
+     "K83",
+     "H11.0"
+    ]
+   },
+   {
+    "code": "M53.1",
+    "ru": "Шейно-плечевой синдром",
+    "en": "Cervicobrachial syndrome",
+    "examples": [
+     "B15",
+     "Z40",
+     "A74",
+     "J44.0",
+     "Z04.0"
+    ]
+   },
+   {
+    "code": "Q12",
+    "ru": "Врожденные аномалии [пороки развития] хрусталика",
+    "en": "Congenital lens malformations",
+    "examples": [
+     "T39",
+     "N81.2",
+     "A03.2",
+     "S04.6",
+     "T69"
+    ]
+   },
+   {
+    "code": "S12",
+    "ru": "Перелом шейного отдела позвоночника",
+    "en": "Fracture of neck",
+    "examples": [
+     "A65",
+     "J12",
+     "D86",
+     "Q96.2",
+     "F07.0"
+    ]
+   },
+   {
+    "code": "F40.2",
+    "ru": "Специфические (изолированные) фобии",
+    "en": "Specific (isolated) phobias",
+    "examples": [
+     "K86",
+     "S17.8",
+     "P57",
+     "T05",
+     "D73.3"
+    ]
+   },
+   {
+    "code": "D17.0",
+    "ru": "Доброкачественное новообразование жировой ткани кожи и подкожной клетчатки головы, лица и шеи",
+    "en": "Benign lipomatous neoplasm of skin and subcutaneous tissue of head, face and neck",
+    "examples": [
+     "H93.3",
+     "G23.0",
+     "S30",
+     "E03.5",
+     "W76"
+    ]
+   },
+   {
+    "code": "K83",
+    "ru": "Другие болезни желчевыводящих путей",
+    "en": "Other diseases of biliary tract",
+    "examples": [
+     "M23",
+     "S66.8",
+     "W67",
+     "S79.8",
+     "A23.3"
+    ]
+   },
+   {
+    "code": "D86",
+    "ru": "Саркоидоз",
+    "en": "Sarcoidosis",
+    "examples": [
+     "Y59.3",
+     "B95",
+     "Z58.2",
+     "H20.8",
+     "K45.1"
+    ]
+   },
+   {
+    "code": "C48",
+    "ru": "Злокачественное новообразование забрюшинного пространства и брюшины",
+    "en": "Malignant neoplasm of retroperitoneum and peritoneum",
+    "examples": [
+     "A56.1",
+     "X51",
+     "L12.2",
+     "Z50.3",
+     "N05"
+    ]
+   },
+   {
+    "code": "K45.1",
+    "ru": "Другая уточненная грыжа брюшной полости с гангреной",
+    "en": "Other specified abdominal hernia with gangrene",
+    "examples": [
+     "X62",
+     "E03.5",
+     "A51.0",
+     "W76",
+     "Z63"
+    ]
+   },
+   {
+    "code": "M18",
+    "ru": "Артроз первого запястно-пястного сустава",
+    "en": "Arthrosis of first carpometacarpal joint",
+    "examples": [
+     "B92",
+     "P52",
+     "N05",
+     "Y85.0",
+     "V19"
+    ]
+   },
+   {
+    "code": "P83.0",
+    "ru": "Склерема новорожденного",
+    "en": "Sclerema neonatorum",
+    "examples": [
+     "H34",
+     "Y85.0",
+     "X08",
+     "I67.3",
+     "C22"
+    ]
+   },
+   {
+    "code": "G40",
+    "ru": "Эпилепсия",
+    "en": "Epilepsy",
+    "examples": [
+     "O66",
+     "I83",
+     "S12",
+     "L04.1",
+     "B40.1"
+    ]
+   },
+   {
+    "code": "H16",
+    "ru": "Кератит",
+    "en": "Keratitis",
+    "examples": [
+     "M48.8",
+     "P52",
+     "F79",
+     "Z46.6",
+     "S03"
+    ]
+   },
+   {
+    "code": "M89.0",
+    "ru": "Алгонейродистрофия",
+    "en": "Algoneurodystrophy",
+    "examples": [
+     "Z63",
+     "I60.1",
+     "G25.8",
+     "F52",
+     "Z55.3"
+    ]
+   },
+   {
+    "code": "T12",
+    "ru": "Перелом нижней конечности на неуточненном уровне",
+    "en": "Fracture of lower limb, level unspecified",
+    "examples": [
+     "B76",
+     "H25",
+     "P83.0",
+     "N81.2",
+     "C45"
+    ]
+   },
+   {
+    "code": "Z04.0",
+    "ru": "Тест на содержание в крови алкоголя и наркотических веществ",
+    "en": "Blood-alcohol and blood-drug test",
+    "examples": [
+     "H93.3",
+     "S88",
+     "Y84.0",
+     "X33",
+     "D73.3"
+    ]
+   },
+   {
+    "code": "Z40",
+    "ru": "Профилактическое хирургическое вмешательство",
+    "en": "Prophylactic surgery",
+    "examples": [
+     "A65",
+     "E06.3",
+     "S03",
+     "B72",
+     "C96.7"
+    ]
+   },
+   {
+    "code": "B05",
+    "ru": "Корь",
+    "en": "Measles",
+    "examples": [
+     "M80.4",
+     "X78",
+     "T98.2",
+     "A79.9",
+     "K35"
+    ]
+   },
+   {
+    "code": "J65",
+    "ru": "Пневмокониоз, связанный с туберкулезом",
+    "en": "Pneumoconiosis associated with tuberculosis",
+    "examples": [
+     "T69",
+     "N83.8",
+     "K12",
+     "Q33.8",
+     "D73.3"
+    ]
+   },
+   {
+    "code": "A05.3",
+    "ru": "Пищевое отравление, вызванное Vibrio parahaemolyticus",
+    "en": "Foodborne Vibrio parahaemolyticus intoxication",
+    "examples": [
+     "W67",
+     "V19",
+     "X23",
+     "F42",
+     "C11"
+    ]
+   },
+   {
+    "code": "B15",
+    "ru": "Острый гепатит A",
+    "en": "Acute hepatitis A",
+    "examples": [
+     "J46",
+     "Q23",
+     "S68.2",
+     "I07",
+     "D17.0"
+    ]
+   },
+   {
+    "code": "M08.4",
+    "ru": "Пауциартикулярный юношеский артрит",
+    "en": "Pauciarticular juvenile arthritis",
+    "examples": [
+     "L90.8",
+     "I40.9",
+     "S12",
+     "T03.2",
+     "H26.0"
+    ]
+   },
+   {
+    "code": "V88.3",
+    "ru": "Лицо, пострадавшее при столкновении (недорожном) легкового автомобиля с автобусом",
+    "en": "Person injured in collision between car and bus, nontraffic",
+    "examples": [
+     "H92.1",
+     "C24",
+     "D86",
+     "T32",
+     "Q23"
+    ]
+   },
+   {
+    "code": "K59",
+    "ru": "Другие функциональные кишечные нарушения",
+    "en": "Other functional intestinal disorders",
+    "examples": [
+     "M88.9",
+     "B72",
+     "N90.1",
+     "N17",
+     "H16"
+    ]
+   },
+   {
+    "code": "E83.4",
+    "ru": "Нарушения обмена магния",
+    "en": "Disorders of magnesium metabolism",
+    "examples": [
+     "F60.4",
+     "Y62.0",
+     "Z04.0",
+     "P71.3",
+     "F65"
+    ]
+   },
+   {
+    "code": "T03.2",
+    "ru": "Вывихи, растяжения и перенапряжения капсульно-связочного аппарата суставов нескольких областей верхней(их) конечности(ей)",
+    "en": "Dislocations, sprains and strains involving multiple regions of upper limb(s)",
+    "examples": [
+     "Q66.1",
+     "B76",
+     "D73.3",
+     "J69.0",
+     "G24.3"
+    ]
+   },
+   {
+    "code": "T39",
+    "ru": "Отравление неопиоидными анальгезирующими, жаропонижающими и противоревматическими средствами",
+    "en": "Poisoning by nonopioid analgesics, antipyretics and antirheumatics",
+    "examples": [
+     "F28",
+     "Y57.6",
+     "H61",
+     "F66.2",
+     "F65"
+    ]
+   },
+   {
+    "code": "I67.3",
+    "ru": "Прогрессирующая сосудистая лейкоэнцефалопатия",
+    "en": "Progressive vascular leukoencephalopathy",
+    "examples": [
+     "M24",
+     "Z46.6",
+     "Y57.6",
+     "D09.7",
+     "Z40"
+    ]
+   },
+   {
+    "code": "A23.3",
+    "ru": "Бруцеллез, вызванный Brucella canis",
+    "en": "Brucellosis due to Brucella canis",
+    "examples": [
+     "G40",
+     "I40.9",
+     "I07",
+     "X33",
+     "Z43.5"
+    ]
+   },
+   {
+    "code": "S88",
+    "ru": "Травматическая ампутация голени",
+    "en": "Traumatic amputation of lower leg",
+    "examples": [
+     "F79",
+     "D75",
+     "E61.7",
+     "A19",
+     "I23.6"
+    ]
+   },
+   {
+    "code": "N32",
+    "ru": "Другие поражения мочевого пузыря",
+    "en": "Other disorders of bladder",
+    "examples": [
+     "X62",
+     "K56.5",
+     "V27",
+     "I60.1",
+     "S54.9"
+    ]
+   },
+   {
+    "code": "S04",
+    "ru": "Травма черепных нервов",
+    "en": "Injury of cranial nerves",
+    "examples": [
+     "H20.8",
+     "Z43.5",
+     "K27",
+     "T40",
+     "N83.8"
+    ]
+   },
+   {
+    "code": "Y59.3",
+    "ru": "Иммуноглобулин",
+    "en": "Immunoglobulin",
+    "examples": [
+     "Q12",
+     "I20",
+     "H20.8",
+     "X51",
+     "D89.0"
+    ]
+   },
+   {
+    "code": "M72.1",
+    "ru": "Соединительнотканные узелки на тыльной поверхности пальцев",
+    "en": "Knuckle pads",
+    "examples": [
+     "S88",
+     "N05",
+     "K86",
+     "F66.2",
+     "S66.8"
+    ]
+   },
+   {
+    "code": "H04.9",
+    "ru": "Болезнь слезного аппарата неуточненная",
+    "en": "Disorder of lacrimal system, unspecified",
+    "examples": [
+     "A79",
+     "Y01",
+     "K59",
+     "E06.3",
+     "A03.2"
+    ]
+   },
+   {
+    "code": "H53",
+    "ru": "Расстройства зрения",
+    "en": "Visual disturbances",
+    "examples": [
+     "I07",
+     "L90.8",
+     "S01.4",
+     "S03",
+     "Z50.3"
+    ]
+   },
+   {
+    "code": "S68.2",
+    "ru": "Травматическая ампутация двух и более пальцев кисти (полная/частичная)",
+    "en": "Traumatic amputation of two or more fingers alone (complete)(partial)",
+    "examples": [
+     "A18.3",
+     "F54",
+     "Q72.8",
+     "H04.9",
+     "H53"
+    ]
+   },
+   {
+    "code": "C83.7",
+    "ru": "Опухоль Беркитта",
+    "en": "Burkitt lymphoma",
+    "examples": [
+     "Z46.0",
+     "Z50.3",
+     "V94",
+     "D00",
+     "Q96.2"
+    ]
+   },
+   {
+    "code": "F05.1",
+    "ru": "Делирий на фоне деменции",
+    "en": "Delirium superimposed on dementia",
+    "examples": [
+     "G47.2",
+     "I44.3",
+     "S33",
+     "P83.0",
+     "Q72.8"
+    ]
+   },
+   {
+    "code": "T45",
+    "ru": "Отравление препаратами преимущественно системного действия и гематологическими агентами, не классифицированное в других рубриках",
+    "en": "Poisoning by primarily systemic and haematological agents, not elsewhere classified",
+    "examples": [
+     "F59",
+     "C96.7",
+     "P57",
+     "I44.3",
+     "D73.3"
+    ]
+   },
+   {
+    "code": "E61.7",
+    "ru": "Недостаточность многих элементов питания",
+    "en": "Deficiency of multiple nutrient elements",
+    "examples": [
+     "H11.0",
+     "F79",
+     "Q73",
+     "H93.3",
+     "M53.1"
+    ]
+   },
+   {
+    "code": "Q33.8",
+    "ru": "Другие врожденные аномалии легкого",
+    "en": "Other congenital malformations of lung",
+    "examples": [
+     "F28",
+     "S30",
+     "P52",
+     "S39.6",
+     "F40.2"
+    ]
+   },
+   {
+    "code": "S30",
+    "ru": "Поверхностная травма живота, нижней части спины и таза",
+    "en": "Superficial injury of abdomen, lower back and pelvis",
+    "examples": [
+     "P57",
+     "A23.3",
+     "N71.1",
+     "M53.1",
+     "P71.3"
+    ]
+   },
+   {
+    "code": "N90.1",
+    "ru": "Умеренная дисплазия вульвы",
+    "en": "Moderate vulvar dysplasia",
+    "examples": [
+     "T32",
+     "Z27.0",
+     "F07.0",
+     "P52",
+     "H16"
+    ]
+   },
+   {
+    "code": "N41",
+    "ru": "Воспалительные болезни предстательной железы",
+    "en": "Inflammatory diseases of prostate",
+    "examples": [
+     "T12",
+     "Z46.0",
+     "Y06.0",
+     "X33",
+     "H04.9"
+    ]
+   },
+   {
+    "code": "X51",
+    "ru": "Путешествия и передвижения",
+    "en": "Travel and motion",
+    "examples": [
+     "J12",
+     "C45",
+     "R32",
+     "M08.4",
+     "Z72.9"
+    ]
+   },
+   {
+    "code": "S75",
+    "ru": "Травма кровеносных сосудов на уровне тазобедренного сустава и бедра",
+    "en": "Injury of blood vessels at hip and thigh level",
+    "examples": [
+     "Z55.3",
+     "L50.2",
+     "F79",
+     "F42",
+     "H92.1"
+    ]
+   },
+   {
+    "code": "X62",
+    "ru": "Преднамеренное самоотравление и воздействие наркотиками и психодислептиками [галлюциногенами], не классифицированные в других рубриках",
+    "en": "Intentional self-poisoning by and exposure to narcotics and psychodysleptics [hallucinogens], not elsewhere classified",
+    "examples": [
+     "F07.0",
+     "G25.8",
+     "I40.9",
+     "Y06.0",
+     "P83.0"
+    ]
+   },
+   {
+    "code": "F31.9",
+    "ru": "Биполярное аффективное расстройство неуточненное",
+    "en": "Bipolar affective disorder, unspecified",
+    "examples": [
+     "M72.8",
+     "H26.0",
+     "J12",
+     "Z33",
+     "A03.2"
+    ]
+   },
+   {
+    "code": "Y85.0",
+    "ru": "Последствия несчастного случая, связанного с мототранспортным средством",
+    "en": "Sequelae of motor-vehicle accident",
+    "examples": [
+     "T32",
+     "A05.3",
+     "G25.8",
+     "X91",
+     "Z63"
+    ]
+   },
+   {
+    "code": "G25.8",
+    "ru": "Другие уточненные экстрапирамидные и двигательные нарушения",
+    "en": "Other specified extrapyramidal and movement disorders",
+    "examples": [
+     "Q23",
+     "W67",
+     "K90",
+     "K59",
+     "A79"
+    ]
+   },
+   {
+    "code": "K43",
+    "ru": "Грыжа передней брюшной стенки",
+    "en": "Ventral hernia",
+    "examples": [
+     "M18.9",
+     "Y84.0",
+     "P72.1",
+     "F92",
+     "A65"
+    ]
+   },
+   {
+    "code": "S49.9",
+    "ru": "Травма плечевого пояса и плеча неуточненная",
+    "en": "Unspecified injury of shoulder and upper arm",
+    "examples": [
+     "H25",
+     "O71.8",
+     "C34",
+     "Z50.3",
+     "Q23"
+    ]
+   },
+   {
+    "code": "F82",
+    "ru": "Специфические расстройства развития моторной функции",
+    "en": "Specific developmental disorder of motor function",
+    "examples": [
+     "T12",
+     "S66.8",
+     "T39",
+     "J69.0",
+     "X91"
+    ]
+   },
+   {
+    "code": "S17.8",
+    "ru": "Размозжение других частей шеи",
+    "en": "Crushing injury of other parts of neck",
+    "examples": [
+     "W69",
+     "F31.9",
+     "K05.0",
+     "Y06.0",
+     "M24"
+    ]
+   },
+   {
+    "code": "V84",
+    "ru": "Лицо, находившееся в специальном транспортном средстве, используемом преимущественно в сельском хозяйстве, пострадавшее в результате транспортного несчастного случая",
+    "en": "Occupant of special vehicle mainly used in agriculture injured in transport accident",
+    "examples": [
+     "H53",
+     "E61.7",
+     "A03.2",
+     "B76",
+     "B40"
+    ]
+   },
+   {
+    "code": "I83",
+    "ru": "Варикозное расширение вен нижних конечностей",
+    "en": "Varicose veins of lower extremities",
+    "examples": [
+     "S13",
+     "K05.0",
+     "H93.3",
+     "D75",
+     "P57"
+    ]
+   },
+   {
+    "code": "H20.8",
+    "ru": "Другие иридоциклиты",
+    "en": "Other iridocyclitis",
+    "examples": [
+     "R52.9",
+     "P83.0",
+     "V94",
+     "F82",
+     "V88.3"
+    ]
+   },
+   {
+    "code": "A65",
+    "ru": "Невенерический сифилис",
+    "en": "Nonvenereal syphilis",
+    "examples": [
+     "C96.7",
+     "V65",
+     "P54.0",
+     "R32",
+     "M23"
+    ]
+   },
+   {
+    "code": "B92",
+    "ru": "Последствия лепры",
+    "en": "Sequelae of leprosy",
+    "examples": [
+     "H53",
+     "S75",
+     "X78",
+     "T02",
+     "H34"
+    ]
+   },
+   {
+    "code": "C34",
+    "ru": "Злокачественное новообразование бронхов и легкого",
+    "en": "Malignant neoplasm of bronchus and lung",
+    "examples": [
+     "W76",
+     "T39",
+     "S17.8",
+     "I60.1",
+     "I07"
+    ]
+   },
+   {
+    "code": "K05.0",
+    "ru": "Острый гингивит",
+    "en": "Acute gingivitis",
+    "examples": [
+     "F05.1",
+     "C48",
+     "V82.9",
+     "Y43",
+     "J44.0"
+    ]
+   },
+   {
+    "code": "B40.3",
+    "ru": "Кожный бластомикоз",
+    "en": "Cutaneous blastomycosis",
+    "examples": [
+     "E61.7",
+     "N71.1",
+     "Q23",
+     "T03.2",
+     "Z46.6"
+    ]
+   },
+   {
+    "code": "F42",
+    "ru": "Обсессивно-компульсивное расстройство",
+    "en": "Obsessive-compulsive disorder",
+    "examples": [
+     "E06.3",
+     "T39",
+     "A79.9",
+     "P72.1",
+     "S88"
+    ]
+   },
+   {
+    "code": "C68",
+    "ru": "Злокачественное новообразование других и неуточненных мочевых органов",
+    "en": "Malignant neoplasm of other and unspecified urinary organs",
+    "examples": [
+     "I23.6",
+     "O71.8",
+     "Z58.2",
+     "B72",
+     "T39"
+    ]
+   },
+   {
+    "code": "F66.2",
+    "ru": "Расстройство сексуальных отношений",
+    "en": "Sexual relationship disorder",
+    "examples": [
+     "P93",
+     "D17.0",
+     "G24.3",
+     "Q99",
+     "N41"
+    ]
+   },
+   {
+    "code": "O71.8",
+    "ru": "Другие уточненные акушерские травмы",
+    "en": "Other specified obstetric trauma",
+    "examples": [
+     "Z40",
+     "M24",
+     "Z93.8",
+     "F79",
+     "Y43"
+    ]
+   },
+   {
+    "code": "Z72.9",
+    "ru": "Проблема, связанная с образом жизни, неуточненная",
+    "en": "Problem related to lifestyle, unspecified",
+    "examples": [
+     "Y57.6",
+     "F03",
+     "J65",
+     "V19",
+     "J46"
+    ]
+   },
+   {
+    "code": "S44.5",
+    "ru": "Травма кожного чувствительного нерва на уровне плечевого пояса и плеча",
+    "en": "Injury of cutaneous sensory nerve at shoulder and upper arm level",
+    "examples": [
+     "H25",
+     "N81.2",
+     "X08",
+     "Z99.3",
+     "N83.8"
+    ]
+   },
+   {
+    "code": "Y57",
+    "ru": "Другие и неуточненные лекарственные средства и медикаменты",
+    "en": "Other and unspecified drugs and medicaments",
+    "examples": [
+     "S01.4",
+     "X08",
+     "T40",
+     "H20.8",
+     "Z27.0"
+    ]
+   },
+   {
+    "code": "Z46.0",
+    "ru": "Примерка и подгонка очков и контактных линз",
+    "en": "Fitting and adjustment of spectacles and contact lenses",
+    "examples": [
+     "N17",
+     "A65",
+     "A23.3",
+     "E03.5",
+     "H26.0"
+    ]
+   },
+   {
+    "code": "W65",
+    "ru": "Утопление и погружение под воду во время принятия ванны",
+    "en": "Drowning and submersion while in bath-tub",
+    "examples": [
+     "L12.2",
+     "J82",
+     "G23.0",
+     "S44.5",
+     "Y57"
+    ]
+   },
+   {
+    "code": "V27",
+    "ru": "Мотоциклист, пострадавший при столкновении с закрепленным или стационарным объектом",
+    "en": "Motorcycle rider injured in collision with fixed or stationary object",
+    "examples": [
+     "O24.4",
+     "T12",
+     "S49.9",
+     "Z46.6",
+     "Q72.8"
+    ]
+   },
+   {
+    "code": "F92",
+    "ru": "Смешанные расстройства поведения и эмоций",
+    "en": "Mixed disorders of conduct and emotions",
+    "examples": [
+     "C68",
+     "V81.4",
+     "S79.8",
+     "A23.3",
+     "W00"
+    ]
+   },
+   {
+    "code": "R89",
+    "ru": "Отклонения от нормы, выявленные при исследовании препаратов из других органов, систем и тканей",
+    "en": "Abnormal findings in specimens from other organs, systems and tissues",
+    "examples": [
+     "E61.7",
+     "S12",
+     "A56.1",
+     "S54.9",
+     "T12"
+    ]
+   },
+   {
+    "code": "M51.1",
+    "ru": "Поражение межпозвоночных дисков поясничного и других отделов с радикулопатией",
+    "en": "Lumbar and other intervertebral disc disorders with radiculopathy",
+    "examples": [
+     "K13.6",
+     "F60.4",
+     "I60.1",
+     "D31",
+     "Z63"
+    ]
+   },
+   {
+    "code": "E61.4",
+    "ru": "Недостаточность хрома",
+    "en": "Chromium deficiency",
+    "examples": [
+     "T05",
+     "T69",
+     "F66.2",
+     "B05",
+     "D09.7"
+    ]
+   },
+   {
+    "code": "K27",
+    "ru": "Пептическая язва неуточненной локализации",
+    "en": "Peptic ulcer, site unspecified",
+    "examples": [
+     "V29",
+     "G25.8",
+     "D05.1",
+     "S39.6",
+     "D00"
+    ]
+   },
+   {
+    "code": "C22",
+    "ru": "Злокачественное новообразование печени и внутрипеченочных желчных протоков",
+    "en": "Malignant neoplasm of liver and intrahepatic bile ducts",
+    "examples": [
+     "H25",
+     "A56.2",
+     "D05.1",
+     "N32",
+     "T40"
+    ]
+   },
+   {
+    "code": "F79",
+    "ru": "Умственная отсталость неуточненная",
+    "en": "Unspecified mental retardation",
+    "examples": [
+     "K13.6",
+     "Q33",
+     "Z46.0",
+     "L04.1",
+     "N81.2"
+    ]
+   },
+   {
+    "code": "H11.0",
+    "ru": "Птеригий",
+    "en": "Pterygium",
+    "examples": [
+     "M48.8",
+     "V84",
+     "P72.1",
+     "E83.4",
+     "B05"
+    ]
+   },
+   {
+    "code": "R52.9",
+    "ru": "Боль неуточненная",
+    "en": "Pain, unspecified",
+    "examples": [
+     "K59",
+     "E53.1",
+     "N32",
+     "N41",
+     "Z43.5"
+    ]
+   },
+   {
+    "code": "M23",
+    "ru": "Внутрисуставные поражения колена",
+    "en": "Internal derangement of knee",
+    "examples": [
+     "Z58.2",
+     "G23.0",
+     "S88",
+     "K27",
+     "B76"
+    ]
+   },
+   {
+    "code": "A56.2",
+    "ru": "Хламидийная инфекция мочеполового тракта неуточненная",
+    "en": "Chlamydial infection of genitourinary tract, unspecified",
+    "examples": [
+     "J82",
+     "S75",
+     "M08.4",
+     "Z99.3",
+     "F42"
+    ]
+   },
+   {
+    "code": "H92.1",
+    "ru": "Оторея",
+    "en": "Otorrhoea",
+    "examples": [
+     "E61.4",
+     "C24",
+     "T40",
+     "I40.9",
+     "Q72.8"
+    ]
+   },
+   {
+    "code": "I44.3",
+    "ru": "Другая и неуточненная предсердно-желудочковая блокада",
+    "en": "Other and unspecified atrioventricular block",
+    "examples": [
+     "D89",
+     "E61.7",
+     "F65",
+     "T98.2",
+     "K56.5"
+    ]
+   },
+   {
+    "code": "K35",
+    "ru": "Острый аппендицит",
+    "en": "Acute appendicitis",
+    "examples": [
+     "P57",
+     "Q12",
+     "M61.0",
+     "D89",
+     "E06.3"
+    ]
+   },
+   {
+    "code": "D00",
+    "ru": "Карцинома in situ полости рта, пищевода и желудка",
+    "en": "Carcinoma in situ of oral cavity, oesophagus and stomach",
+    "examples": [
+     "Q66.1",
+     "X91",
+     "S88",
+     "Z33",
+     "A39.9"
+    ]
+   },
+   {
+    "code": "Q13.1",
+    "ru": "Отсутствие радужки",
+    "en": "Absence of iris",
+    "examples": [
+     "B88.8",
+     "C34",
+     "K83",
+     "I07",
+     "L04.1"
+    ]
+   },
+   {
+    "code": "C45",
+    "ru": "Мезотелиома",
+    "en": "Mesothelioma",
+    "examples": [
+     "Y01",
+     "D67",
+     "S39.6",
+     "W76",
+     "T45"
+    ]
+   },
+   {
+    "code": "K12",
+    "ru": "Стоматит и родственные поражения",
+    "en": "Stomatitis and related lesions",
+    "examples": [
+     "V74",
+     "T69",
+     "Q13.1",
+     "Q96.2",
+     "J12"
+    ]
+   },
+   {
+    "code": "A56.1",
+    "ru": "Хламидийные инфекции органов малого таза и других мочеполовых органов",
+    "en": "Chlamydial infection of pelviperitoneum and other genitourinary organs",
+    "examples": [
+     "D31",
+     "M61.0",
+     "P83.0",
+     "X08",
+     "V02"
+    ]
+   },
+   {
+    "code": "F03",
+    "ru": "Деменция неуточненная",
+    "en": "Unspecified dementia",
+    "examples": [
+     "J82",
+     "T02",
+     "M61.0",
+     "V88.3",
+     "Z43.5"
+    ]
+   },
+   {
+    "code": "Z30.8",
+    "ru": "Другой вид наблюдения за применением контрацепции",
+    "en": "Other contraceptive management",
+    "examples": [
+     "H16",
+     "S04",
+     "R45",
+     "B76",
+     "M88.9"
+    ]
+   },
+   {
+    "code": "Z58.2",
+    "ru": "Воздействие загрязнения воды",
+    "en": "Exposure to water pollution",
+    "examples": [
+     "D89",
+     "N41",
+     "T12",
+     "T32",
+     "M72.8"
+    ]
+   },
+   {
+    "code": "K90",
+    "ru": "Нарушение всасывания в кишечнике",
+    "en": "Intestinal malabsorption",
+    "examples": [
+     "F65",
+     "N71.1",
+     "V94",
+     "O71.8",
+     "Q72.8"
+    ]
+   },
+   {
+    "code": "G24.3",
+    "ru": "Спастическая кривошея",
+    "en": "Spasmodic torticollis",
+    "examples": [
+     "Q72.8",
+     "T03.2",
+     "L50.2",
+     "N71.1",
+     "P28.0"
+    ]
+   },
+   {
+    "code": "S01.4",
+    "ru": "Открытая рана щеки и височно-нижнечелюстной области",
+    "en": "Open wound of cheek and temporomandibular area",
+    "examples": [
+     "C96.7",
+     "K86",
+     "P54.0",
+     "F65",
+     "H20.8"
+    ]
+   },
+   {
+    "code": "J70.8",
+    "ru": "Респираторные состояния, вызванные другими уточненными внешними агентами",
+    "en": "Respiratory conditions due to other specified external agents",
+    "examples": [
+     "B76",
+     "A65",
+     "R27",
+     "Q72.8",
+     "K27"
+    ]
+   },
+   {
+    "code": "M24",
+    "ru": "Другие специфические поражения суставов",
+    "en": "Other specific joint derangements",
+    "examples": [
+     "D00",
+     "C48",
+     "Z63",
+     "V27",
+     "V03"
+    ]
+   },
+   {
+    "code": "Z63",
+    "ru": "Другие проблемы, связанные с близкими людьми, включая семейные обстоятельства",
+    "en": "Other problems related to primary support group, including family circumstances",
+    "examples": [
+     "R89",
+     "J65",
+     "S88",
+     "B72",
+     "S33"
+    ]
+   },
+   {
+    "code": "E20",
+    "ru": "Гипопаратиреоз",
+    "en": "Hypoparathyroidism",
+    "examples": [
+     "Z46.0",
+     "S12",
+     "L04.1",
+     "H16",
+     "T32.6"
+    ]
+   },
+   {
+    "code": "V94",
+    "ru": "Другие и неуточненные несчастные случаи на водном транспорте",
+    "en": "Other and unspecified water transport accidents",
+    "examples": [
+     "A05.3",
+     "Z48.9",
+     "C78.0",
+     "H53",
+     "C45"
+    ]
+   },
+   {
+    "code": "C96.7",
+    "ru": "Другие уточненные злокачественные новообразования лимфоидной, кроветворной и родственных им тканей",
+    "en": "Other specified malignant neoplasms of lymphoid, haematopoietic and related tissue",
+    "examples": [
+     "D89",
+     "D31",
+     "K83",
+     "R64",
+     "T40"
+    ]
+   },
+   {
+    "code": "W00",
+    "ru": "Падение на поверхности одного уровня, покрытой льдом или снегом",
+    "en": "Fall on same level involving ice and snow",
+    "examples": [
+     "A60",
+     "N81.2",
+     "H26.0",
+     "V03",
+     "V82.9"
+    ]
+   },
+   {
+    "code": "T98.2",
+    "ru": "Последствие некоторых ранних осложнений травмы",
+    "en": "Sequelae of certain early complications of trauma",
+    "examples": [
+     "Z43.5",
+     "R89",
+     "S13",
+     "Z93.8",
+     "K13.6"
+    ]
+   },
+   {
+    "code": "S79.8",
+    "ru": "Другие уточненные травмы области тазобедренного сустава и бедра",
+    "en": "Other specified injuries of hip and thigh",
+    "examples": [
+     "Z99.3",
+     "Y43",
+     "V27",
+     "C24",
+     "F31.9"
+    ]
+   },
+   {
+    "code": "Z50.3",
+    "ru": "Реабилитация лиц, страдающих наркоманией",
+    "en": "Drug rehabilitation",
+    "examples": [
+     "L12.2",
+     "F92",
+     "Y57.6",
+     "H04.9",
+     "I23.6"
+    ]
+   },
+   {
+    "code": "J46",
+    "ru": "Астматическое статус [status asthmaticus]",
+    "en": "Status asthmaticus",
+    "examples": [
+     "M48.8",
+     "K90",
+     "S33",
+     "F79",
+     "M51.1"
+    ]
+   },
+   {
+    "code": "B76",
+    "ru": "Анкилостомидоз",
+    "en": "Hookworm diseases",
+    "examples": [
+     "F52",
+     "T03.2",
+     "Q73",
+     "E83.4",
+     "A79.9"
+    ]
+   },
+   {
+    "code": "W69",
+    "ru": "Утопление и погружение под воду во время нахождения в естественном водоеме",
+    "en": "Drowning and submersion while in natural water",
+    "examples": [
+     "A65",
+     "J69.0",
+     "M80.4",
+     "D89",
+     "V27"
+    ]
+   },
+   {
+    "code": "C11",
+    "ru": "Злокачественное новообразование носоглотки",
+    "en": "Malignant neoplasm of nasopharynx",
+    "examples": [
+     "X91",
+     "P93",
+     "X23",
+     "Y43",
+     "F05.1"
+    ]
+   },
+   {
+    "code": "J69.0",
+    "ru": "Пневмонит, вызванный пищей и рвотными массами",
+    "en": "Pneumonitis due to food and vomit",
+    "examples": [
+     "S30",
+     "B92",
+     "F52",
+     "C96.7",
+     "M51.1"
+    ]
+   },
+   {
+    "code": "S03",
+    "ru": "Вывих, растяжение и перенапряжение суставов и связок головы",
+    "en": "Dislocation, sprain and strain of joints and ligaments of head",
+    "examples": [
+     "Y06.0",
+     "W76",
+     "F82",
+     "L12.2",
+     "V82.9"
+    ]
+   },
+   {
+    "code": "R32",
+    "ru": "Недержание мочи неуточненное",
+    "en": "Unspecified urinary incontinence",
+    "examples": [
+     "M89.0",
+     "G25.8",
+     "H93.3",
+     "V03",
+     "B15"
+    ]
+   },
+   {
+    "code": "N05",
+    "ru": "Нефритический синдром неуточненный",
+    "en": "Unspecified nephritic syndrome",
+    "examples": [
+     "F28",
+     "Z58.2",
+     "J69.0",
+     "Y57.6",
+     "M80.4"
+    ]
+   },
+   {
+    "code": "T40",
+    "ru": "Отравление наркотиками и психодислептиками [галлюциногенами]",
+    "en": "Poisoning by narcotics and psychodysleptics [hallucinogens]",
+    "examples": [
+     "O71.8",
+     "D75",
+     "X91",
+     "R02",
+     "H61"
+    ]
+   },
+   {
+    "code": "F60.4",
+    "ru": "Истерическое расстройство личности",
+    "en": "Histrionic personality disorder",
+    "examples": [
+     "D86",
+     "K13.6",
+     "T69",
+     "Z72.9",
+     "I07"
+    ]
+   },
+   {
+    "code": "R27",
+    "ru": "Другое нарушение координации",
+    "en": "Other lack of coordination",
+    "examples": [
+     "P83.0",
+     "X78",
+     "F42",
+     "S03",
+     "C22"
+    ]
+   },
+   {
+    "code": "R64",
+    "ru": "Кахексия",
+    "en": "Cachexia",
+    "examples": [
+     "H20.8",
+     "Y59.3",
+     "M18",
+     "H61",
+     "P93"
+    ]
+   },
+   {
+    "code": "L90.8",
+    "ru": "Другие атрофические изменения кожи",
+    "en": "Other atrophic disorders of skin",
+    "examples": [
+     "H92.1",
+     "N83.8",
+     "H04.9",
+     "S17.8",
+     "Z93.8"
+    ]
+   },
+   {
+    "code": "J44.0",
+    "ru": "Хроническая обструктивная легочная болезнь с острой респираторной инфекцией нижних дыхательных путей",
+    "en": "Chronic obstructive pulmonary disease with acute lower respiratory infection",
+    "examples": [
+     "M80.4",
+     "X51",
+     "V27",
+     "S17.8",
+     "R89"
+    ]
+   },
+   {
+    "code": "V03",
+    "ru": "Пешеход, пострадавший при столкновении с легковым автомобилем, грузовым автомобилем типа пикап или фургоном",
+    "en": "Pedestrian injured in collision with car, pick-up truck or van",
+    "examples": [
+     "N32",
+     "M61.0",
+     "A65",
+     "M89.0",
+     "T45"
+    ]
+   },
+   {
+    "code": "S57",
+    "ru": "Размозжение предплечья",
+    "en": "Crushing injury of forearm",
+    "examples": [
+     "Y57.6",
+     "M61.0",
+     "V03",
+     "X62",
+     "L74.8"
+    ]
+   },
+   {
+    "code": "A39.9",
+    "ru": "Менингококковая инфекция неуточненная",
+    "en": "Meningococcal infection, unspecified",
+    "examples": [
+     "S17.8",
+     "F59",
+     "B15",
+     "L12.2",
+     "Y85.0"
+    ]
+   },
+   {
+    "code": "Z27.0",
+    "ru": "Необходимость иммунизации против холеры и брюшного тифа-паратифа",
+    "en": "Need for immunization against cholera with typhoid-paratyphoid [cholera + TAB]",
+    "examples": [
+     "H34",
+     "W00",
+     "B05",
+     "H92.1",
+     "J46"
+    ]
+   },
+   {
+    "code": "I20",
+    "ru": "Стенокардия [грудная жаба]",
+    "en": "Angina pectoris",
+    "examples": [
+     "V27",
+     "C22",
+     "V84",
+     "Y57.6",
+     "J44.0"
+    ]
+   },
+   {
+    "code": "B40.1",
+    "ru": "Хронический легочный бластомикоз",
+    "en": "Chronic pulmonary blastomycosis",
+    "examples": [
+     "J82",
+     "S03",
+     "D86",
+     "X91",
+     "Y43"
+    ]
+   },
+   {
+    "code": "Z99.3",
+    "ru": "Зависимость от кресла на колесах",
+    "en": "Dependence on wheelchair",
+    "examples": [
+     "H61",
+     "M61.0",
+     "H25",
+     "F54",
+     "J70.8"
+    ]
+   },
+   {
+    "code": "J12",
+    "ru": "Вирусная пневмония, не классифицированная в других рубриках",
+    "en": "Viral pneumonia, not elsewhere classified",
+    "examples": [
+     "G40",
+     "D17.0",
+     "Q99",
+     "H11.0",
+     "K56.5"
+    ]
+   },
+   {
+    "code": "A79.9",
+    "ru": "Риккетсиоз неуточненный",
+    "en": "Rickettsiosis, unspecified",
+    "examples": [
+     "T12",
+     "Q12",
+     "D89.0",
+     "Z50.3",
+     "J12"
+    ]
+   },
+   {
+    "code": "Z48.9",
+    "ru": "Последующая хирургическая помощь неуточненная",
+    "en": "Surgical follow-up care, unspecified",
+    "examples": [
+     "V19",
+     "G25.8",
+     "X62",
+     "K56.5",
+     "Q12"
+    ]
+   },
+   {
+    "code": "R45",
+    "ru": "Симптомы и признаки, относящиеся к эмоциональному состоянию",
+    "en": "Symptoms and signs involving emotional state",
+    "examples": [
+     "B88.8",
+     "M88.9",
+     "A19",
+     "A39.9",
+     "P83.0"
+    ]
+   },
+   {
+    "code": "A60",
+    "ru": "Аногенитальная герпетическая вирусная инфекция [herpes simplex]",
+    "en": "Anogenital herpesviral [herpes simplex] infection",
+    "examples": [
+     "F92",
+     "Y84.0",
+     "M72.8",
+     "I60.1",
+     "H04.9"
+    ]
+   },
+   {
+    "code": "T32",
+    "ru": "Химические ожоги, классифицированные в зависимости от площади пораженной поверхности тела",
+    "en": "Corrosions classified according to extent of body surface involved",
+    "examples": [
+     "J69.0",
+     "J65",
+     "A79.9",
+     "Z63",
+     "P28.0"
+    ]
+   },
+   {
+    "code": "B88.8",
+    "ru": "Другие уточненые инфестации",
+    "en": "Other specified infestations",
+    "examples": [
+     "E12.3",
+     "X33",
+     "I07",
+     "M51.1",
+     "T69"
+    ]
+   },
+   {
+    "code": "D67",
+    "ru": "Наследственный дефицит фактора IX",
+    "en": "Hereditary factor IX deficiency",
+    "examples": [
+     "B40.1",
+     "Z50.3",
+     "Y57",
+     "P28.0",
+     "T03.2"
+    ]
+   },
+   {
+    "code": "P72.1",
+    "ru": "Преходящий неонатальный гипертиреоз",
+    "en": "Transitory neonatal hyperthyroidism",
+    "examples": [
+     "N81.2",
+     "A74",
+     "V03",
+     "D86",
+     "B95"
+    ]
+   },
+   {
+    "code": "P28.0",
+    "ru": "Первичный ателектаз у новорожденного",
+    "en": "Primary atelectasis of newborn",
+    "examples": [
+     "T39",
+     "L90.8",
+     "Q33",
+     "M72.8",
+     "L12.2"
+    ]
+   },
+   {
+    "code": "V19",
+    "ru": "Велосипедист, пострадавший в результате другого и неуточненного транспортного несчастного случая",
+    "en": "Pedal cyclist injured in other and unspecified transport accidents",
+    "examples": [
+     "N32",
+     "T69",
+     "B40.3",
+     "N71.1",
+     "T05"
+    ]
+   },
+   {
+    "code": "E53.1",
+    "ru": "Недостаточность пиридоксина",
+    "en": "Pyridoxine deficiency",
+    "examples": [
+     "R64",
+     "S44.5",
+     "I83",
+     "S04",
+     "X78"
+    ]
+   },
+   {
+    "code": "R02",
+    "ru": "Гангрена, не классифицированная в других рубриках",
+    "en": "Gangrene, not elsewhere classified",
+    "examples": [
+     "M72.8",
+     "M18",
+     "A19",
+     "V82.9",
+     "A79"
+    ]
+   },
+   {
+    "code": "W67",
+    "ru": "Утопление и погружение под воду во время нахождения в плавательном бассейне",
+    "en": "Drowning and submersion while in swimming-pool",
+    "examples": [
+     "R27",
+     "V19",
+     "E03.5",
+     "E06.3",
+     "K90"
+    ]
+   },
+   {
+    "code": "S33",
+    "ru": "Вывих, растяжение и перенапряжение капсульно-связочного аппарата поясничного отдела позвоночника и таза",
+    "en": "Dislocation, sprain and strain of joints and ligaments of lumbar spine and pelvis",
+    "examples": [
+     "F05.1",
+     "R89",
+     "C96.7",
+     "E12.3",
+     "C22"
+    ]
+   },
+   {
+    "code": "Q73",
+    "ru": "Дефекты, укорачивающие конечность неуточненную",
+    "en": "Reduction defects of unspecified limb",
+    "examples": [
+     "D31",
+     "G40",
+     "Y57",
+     "Z46.6",
+     "J82"
+    ]
+   },
+   {
+    "code": "L74.8",
+    "ru": "Другие болезни мерокринных потовых желез",
+    "en": "Other eccrine sweat disorders",
+    "examples": [
+     "S04.6",
+     "K13.6",
+     "C45",
+     "R27",
+     "J65"
+    ]
+   },
+   {
+    "code": "T32.6",
+    "ru": "Химический ожог 60-69% поверхности тела",
+    "en": "Corrosions involving 60-69% of body surface",
+    "examples": [
+     "E03.5",
+     "S12",
+     "M23",
+     "E61.4",
+     "V81.4"
+    ]
+   },
+   {
+    "code": "N32.4",
+    "ru": "Разрыв мочевого пузыря, нетравматический",
+    "en": "Rupture of bladder, nontraumatic",
+    "examples": [
+     "R02",
+     "M80.4",
+     "T32.6",
+     "L04.1",
+     "K56.5"
+    ]
+   },
+   {
+    "code": "Z55.3",
+    "ru": "Отставание в учебе",
+    "en": "Underachievement in school",
+    "examples": [
+     "E83.4",
+     "S66.8",
+     "Q73",
+     "Y59.3",
+     "B40.3"
+    ]
+   },
+   {
+    "code": "Q23",
+    "ru": "Врожденные аномалии [пороки развития] аортального и митрального клапанов",
+    "en": "Congenital malformations of aortic and mitral valves",
+    "examples": [
+     "R89",
+     "P28.0",
+     "C83.7",
+     "C45",
+     "M89.0"
+    ]
+   },
+   {
+    "code": "N17",
+    "ru": "Острая почечная недостаточность",
+    "en": "Acute renal failure",
+    "examples": [
+     "F60.4",
+     "W65",
+     "K45.1",
+     "F05.1",
+     "C68"
+    ]
+   },
+   {
+    "code": "G23.0",
+    "ru": "Болезнь Геллервордена-Шпатца",
+    "en": "Hallervorden-Spatz disease",
+    "examples": [
+     "T05",
+     "W76",
+     "H04.9",
+     "M08.4",
+     "B40.1"
+    ]
+   },
+   {
+    "code": "V02",
+    "ru": "Пешеход, пострадавший при столкновении с двух- или трехколесным моторным транспортным средством",
+    "en": "Pedestrian injured in collision with two- or three-wheeled motor vehicle",
+    "examples": [
+     "N32",
+     "S39.6",
+     "F79",
+     "Z55.3",
+     "F60.4"
+    ]
+   },
+   {
+    "code": "I60.1",
+    "ru": "Субарахноидальное кровоизлияние из средней мозговой артерии",
+    "en": "Subarachnoid haemorrhage from middle cerebral artery",
+    "examples": [
+     "V29",
+     "Z33",
+     "D89.0",
+     "D89",
+     "M24"
+    ]
+   },
+   {
+    "code": "B72",
+    "ru": "Дракункулез",
+    "en": "Dracunculiasis",
+    "examples": [
+     "Z46.0",
+     "X91",
+     "H16",
+     "S57",
+     "F79"
+    ]
+   },
+   {
+    "code": "S04.6",
+    "ru": "Травма слухового нерва",
+    "en": "Injury of acoustic nerve",
+    "examples": [
+     "Q73",
+     "R64",
+     "D73.3",
+     "M80.4",
+     "H20.8"
+    ]
+   },
+   {
+    "code": "M18.9",
+    "ru": "Артроз первого запястно-пястного сустава неуточненный",
+    "en": "Arthrosis of first carpometacarpal joint, unspecified",
+    "examples": [
+     "D31",
+     "S12",
+     "J44.0",
+     "N71.1",
+     "Q33.8"
+    ]
+   },
+   {
+    "code": "M48.8",
+    "ru": "Другие уточненные спондилопатии",
+    "en": "Other specified spondylopathies",
+    "examples": [
+     "C22",
+     "X78",
+     "K45.1",
+     "Z63",
+     "W67"
+    ]
+   },
+   {
+    "code": "W76",
+    "ru": "Другие случайные повешения и удавления",
+    "en": "Other accidental hanging and strangulation",
+    "examples": [
+     "S57",
+     "S49.9",
+     "H04.9",
+     "H26.0",
+     "B88.8"
+    ]
+   },
+   {
+    "code": "M88.9",
+    "ru": "Болезнь (костей) Педжета неуточненная",
+    "en": "Paget disease of bone, unspecified",
+    "examples": [
+     "P71.3",
+     "H26.0",
+     "F07.0",
+     "S75",
+     "T40"
+    ]
+   },
+   {
+    "code": "B40",
+    "ru": "Бластомикоз",
+    "en": "Blastomycosis",
+    "examples": [
+     "Y57.6",
+     "M89.0",
+     "D75",
+     "Z50.3",
+     "J44.0"
+    ]
+   },
+   {
+    "code": "V74",
+    "ru": "Лицо, находившееся в автобусе и пострадавшее при его столкновении с тяжелым грузовым автомобилем или автобусом",
+    "en": "Bus occupant injured in collision with heavy transport vehicle or bus",
+    "examples": [
+     "K35",
+     "T69",
+     "H25",
+     "K05.0",
+     "A18.3"
+    ]
+   },
+   {
+    "code": "S66.8",
+    "ru": "Травма других мышц и сухожилий на уровне запястья и кисти",
+    "en": "Injury of other muscles and tendons at wrist and hand level",
+    "examples": [
+     "D00",
+     "B95",
+     "H16",
+     "A79.9",
+     "C83.7"
+    ]
+   },
+   {
+    "code": "V65",
+    "ru": "Лицо, находившееся в тяжелом грузовом автомобиле и пострадавшее при его столкновении с поездом или другим железнодорожным транспортным средством",
+    "en": "Occupant of heavy transport vehicle injured in collision with railway train or railway vehicle",
+    "examples": [
+     "A74",
+     "S88",
+     "X51",
+     "S01.4",
+     "K43"
+    ]
+   },
+   {
+    "code": "D89",
+    "ru": "Другие нарушения с вовлечением иммунного механизма, не классифицированные в других рубриках",
+    "en": "Other disorders involving the immune mechanism, not elsewhere classified",
+    "examples": [
+     "B05",
+     "T39",
+     "F59",
+     "J82",
+     "G24.3"
+    ]
+   },
+   {
+    "code": "E03.5",
+    "ru": "Микседематозная кома",
+    "en": "Myxoedema coma",
+    "examples": [
+     "R52.9",
+     "Z99.3",
+     "M72.1",
+     "V65",
+     "T98.2"
+    ]
+   },
+   {
+    "code": "N81.2",
+    "ru": "Неполное выпадение матки и влагалища",
+    "en": "Incomplete uterovaginal prolapse",
+    "examples": [
+     "Q72.8",
+     "H20.8",
+     "I60.1",
+     "F42",
+     "F03"
+    ]
+   },
+   {
+    "code": "L50.2",
+    "ru": "Крапивница, вызванная воздействием низкой или высокой температуры",
+    "en": "Urticaria due to cold and heat",
+    "examples": [
+     "Z55.3",
+     "Y59.3",
+     "B05",
+     "T02",
+     "E06.3"
+    ]
+   },
+   {
+    "code": "V29",
+    "ru": "Мотоциклист, пострадавший в результате других и неуточненных транспортных несчастных случаев",
+    "en": "Motorcycle rider injured in other and unspecified transport accidents",
+    "examples": [
+     "R89",
+     "F07.0",
+     "A39.9",
+     "Q66.1",
+     "F66.2"
+    ]
+   },
+   {
+    "code": "C24",
+    "ru": "Злокачественное новообразование других и ненеуточненных частей желчевыводящих путей",
+    "en": "Malignant neoplasm of other and unspecified parts of biliary tract",
+    "examples": [
+     "Z27.0",
+     "M80.4",
+     "R52.9",
+     "J65",
+     "B76"
+    ]
+   },
+   {
+    "code": "Z33",
+    "ru": "Состояние, свойственное беременности",
+    "en": "Pregnant state, incidental",
+    "examples": [
+     "A56.1",
+     "S57",
+     "A79",
+     "E83.4",
+     "F92"
+    ]
+   },
+   {
+    "code": "F52",
+    "ru": "Сексуальная дисфункция, не обусловленная органическими нарушениями или болезнями",
+    "en": "Sexual dysfunction, not caused by organic disorder or disease",
+    "examples": [
+     "J65",
+     "Q99",
+     "W76",
+     "B15",
+     "T05"
+    ]
+   },
+   {
+    "code": "Y07",
+    "ru": "Другие формы плохого обращения",
+    "en": "Other maltreatment",
+    "examples": [
+     "O71.8",
+     "D05.1",
+     "F40.2",
+     "B15",
+     "S66.8"
+    ]
+   },
+   {
+    "code": "F28",
+    "ru": "Другие неорганические психотические расстройства",
+    "en": "Other nonorganic psychotic disorders",
+    "examples": [
+     "W00",
+     "Q72.8",
+     "A51.0",
+     "E61.4",
+     "K59"
+    ]
+   },
+   {
+    "code": "A19",
+    "ru": "Милиарный туберкулез",
+    "en": "Miliary tuberculosis",
+    "examples": [
+     "Q96.2",
+     "I83",
+     "S68.2",
+     "R27",
+     "E03.5"
+    ]
+   },
+   {
+    "code": "D31",
+    "ru": "Доброкачественное новообразование глаза и его придаточного аппарата",
+    "en": "Benign neoplasm of eye and adnexa",
+    "examples": [
+     "E12.3",
+     "A51.0",
+     "G40",
+     "Q66.1",
+     "S68.2"
+    ]
+   },
+   {
+    "code": "D75",
+    "ru": "Другие болезни крови и кроветворных органов",
+    "en": "Other diseases of blood and blood-forming organs",
+    "examples": [
+     "A19",
+     "A05.3",
+     "N17",
+     "C24",
+     "M51.1"
+    ]
+   },
+   {
+    "code": "P54.0",
+    "ru": "Гематемезис новорожденных",
+    "en": "Neonatal haematemesis",
+    "examples": [
+     "T40",
+     "Q73",
+     "C45",
+     "H93.3",
+     "X33"
+    ]
+   },
+   {
+    "code": "A18.3",
+    "ru": "Туберкулез кишечника, брюшины и брыжеечных лимфатических узлов",
+    "en": "Tuberculosis of intestines, peritoneum and mesenteric glands",
+    "examples": [
+     "T32",
+     "M89.0",
+     "N71.1",
+     "V19",
+     "H26.0"
+    ]
+   },
+   {
+    "code": "D89.0",
+    "ru": "Поликлональная гипергаммаглобулинемия",
+    "en": "Polyclonal hypergammaglobulinaemia",
+    "examples": [
+     "H20.8",
+     "S01.4",
+     "K86",
+     "C78.0",
+     "M08.4"
+    ]
+   },
+   {
+    "code": "X08",
+    "ru": "Воздействие других уточненных источников дыма, огня и пламени",
+    "en": "Exposure to other specified smoke, fire and flames",
+    "examples": [
+     "S12",
+     "F54",
+     "Y57",
+     "H25",
+     "S68.2"
+    ]
+   },
+   {
+    "code": "A74",
+    "ru": "Другие болезни, вызываемые хламидиями",
+    "en": "Other diseases caused by chlamydiae",
+    "examples": [
+     "C48",
+     "M88.9",
+     "V03",
+     "J69.0",
+     "N41"
+    ]
+   },
+   {
+    "code": "S39.6",
+    "ru": "Сочетанная травма внутрибрюшного(ых) и тазового(ых) органа (органов)",
+    "en": "Injury of intra-abdominal organ(s) with pelvic organ(s)",
+    "examples": [
+     "C34",
+     "F82",
+     "Y57.6",
+     "Z04.6",
+     "G40"
+    ]
+   },
+   {
+    "code": "A03.2",
+    "ru": "Шигеллез, вызванный Shigella boydii",
+    "en": "Shigellosis due to Shigella boydii",
+    "examples": [
+     "F07.0",
+     "V88.3",
+     "E20",
+     "E83.4",
+     "B95"
+    ]
+   },
+   {
+    "code": "T69",
+    "ru": "Другие эффекты воздействия низких температур",
+    "en": "Other effects of reduced temperature",
+    "examples": [
+     "F03",
+     "B92",
+     "S57",
+     "D75",
+     "S88"
+    ]
+   },
+   {
+    "code": "I40.9",
+    "ru": "Острый миокардит неуточненный",
+    "en": "Acute myocarditis, unspecified",
+    "examples": [
+     "B72",
+     "K90",
+     "E75",
+     "J44.0",
+     "Q73"
+    ]
+   },
+   {
+    "code": "P93",
+    "ru": "Реакции и интоксикации, вызванные лекарственными средствами, введенными плоду и новорожденному",
+    "en": "Reactions and intoxications due to drugs administered to fetus and newborn",
+    "examples": [
+     "Y84.0",
+     "M18",
+     "N71.1",
+     "S49.9",
+     "D00"
+    ]
+   },
+   {
+    "code": "H25",
+    "ru": "Старческая катаракта",
+    "en": "Senile cataract",
+    "examples": [
+     "I23.6",
+     "E83.4",
+     "T03.2",
+     "N83.8",
+     "K59"
+    ]
+   },
+   {
+    "code": "K86",
+    "ru": "Другие болезни поджелудочной железы",
+    "en": "Other diseases of pancreas",
+    "examples": [
+     "J70.8",
+     "F07.0",
+     "S03",
+     "Z72.9",
+     "A56.1"
+    ]
+   },
+   {
+    "code": "Z04.6",
+    "ru": "Общее психиатрическое обследование по запросу учреждения",
+    "en": "General psychiatric examination, requested by authority",
+    "examples": [
+     "I07",
+     "N90.1",
+     "M48.8",
+     "S39.6",
+     "F52"
+    ]
+   },
+   {
+    "code": "F65",
+    "ru": "Расстройства сексуального предпочтения",
+    "en": "Disorders of sexual preference",
+    "examples": [
+     "B92",
+     "L04.1",
+     "D09.7",
+     "K35",
+     "K05.0"
+    ]
+   },
+   {
+    "code": "F07.0",
+    "ru": "Расстройство личности органической этиологии",
+    "en": "Organic personality disorder",
+    "examples": [
+     "Z48.9",
+     "T03.2",
+     "H11.0",
+     "J12",
+     "D67"
+    ]
+   }
+  ],
+  "industry": [
+   {
+    "code": "94.9",
+    "ru": "Деятельность прочих общественных организаций",
+    "en": "Activities of other membership organisations",
+    "examples": [
+     "30",
+     "46.62",
+     "35.3",
+     "33.1",
+     "18.14"
+    ]
+   },
+   {
+    "code": "23.1",
+    "ru": "Производство стекла и изделий из стекла",
+    "en": "Manufacture of glass and glass products",
+    "examples": [
+     "80.1",
+     "38.21",
+     "16.29",
+     "72",
+     "17.22"
+    ]
+   },
+   {
+    "code": "49.3",
+    "ru": "Деятельность прочего сухопутного пассажирского транспорта",
+    "en": "Other passenger land transport",
+    "examples": [
+     "27.20",
+     "13.20",
+     "41",
+     "01.43",
+     "97.00"
+    ]
+   },
+   {
+    "code": "35.12",
+    "ru": "Передача электроэнергии и технологическое присоединение к распределительным электросетям",
+    "en": "Transmission of electricity",
+    "examples": [
+     "38.2",
+     "30.99",
+     "43.32",
+     "23.1",
+     "11.0"
+    ]
+   },
+   {
+    "code": "26.51",
+    "ru": "Производство инструментов и приборов для измерения, тестирования и навигации",
+    "en": "Manufacture of instruments and appliances for measuring, testing and navigation",
+    "examples": [
+     "73.11",
+     "78.1",
+     "25.50",
+     "61.20",
+     "62.02"
+    ]
+   },
+   {
+    "code": "01.11",
+    "ru": "Выращивание зерновых (кроме риса), зернобобовых культур и семян масличных культур",
+    "en": "Growing of cereals (except rice), leguminous crops and oil seeds",
+    "examples": [
+     "93",
+     "82.2",
+     "10.39",
+     "13.99",
+     "43.31"
+    ]
+   },
+   {
+    "code": "79.9",
+    "ru": "Услуги по бронированию прочие и сопутствующая деятельность",
+    "en": "Other reservation service and related activities",
+    "examples": [
+     "27.20",
+     "49.39",
+     "98",
+     "17.23",
+     "46.47"
+    ]
+   },
+   {
+    "code": "72",
+    "ru": "Научные исследования и разработки",
+    "en": "Scientific research and development",
+    "examples": [
+     "46.6",
+     "13.91",
+     "26.52",
+     "01.43",
+     "25.50"
+    ]
+   },
+   {
+    "code": "28.91",
+    "ru": "Производство машин и оборудования для металлургии",
+    "en": "Manufacture of machinery for metallurgy",
+    "examples": [
+     "26.52",
+     "80.3",
+     "52.10",
+     "33.15",
+     "46.43"
+    ]
+   },
+   {
+    "code": "97.00",
+    "ru": "Деятельность домашних хозяйств с наемными работниками",
+    "en": "Activities of households as employers of domestic personnel",
+    "examples": [
+     "13.92",
+     "91.04",
+     "82.99",
+     "42",
+     "30.99"
+    ]
+   },
+   {
+    "code": "49.42",
+    "ru": "Предоставление услуг по перевозкам",
+    "en": "Removal services",
+    "examples": [
+     "30.4",
+     "93",
+     "30",
+     "19.1",
+     "81.3"
+    ]
+   },
+   {
+    "code": "13.96",
+    "ru": "Производство прочих технических и промышленных текстильных изделий",
+    "en": "Manufacture of other technical and industrial textiles",
+    "examples": [
+     "63.9",
+     "93.29",
+     "93",
+     "79.90",
+     "65.12"
+    ]
+   },
+   {
+    "code": "47.21",
+    "ru": "Торговля розничная фруктами и овощами в специализированных магазинах",
+    "en": "Retail sale of fruit and vegetables in specialised stores",
+    "examples": [
+     "10.1",
+     "18.14",
+     "24.51",
+     "77.40",
+     "41"
+    ]
+   },
+   {
+    "code": "43.3",
+    "ru": "Работы строительные отделочные",
+    "en": "Building completion and finishing",
+    "examples": [
+     "66",
+     "87.2",
+     "96.01",
+     "93.19",
+     "42.1"
+    ]
+   },
+   {
+    "code": "93.19",
+    "ru": "Деятельность в области спорта прочая",
+    "en": "Other sports activities",
+    "examples": [
+     "33.12",
+     "23.52",
+     "01.11",
+     "55",
+     "26.52"
+    ]
+   },
+   {
+    "code": "26.7",
+    "ru": "Производство оптических приборов, фото- и кинооборудования",
+    "en": "Manufacture of optical instruments and photographic equipment",
+    "examples": [
+     "25.61",
+     "38.11",
+     "06.1",
+     "90.0",
+     "71.20"
+    ]
+   },
+   {
+    "code": "18.1",
+    "ru": "Деятельность полиграфическая и предоставление услуг в этой области",
+    "en": "Printing and service activities related to printing",
+    "examples": [
+     "66.30",
+     "13.99",
+     "33.15",
+     "81",
+     "05.10"
+    ]
+   },
+   {
+    "code": "90.01",
+    "ru": "Деятельность в области исполнительских искусств",
+    "en": "Performing arts",
+    "examples": [
+     "84.24",
+     "64.99",
+     "28.3",
+     "20.3",
+     "35.3"
+    ]
+   },
+   {
+    "code": "81",
+    "ru": "Деятельность по обслуживанию зданий и территорий",
+    "en": "Services to buildings and landscape activities",
+    "examples": [
+     "35",
+     "50",
+     "28.49",
+     "55.90",
+     "10.7"
+    ]
+   },
+   {
+    "code": "93",
+    "ru": "Деятельность в области спорта, отдыха и развлечений",
+    "en": "Sports activities and amusement and recreation activities",
+    "examples": [
+     "13.2",
+     "22.22",
+     "20.52",
+     "47.64",
+     "95.2"
+    ]
+   },
+   {
+    "code": "20.3",
+    "ru": "Производство красок, лаков и аналогичных материалов для нанесения покрытий, полиграфических красок и мастик",
+    "en": "Manufacture of paints, varnishes and similar coatings, printing ink and mastics",
+    "examples": [
+     "93.19",
+     "01.1",
+     "14",
+     "69.1",
+     "30.3"
+    ]
+   },
+   {
+    "code": "65.12",
+    "ru": "Страхование, кроме страхования жизни",
+    "en": "Non-life insurance",
+    "examples": [
+     "35",
+     "46.9",
+     "14.13",
+     "79",
+     "63.11"
+    ]
+   },
+   {
+    "code": "56",
+    "ru": "Деятельность по предоставлению продуктов питания и напитков",
+    "en": "Food and beverage service activities",
+    "examples": [
+     "10.71",
+     "72",
+     "28.91",
+     "45.19",
+     "50.40"
+    ]
+   },
+   {
+    "code": "38.21",
+    "ru": "Обработка и утилизация неопасных отходов",
+    "en": "Treatment and disposal of non-hazardous waste",
+    "examples": [
+     "08.93",
+     "11.05",
+     "23.43",
+     "93.29",
+     "10.13"
+    ]
+   },
+   {
+    "code": "46.69",
+    "ru": "Торговля оптовая прочими машинами и оборудованием",
+    "en": "Wholesale of other machinery and equipment",
+    "examples": [
+     "26.7",
+     "45.32",
+     "01.43",
+     "79.90",
+     "10.73"
+    ]
+   },
+   {
+    "code": "68.3",
+    "ru": "Операции с недвижимым имуществом за вознаграждение или на договорной основе",
+    "en": "Real estate activities on a fee or contract basis",
+    "examples": [
+     "96.04",
+     "47.26",
+     "06.1",
+     "62",
+     "27.5"
+    ]
+   },
+   {
+    "code": "41",
+    "ru": "Строительство зданий",
+    "en": "Construction of buildings",
+    "examples": [
+     "43.32",
+     "62.02",
+     "26.7",
+     "87.30",
+     "01.4"
+    ]
+   },
+   {
+    "code": "18.11",
+    "ru": "Печатание газет",
+    "en": "Printing of newspapers",
+    "examples": [
+     "93",
+     "10.62",
+     "46.22",
+     "68",
+     "43.32"
+    ]
+   },
+   {
+    "code": "81.10",
+    "ru": "Деятельность по комплексному обслуживанию помещений",
+    "en": "Combined facilities support activities",
+    "examples": [
+     "13.2",
+     "46.49",
+     "33.19",
+     "14.19",
+     "46.62"
+    ]
+   },
+   {
+    "code": "30.3",
+    "ru": "Производство летательных аппаратов, включая космические, и соответствующего оборудования",
+    "en": "Manufacture of air and spacecraft and related machinery",
+    "examples": [
+     "97.00",
+     "01.28",
+     "81",
+     "28.23",
+     "01.24"
+    ]
+   },
+   {
+    "code": "46.76",
+    "ru": "Торговля оптовая прочими промежуточными продуктами",
+    "en": "Wholesale of other intermediate products",
+    "examples": [
+     "81.3",
+     "14.19",
+     "15",
+     "20.3",
+     "14.2"
+    ]
+   },
+   {
+    "code": "66",
+    "ru": "Деятельность вспомогательная в сфере финансовых услуг и страхования",
+    "en": "Activities auxiliary to financial services and insurance activities",
+    "examples": [
+     "23.19",
+     "64.3",
+     "46.22",
+     "28.9",
+     "45.20"
+    ]
+   },
+   {
+    "code": "88.1",
+    "ru": "Предоставление социальных услуг без обеспечения проживания престарелым и инвалидам",
+    "en": "Social work activities without accommodation for the elderly and disabled",
+    "examples": [
+     "90.03",
+     "49.42",
+     "41",
+     "97.00",
+     "87.2"
+    ]
+   },
+   {
+    "code": "10.1",
+    "ru": "Переработка и консервирование мяса и мясной пищевой продукции",
+    "en": "Processing and preserving of meat and production of meat products",
+    "examples": [
+     "55.90",
+     "87.30",
+     "23.49",
+     "33.15",
+     "74"
+    ]
+   },
+   {
+    "code": "28.9",
+    "ru": "Производство прочих машин специального назначения",
+    "en": "Manufacture of other special-purpose machinery",
+    "examples": [
+     "64.3",
+     "74.9",
+     "78.2",
+     "10.73",
+     "93.29"
+    ]
+   },
+   {
+    "code": "24.31",
+    "ru": "Производство стальных прутков и сплошных профилей методом холодного волочения",
+    "en": "Cold drawing of bars",
+    "examples": [
+     "96.01",
+     "01.11",
+     "25.61",
+     "93.19",
+     "79.9"
+    ]
+   },
+   {
+    "code": "30.99",
+    "ru": "Производство прочих транспортных средств и оборудования, не включенных в другие группировки",
+    "en": "Manufacture of other transport equipment n.e.c.",
+    "examples": [
+     "16.1",
+     "52.22",
+     "23.42",
+     "11.05",
+     "33.12"
+    ]
+   },
+   {
+    "code": "45.32",
+    "ru": "Торговля розничная автомобильными деталями, узлами и принадлежностями",
+    "en": "Retail trade of motor vehicle parts and accessories",
+    "examples": [
+     "13.92",
+     "05.10",
+     "20.20",
+     "65.30",
+     "14"
+    ]
+   },
+   {
+    "code": "58.1",
+    "ru": "Издание книг, периодических публикаций и другие виды издательской деятельности",
+    "en": "Publishing of books, periodicals and other publishing activities",
+    "examples": [
+     "80.30",
+     "26.51",
+     "23.19",
+     "46.1",
+     "43.3"
+    ]
+   },
+   {
+    "code": "86.1",
+    "ru": "Деятельность больничных организаций",
+    "en": "Hospital activities",
+    "examples": [
+     "20.20",
+     "10.13",
+     "07.2",
+     "19",
+     "88.1"
+    ]
+   },
+   {
+    "code": "27.32",
+    "ru": "Производство прочих проводов и кабелей для электронного и электрического оборудования",
+    "en": "Manufacture of other electronic and electric wires and cables",
+    "examples": [
+     "19.1",
+     "13.99",
+     "68.2",
+     "01.1",
+     "24.31"
+    ]
+   },
+   {
+    "code": "64.99",
+    "ru": "Предоставление прочих финансовых услуг, кроме услуг по страхованию и пенсионному обеспечению, не включенных в другие группировки",
+    "en": "Other financial service activities, except insurance and pension funding n.e.c.",
+    "examples": [
+     "30.3",
+     "02.30",
+     "46.76",
+     "69.1",
+     "13.2"
+    ]
+   },
+   {
+    "code": "58.29",
+    "ru": "Издание прочих программных продуктов",
+    "en": "Other software publishing",
+    "examples": [
+     "43.32",
+     "07.2",
+     "33.15",
+     "23.12",
+     "01.28"
+    ]
+   },
+   {
+    "code": "88.91",
+    "ru": "Предоставление услуг по дневному уходу за детьми",
+    "en": "Child day-care activities",
+    "examples": [
+     "02.30",
+     "28.99",
+     "93.19",
+     "94.11",
+     "87.30"
+    ]
+   },
+   {
+    "code": "10.11",
+    "ru": "Переработка и консервирование мяса",
+    "en": "Processing and preserving of meat",
+    "examples": [
+     "38.21",
+     "26.11",
+     "49.3",
+     "94.11",
+     "68.2"
+    ]
+   },
+   {
+    "code": "32.20",
+    "ru": "Производство музыкальных инструментов",
+    "en": "Manufacture of musical instruments",
+    "examples": [
+     "31.02",
+     "81.22",
+     "87.3",
+     "21.20",
+     "52.22"
+    ]
+   },
+   {
+    "code": "25.73",
+    "ru": "Производство инструмента",
+    "en": "Manufacture of tools",
+    "examples": [
+     "35.3",
+     "68",
+     "13.96",
+     "30.4",
+     "35.12"
+    ]
+   },
+   {
+    "code": "35.1",
+    "ru": "Производство, передача и распределение электроэнергии",
+    "en": "Electric power generation, transmission and distribution",
+    "examples": [
+     "02.3",
+     "96.04",
+     "71.20",
+     "26.52",
+     "26.7"
+    ]
+   },
+   {
+    "code": "10.39",
+    "ru": "Прочие виды переработки и консервирования фруктов и овощей",
+    "en": "Other processing and preserving of fruit and vegetables",
+    "examples": [
+     "93",
+     "93.19",
+     "88.1",
+     "90.04",
+     "13.91"
+    ]
+   },
+   {
+    "code": "13.91",
+    "ru": "Производство трикотажного и вязаного полотна",
+    "en": "Manufacture of knitted and crocheted fabrics",
+    "examples": [
+     "28.3",
+     "47.21",
+     "24.32",
+     "82.2",
+     "26.11"
+    ]
+   },
+   {
+    "code": "80.1",
+    "ru": "Деятельность частных охранных служб",
+    "en": "Private security activities",
+    "examples": [
+     "88",
+     "91.04",
+     "50",
+     "46.7",
+     "10.1"
+    ]
+   },
+   {
+    "code": "23.12",
+    "ru": "Формирование и обработка листового стекла",
+    "en": "Shaping and processing of flat glass",
+    "examples": [
+     "13.92",
+     "84.11",
+     "46.1",
+     "24.4",
+     "88.1"
+    ]
+   },
+   {
+    "code": "11.05",
+    "ru": "Производство пива",
+    "en": "Manufacture of beer",
+    "examples": [
+     "88",
+     "93",
+     "35.13",
+     "10.7",
+     "01.1"
+    ]
+   },
+   {
+    "code": "10.86",
+    "ru": "Производство детского питания и диетических пищевых продуктов",
+    "en": "Manufacture of homogenised food preparations and dietetic food",
+    "examples": [
+     "01.2",
+     "52.10",
+     "98",
+     "78",
+     "28.15"
+    ]
+   },
+   {
+    "code": "01.43",
+    "ru": "Разведение лошадей и прочих животных семейства лошадиных отряда непарнокопытных",
+    "en": "Raising of horses and other equines",
+    "examples": [
+     "11.0",
+     "49.39",
+     "14.12",
+     "84.24",
+     "55"
+    ]
+   },
+   {
+    "code": "24.20",
+    "ru": "Производство стальных труб, полых профилей и фитингов",
+    "en": "Manufacture of tubes, pipes, hollow profiles and related fittings, of steel",
+    "examples": [
+     "12.0",
+     "14.1",
+     "95.12",
+     "25.99",
+     "10.83"
+    ]
+   },
+   {
+    "code": "01.2",
+    "ru": "Выращивание многолетних культур",
+    "en": "Growing of perennial crops",
+    "examples": [
+     "21.20",
+     "46.66",
+     "47.43",
+     "93.29",
+     "23.49"
+    ]
+   },
+   {
+    "code": "94.92",
+    "ru": "Деятельность политических организаций",
+    "en": "Activities of political organisations",
+    "examples": [
+     "35.13",
+     "46.47",
+     "69.1",
+     "11",
+     "79.1"
+    ]
+   },
+   {
+    "code": "97.0",
+    "ru": "Деятельность домашних хозяйств с наемными работниками",
+    "en": "Activities of households as employers of domestic personnel",
+    "examples": [
+     "65.30",
+     "33.12",
+     "22.22",
+     "18.11",
+     "93.19"
+    ]
+   },
+   {
+    "code": "55",
+    "ru": "Деятельность по предоставлению мест для временного проживания",
+    "en": "Accommodation",
+    "examples": [
+     "59.14",
+     "91.04",
+     "78.1",
+     "13.99",
+     "87.9"
+    ]
+   },
+   {
+    "code": "96.01",
+    "ru": "Стирка и химическая чистка текстильных и меховых изделий",
+    "en": "Washing and (dry-)cleaning of textile and fur products",
+    "examples": [
+     "13.92",
+     "64.3",
+     "14.39",
+     "20.3",
+     "11.05"
+    ]
+   },
+   {
+    "code": "87.30",
+    "ru": "Деятельность по уходу за престарелыми и инвалидами с обеспечением проживания",
+    "en": "Residential care activities for the elderly and disabled",
+    "examples": [
+     "79",
+     "24.31",
+     "84.1",
+     "55.90",
+     "55"
+    ]
+   },
+   {
+    "code": "94.11",
+    "ru": "Деятельность коммерческих и предпринимательских членских организаций",
+    "en": "Activities of business and employers membership organisations",
+    "examples": [
+     "20.52",
+     "31.02",
+     "23.19",
+     "01.43",
+     "88.1"
+    ]
+   },
+   {
+    "code": "50",
+    "ru": "Деятельность водного транспорта",
+    "en": "Water transport",
+    "examples": [
+     "10.83",
+     "14.1",
+     "33.1",
+     "78.2",
+     "30.99"
+    ]
+   },
+   {
+    "code": "56.2",
+    "ru": "Деятельность предприятий общественного питания по обслуживанию торжественных мероприятий и прочим видам организации питания",
+    "en": "Event catering and other food service activities",
+    "examples": [
+     "97.00",
+     "87.30",
+     "65.30",
+     "30",
+     "49.4"
+    ]
+   },
+   {
+    "code": "35.13",
+    "ru": "Распределение электроэнергии",
+    "en": "Distribution of electricity",
+    "examples": [
+     "73.11",
+     "01.23",
+     "27.20",
+     "46.76",
+     "79.9"
+    ]
+   },
+   {
+    "code": "71.20",
+    "ru": "Технические испытания, исследования, анализ и сертификация",
+    "en": "Technical testing and analysis",
+    "examples": [
+     "46.6",
+     "82.20",
+     "28.91",
+     "45.20",
+     "14.39"
+    ]
+   },
+   {
+    "code": "08.93",
+    "ru": "Добыча соли",
+    "en": "Extraction of salt",
+    "examples": [
+     "93.11",
+     "13.93",
+     "47.43",
+     "38.2",
+     "65.12"
+    ]
+   },
+   {
+    "code": "63.11",
+    "ru": "Деятельность по обработке данных, предоставление услуг по размещению информации и связанная с этим деятельность",
+    "en": "Data processing, hosting and related activities",
+    "examples": [
+     "26.7",
+     "14.39",
+     "42",
+     "10.3",
+     "20.20"
+    ]
+   },
+   {
+    "code": "58.12",
+    "ru": "Издание адресных справочников и списков адресатов",
+    "en": "Publishing of directories and mailing lists",
+    "examples": [
+     "87.2",
+     "26.51",
+     "28.49",
+     "20.20",
+     "66.30"
+    ]
+   },
+   {
+    "code": "45.20",
+    "ru": "Техническое обслуживание и ремонт автотранспортных средств",
+    "en": "Maintenance and repair of motor vehicles",
+    "examples": [
+     "90.04",
+     "13.96",
+     "97.0",
+     "10.86",
+     "20.20"
+    ]
+   },
+   {
+    "code": "11",
+    "ru": "Производство напитков",
+    "en": "Manufacture of beverages",
+    "examples": [
+     "35.1",
+     "88",
+     "02.30",
+     "08.11",
+     "43.3"
+    ]
+   },
+   {
+    "code": "14.39",
+    "ru": "Производство прочих вязаных и трикотажных изделий",
+    "en": "Manufacture of other knitted and crocheted apparel",
+    "examples": [
+     "88",
+     "95.12",
+     "28.91",
+     "33.12",
+     "24.54"
+    ]
+   },
+   {
+    "code": "91.0",
+    "ru": "Деятельность библиотек, архивов, музеев и прочих объектов культуры",
+    "en": "Libraries, archives, museums and other cultural activities",
+    "examples": [
+     "01.28",
+     "14.12",
+     "79.9",
+     "18",
+     "25.2"
+    ]
+   },
+   {
+    "code": "28.3",
+    "ru": "Производство машин и оборудования для сельского и лесного хозяйства",
+    "en": "Manufacture of agricultural and forestry machinery",
+    "examples": [
+     "62",
+     "43.32",
+     "59.14",
+     "10.7",
+     "82.20"
+    ]
+   },
+   {
+    "code": "46.7",
+    "ru": "Торговля оптовая специализированная прочая",
+    "en": "Other specialised wholesale",
+    "examples": [
+     "25.61",
+     "58.12",
+     "28.15",
+     "78.2",
+     "13.92"
+    ]
+   },
+   {
+    "code": "38.11",
+    "ru": "Сбор неопасных отходов",
+    "en": "Collection of non-hazardous waste",
+    "examples": [
+     "01.2",
+     "43.29",
+     "72",
+     "59.14",
+     "14.1"
+    ]
+   },
+   {
+    "code": "47.43",
+    "ru": "Торговля розничная аудио- и видеотехникой в специализированных магазинах",
+    "en": "Retail sale of audio and video equipment in specialised stores",
+    "examples": [
+     "84.1",
+     "80",
+     "74",
+     "05.10",
+     "02.30"
+    ]
+   },
+   {
+    "code": "77.40",
+    "ru": "Аренда интеллектуальной собственности и подобной продукции, кроме авторских прав",
+    "en": "Leasing of intellectual property and similar products, except copyrighted works",
+    "examples": [
+     "73.11",
+     "14.1",
+     "28.99",
+     "98",
+     "81.22"
+    ]
+   },
+   {
+    "code": "95.12",
+    "ru": "Ремонт коммуникационного оборудования",
+    "en": "Repair of communication equipment",
+    "examples": [
+     "93.19",
+     "30.4",
+     "18.11",
+     "01.1",
+     "20.20"
+    ]
+   },
+   {
+    "code": "74.9",
+    "ru": "Деятельность профессиональная, научная и техническая прочая, не включенная в другие группировки",
+    "en": "Other professional, scientific and technical activities n.e.c.",
+    "examples": [
+     "87.9",
+     "46.5",
+     "06.1",
+     "23.49",
+     "91.0"
+    ]
+   },
+   {
+    "code": "20.52",
+    "ru": "Производство клеев",
+    "en": "Manufacture of glues",
+    "examples": [
+     "17.24",
+     "10.7",
+     "08.11",
+     "46.9",
+     "19.1"
+    ]
+   },
+   {
+    "code": "24.32",
+    "ru": "Производство холоднотянутого штрипса",
+    "en": "Cold rolling of narrow strip",
+    "examples": [
+     "35",
+     "98",
+     "46.66",
+     "16.1",
+     "55.90"
+    ]
+   },
+   {
+    "code": "66.29",
+    "ru": "Деятельность вспомогательная прочая в сфере страхования и пенсионного обеспечения",
+    "en": "Other activities auxiliary to insurance and pension funding",
+    "examples": [
+     "08.93",
+     "58.29",
+     "27.20",
+     "13.93",
+     "43.13"
+    ]
+   },
+   {
+    "code": "79.1",
+    "ru": "Деятельность туристических агентств и туроператоров",
+    "en": "Travel agency and tour operator activities",
+    "examples": [
+     "81.22",
+     "06.1",
+     "87.30",
+     "28.9",
+     "18"
+    ]
+   },
+   {
+    "code": "47.26",
+    "ru": "Торговля розничная табачными изделиями в специализированных магазинах",
+    "en": "Retail sale of tobacco products in specialised stores",
+    "examples": [
+     "35.12",
+     "14.39",
+     "10.62",
+     "82.30",
+     "28.23"
+    ]
+   },
+   {
+    "code": "23.52",
+    "ru": "Производство извести и гипса",
+    "en": "Manufacture of lime and plaster",
+    "examples": [
+     "14.39",
+     "56",
+     "35.13",
+     "78.2",
+     "01.1"
+    ]
+   },
+   {
+    "code": "23.43",
+    "ru": "Производство керамических изоляторов и изолирующей арматуры",
+    "en": "Manufacture of ceramic insulators and insulating fittings",
+    "examples": [
+     "47.43",
+     "01.28",
+     "45.40",
+     "84.11",
+     "49.42"
+    ]
+   },
+   {
+    "code": "45.19",
+    "ru": "Торговля прочими автотранспортными средствами",
+    "en": "Sale of other motor vehicles",
+    "examples": [
+     "81.3",
+     "14.39",
+     "11.0",
+     "58.12",
+     "24.4"
+    ]
+   },
+   {
+    "code": "59.14",
+    "ru": "Деятельность в области демонстрации кинофильмов",
+    "en": "Motion picture projection activities",
+    "examples": [
+     "56.2",
+     "73.11",
+     "49.4",
+     "30.4",
+     "78"
+    ]
+   },
+   {
+    "code": "01.28",
+    "ru": "Выращивание специй, пряно-ароматических, эфиромасличных и лекарственных культур",
+    "en": "Growing of spices, aromatic, drug and pharmaceutical crops",
+    "examples": [
+     "80",
+     "35.12",
+     "88.1",
+     "20.52",
+     "22.2"
+    ]
+   },
+   {
+    "code": "82.2",
+    "ru": "Деятельность центров обработки телефонных вызовов",
+    "en": "Activities of call centres",
+    "examples": [
+     "88",
+     "24.32",
+     "33.19",
+     "08.93",
+     "42"
+    ]
+   },
+   {
+    "code": "22.23",
+    "ru": "Производство пластмассовых изделий, используемых в строительстве",
+    "en": "Manufacture of builders' ware of plastic",
+    "examples": [
+     "32.20",
+     "30",
+     "80.20",
+     "26.51",
+     "02.30"
+    ]
+   },
+   {
+    "code": "33.15",
+    "ru": "Ремонт и техническое обслуживание судов и лодок",
+    "en": "Repair and maintenance of ships and boats",
+    "examples": [
+     "49.3",
+     "01.23",
+     "97.00",
+     "82.2",
+     "27.31"
+    ]
+   },
+   {
+    "code": "46.43",
+    "ru": "Торговля оптовая бытовыми электротоварами",
+    "en": "Wholesale of electrical household appliances",
+    "examples": [
+     "27.5",
+     "87.3",
+     "45.40",
+     "94.92",
+     "01.24"
+    ]
+   },
+   {
+    "code": "11.0",
+    "ru": "Производство напитков",
+    "en": "Manufacture of beverages",
+    "examples": [
+     "93.19",
+     "45.40",
+     "10.7",
+     "20.3",
+     "14.39"
+    ]
+   },
+   {
+    "code": "10.83",
+    "ru": "Производство чая и кофе",
+    "en": "Processing of tea and coffee",
+    "examples": [
+     "14.13",
+     "66.2",
+     "79.90",
+     "79.1",
+     "18.1"
+    ]
+   },
+   {
+    "code": "07.2",
+    "ru": "Добыча руд цветных металлов",
+    "en": "Mining of non-ferrous metal ores",
+    "examples": [
+     "02.30",
+     "25.73",
+     "71.20",
+     "10.13",
+     "16.1"
+    ]
+   },
+   {
+    "code": "63.9",
+    "ru": "Деятельность в области информационных услуг прочая",
+    "en": "Other information service activities",
+    "examples": [
+     "11",
+     "71.20",
+     "28.14",
+     "46.6",
+     "88.1"
+    ]
+   },
+   {
+    "code": "13.93",
+    "ru": "Производство ковров и ковровых изделий",
+    "en": "Manufacture of carpets and rugs",
+    "examples": [
+     "96.01",
+     "17.22",
+     "32.20",
+     "58.1",
+     "93.29"
+    ]
+   },
+   {
+    "code": "20.20",
+    "ru": "Производство пестицидов и прочих агрохимических продуктов",
+    "en": "Manufacture of pesticides and other agrochemical products",
+    "examples": [
+     "95.2",
+     "91",
+     "47.21",
+     "96.01",
+     "46.76"
+    ]
+   },
+   {
+    "code": "66.30",
+    "ru": "Деятельность по управлению фондами",
+    "en": "Fund management activities",
+    "examples": [
+     "88",
+     "97.00",
+     "10.39",
+     "19",
+     "14.14"
+    ]
+   },
+   {
+    "code": "35.11",
+    "ru": "Производство электроэнергии",
+    "en": "Production of electricity",
+    "examples": [
+     "05.10",
+     "12.0",
+     "16.29",
+     "79.1",
+     "13.96"
+    ]
+   },
+   {
+    "code": "45.2",
+    "ru": "Техническое обслуживание и ремонт автотранспортных средств",
+    "en": "Maintenance and repair of motor vehicles",
+    "examples": [
+     "82.99",
+     "98",
+     "55",
+     "26.7",
+     "27.20"
+    ]
+   },
+   {
+    "code": "47.64",
+    "ru": "Торговля розничная спортивным оборудованием и спортивными товарами в специализированных магазинах",
+    "en": "Retail sale of sporting equipment in specialised stores",
+    "examples": [
+     "14.1",
+     "08.93",
+     "71.20",
+     "26.51",
+     "45.31"
+    ]
+   },
+   {
+    "code": "84.11",
+    "ru": "Деятельность органов государственного управления и местного самоуправления по вопросам общего характера",
+    "en": "General public administration activities",
+    "examples": [
+     "33.19",
+     "10.73",
+     "28.15",
+     "01.28",
+     "08.11"
+    ]
+   },
+   {
+    "code": "78.1",
+    "ru": "Деятельность агентств по подбору персонала",
+    "en": "Activities of employment placement agencies",
+    "examples": [
+     "93.13",
+     "13.96",
+     "16.29",
+     "96.01",
+     "59.14"
+    ]
+   },
+   {
+    "code": "69.10",
+    "ru": "Деятельность в области права",
+    "en": "Legal activities",
+    "examples": [
+     "18.11",
+     "93",
+     "22.22",
+     "30",
+     "81.10"
+    ]
+   },
+   {
+    "code": "01.24",
+    "ru": "Выращивание семечковых и косточковых культур",
+    "en": "Growing of pome fruits and stone fruits",
+    "examples": [
+     "46.47",
+     "20.3",
+     "50",
+     "10.86",
+     "23.52"
+    ]
+   },
+   {
+    "code": "50.40",
+    "ru": "Деятельность внутреннего водного грузового транспорта",
+    "en": "Inland freight water transport",
+    "examples": [
+     "79.90",
+     "10.83",
+     "26.52",
+     "23.42",
+     "98.1"
+    ]
+   },
+   {
+    "code": "68.2",
+    "ru": "Аренда и управление собственным или арендованным недвижимым имуществом",
+    "en": "Renting and operating of own or leased real estate",
+    "examples": [
+     "69.10",
+     "81",
+     "17.23",
+     "19.1",
+     "87.3"
+    ]
+   },
+   {
+    "code": "19.1",
+    "ru": "Производство кокса",
+    "en": "Manufacture of coke oven products",
+    "examples": [
+     "14.39",
+     "30.99",
+     "79.9",
+     "66.29",
+     "25.2"
+    ]
+   },
+   {
+    "code": "30.30",
+    "ru": "Производство летательных аппаратов, включая космические, и соответствующего оборудования",
+    "en": "Manufacture of air and spacecraft and related machinery",
+    "examples": [
+     "18.14",
+     "46.43",
+     "23.43",
+     "78.1",
+     "43.32"
+    ]
+   },
+   {
+    "code": "02.30",
+    "ru": "Сбор и заготовка пищевых лесных ресурсов, недревесных лесных ресурсов и лекарственных растений",
+    "en": "Gathering of wild growing non-wood products",
+    "examples": [
+     "17.23",
+     "11.0",
+     "46.9",
+     "10.7",
+     "46.7"
+    ]
+   },
+   {
+    "code": "30",
+    "ru": "Производство прочих транспортных средств и оборудования",
+    "en": "Manufacture of other transport equipment",
+    "examples": [
+     "80",
+     "72",
+     "88.91",
+     "10.83",
+     "13.96"
+    ]
+   },
+   {
+    "code": "74",
+    "ru": "Деятельность профессиональная научная и техническая прочая",
+    "en": "Other professional, scientific and technical activities",
+    "examples": [
+     "28.3",
+     "06.1",
+     "58.1",
+     "18",
+     "22.2"
+    ]
+   },
+   {
+    "code": "12.0",
+    "ru": "Производство табачных изделий",
+    "en": "Manufacture of tobacco products",
+    "examples": [
+     "79.9",
+     "18.11",
+     "25.2",
+     "01.43",
+     "21.20"
+    ]
+   },
+   {
+    "code": "90.04",
+    "ru": "Деятельность учреждений культуры и искусства",
+    "en": "Operation of arts facilities",
+    "examples": [
+     "20.52",
+     "14.14",
+     "47.61",
+     "16.1",
+     "31.02"
+    ]
+   },
+   {
+    "code": "16.10",
+    "ru": "Распиловка и строгание древесины",
+    "en": "Sawmilling and planing of wood",
+    "examples": [
+     "52.10",
+     "78.2",
+     "46.66",
+     "93.13",
+     "45.19"
+    ]
+   },
+   {
+    "code": "80.20",
+    "ru": "Деятельность систем обеспечения безопасности",
+    "en": "Security systems service activities",
+    "examples": [
+     "87.9",
+     "01.2",
+     "07.2",
+     "84.1",
+     "93.11"
+    ]
+   },
+   {
+    "code": "01.23",
+    "ru": "Выращивание цитрусовых культур",
+    "en": "Growing of citrus fruits",
+    "examples": [
+     "97.00",
+     "98.1",
+     "81.22",
+     "86.1",
+     "66.30"
+    ]
+   },
+   {
+    "code": "46.9",
+    "ru": "Торговля оптовая неспециализированная",
+    "en": "Non-specialised wholesale trade",
+    "examples": [
+     "68.10",
+     "23.49",
+     "20.3",
+     "93",
+     "55"
+    ]
+   },
+   {
+    "code": "43.13",
+    "ru": "Разведочное бурение",
+    "en": "Test drilling and boring",
+    "examples": [
+     "68",
+     "22.22",
+     "46.66",
+     "80",
+     "01.1"
+    ]
+   },
+   {
+    "code": "27.31",
+    "ru": "Производство волоконно-оптических кабелей",
+    "en": "Manufacture of fibre optic cables",
+    "examples": [
+     "96.04",
+     "01.24",
+     "08.11",
+     "66",
+     "28.15"
+    ]
+   },
+   {
+    "code": "80.3",
+    "ru": "Деятельность по расследованию",
+    "en": "Investigation activities",
+    "examples": [
+     "02.3",
+     "35.3",
+     "10.62",
+     "43.3",
+     "10.3"
+    ]
+   },
+   {
+    "code": "64.3",
+    "ru": "Деятельность инвестиционных фондов и аналогичных финансовых организаций",
+    "en": "Trusts, funds and similar financial entities",
+    "examples": [
+     "46.9",
+     "91",
+     "24.51",
+     "55.90",
+     "02.30"
+    ]
+   },
+   {
+    "code": "46.1",
+    "ru": "Торговля оптовая за вознаграждение или на договорной основе",
+    "en": "Wholesale on a fee or contract basis",
+    "examples": [
+     "79.1",
+     "45.20",
+     "23.12",
+     "05.10",
+     "25.2"
+    ]
+   },
+   {
+    "code": "01.4",
+    "ru": "Животноводство",
+    "en": "Animal production",
+    "examples": [
+     "77.40",
+     "14.13",
+     "35.13",
+     "23.43",
+     "23.42"
+    ]
+   },
+   {
+    "code": "46.6",
+    "ru": "Торговля оптовая прочими машинами, оборудованием и принадлежностями",
+    "en": "Wholesale of other machinery, equipment and supplies",
+    "examples": [
+     "21.20",
+     "10.83",
+     "87.30",
+     "01.23",
+     "66.29"
+    ]
+   },
+   {
+    "code": "87.2",
+    "ru": "Деятельность по оказанию помощи на дому для лиц с ограниченными возможностями развития, душевнобольным и наркозависимым",
+    "en": "Residential care activities for mental retardation, mental health and substance abuse",
+    "examples": [
+     "81.22",
+     "30.3",
+     "19",
+     "94.11",
+     "30"
+    ]
+   },
+   {
+    "code": "22.22",
+    "ru": "Производство пластмассовых изделий для упаковывания товаров",
+    "en": "Manufacture of plastic packing goods",
+    "examples": [
+     "96.04",
+     "28.23",
+     "87.3",
+     "84.11",
+     "33.15"
+    ]
+   },
+   {
+    "code": "52.10",
+    "ru": "Деятельность по складированию и хранению",
+    "en": "Warehousing and storage",
+    "examples": [
+     "20.3",
+     "01.28",
+     "23.19",
+     "87.2",
+     "93"
+    ]
+   },
+   {
+    "code": "14.14",
+    "ru": "Производство нательного белья",
+    "en": "Manufacture of underwear",
+    "examples": [
+     "06.1",
+     "33.15",
+     "10.71",
+     "80.3",
+     "25.2"
+    ]
+   },
+   {
+    "code": "81.1",
+    "ru": "Деятельность по комплексному обслуживанию помещений",
+    "en": "Combined facilities support activities",
+    "examples": [
+     "96.01",
+     "12.0",
+     "68.10",
+     "50.40",
+     "79.90"
+    ]
+   },
+   {
+    "code": "10.6",
+    "ru": "Производство продуктов мукомольной и крупяной промышленности, крахмала и крахмалосодержащих продуктов",
+    "en": "Manufacture of grain mill products, starches and starch products",
+    "examples": [
+     "28.49",
+     "88.1",
+     "27.20",
+     "23.19",
+     "71.20"
+    ]
+   },
+   {
+    "code": "55.90",
+    "ru": "Деятельность по предоставлению прочих мест для временного проживания",
+    "en": "Other accommodation",
+    "examples": [
+     "14.19",
+     "43.32",
+     "84.11",
+     "13.20",
+     "45.40"
+    ]
+   },
+   {
+    "code": "24.51",
+    "ru": "Литье чугуна",
+    "en": "Casting of iron",
+    "examples": [
+     "23.49",
+     "30.99",
+     "13.2",
+     "63.11",
+     "10.62"
+    ]
+   },
+   {
+    "code": "46.47",
+    "ru": "Торговля оптовая мебелью, коврами и осветительным оборудованием",
+    "en": "Wholesale of furniture, carpets and lighting equipment",
+    "examples": [
+     "38.11",
+     "01.28",
+     "66.29",
+     "88.1",
+     "20.3"
+    ]
+   },
+   {
+    "code": "35.3",
+    "ru": "Производство, передача и распределение пара и горячей воды; кондиционирование воздуха",
+    "en": "Steam and air conditioning supply",
+    "examples": [
+     "01.24",
+     "19.1",
+     "81.1",
+     "58.1",
+     "22.2"
+    ]
+   },
+   {
+    "code": "08.11",
+    "ru": "Добыча декоративного и строительного камня, известняка, гипса, мела и сланцев",
+    "en": "Quarrying of ornamental and building stone, limestone, gypsum, chalk and slate",
+    "examples": [
+     "01.4",
+     "80",
+     "84.24",
+     "24.54",
+     "80.1"
+    ]
+   },
+   {
+    "code": "33.12",
+    "ru": "Ремонт машин и оборудования",
+    "en": "Repair of machinery",
+    "examples": [
+     "43.32",
+     "25.73",
+     "87.3",
+     "90.04",
+     "35.12"
+    ]
+   },
+   {
+    "code": "61.20",
+    "ru": "Деятельность в области связи на базе беспроводных технологий",
+    "en": "Wireless telecommunications activities",
+    "examples": [
+     "58.29",
+     "46.76",
+     "69.10",
+     "08.93",
+     "62"
+    ]
+   },
+   {
+    "code": "01.1",
+    "ru": "Выращивание однолетних культур",
+    "en": "Growing of non-perennial crops",
+    "examples": [
+     "46.66",
+     "96.04",
+     "46.22",
+     "46.1",
+     "78"
+    ]
+   },
+   {
+    "code": "10",
+    "ru": "Производство пищевых продуктов",
+    "en": "Manufacture of food products",
+    "examples": [
+     "68.3",
+     "88.1",
+     "43.32",
+     "28.91",
+     "62.02"
+    ]
+   },
+   {
+    "code": "23.19",
+    "ru": "Производство и обработка прочих стеклянных изделий, включая технические изделия из стекла",
+    "en": "Manufacture and processing of other glass, including technical glassware",
+    "examples": [
+     "30",
+     "72",
+     "13.99",
+     "88.91",
+     "93"
+    ]
+   },
+   {
+    "code": "82.99",
+    "ru": "Деятельность по предоставлению прочих вспомогательных услуг для бизнеса, не включенная в другие группировки",
+    "en": "Other business support service activities n.e.c.",
+    "examples": [
+     "10.1",
+     "14.14",
+     "62.02",
+     "24.51",
+     "14.2"
+    ]
+   },
+   {
+    "code": "68",
+    "ru": "Операции с недвижимым имуществом",
+    "en": "Real estate activities",
+    "examples": [
+     "20.20",
+     "18",
+     "50.40",
+     "82.2",
+     "10.1"
+    ]
+   },
+   {
+    "code": "25.50",
+    "ru": "Ковка, прессование, штамповка и профилирование, изготовление изделий методом порошковой металлургии",
+    "en": "Forging, pressing, stamping and roll-forming of metal; powder metallurgy",
+    "examples": [
+     "45.2",
+     "14",
+     "10",
+     "94.11",
+     "47.61"
+    ]
+   },
+   {
+    "code": "79.90",
+    "ru": "Услуги по бронированию прочие и сопутствующая деятельность",
+    "en": "Other reservation service and related activities",
+    "examples": [
+     "38.11",
+     "66",
+     "45.19",
+     "91.04",
+     "26.52"
+    ]
+   },
+   {
+    "code": "46.66",
+    "ru": "Торговля оптовая прочей офисной техникой и оборудованием",
+    "en": "Wholesale of other office machinery and equipment",
+    "examples": [
+     "14.13",
+     "59.14",
+     "13.92",
+     "66.2",
+     "17.22"
+    ]
+   },
+   {
+    "code": "35",
+    "ru": "Обеспечение электрической энергией, газом и паром; кондиционирование воздуха",
+    "en": "Electricity, gas, steam and air conditioning supply",
+    "examples": [
+     "81.10",
+     "96.04",
+     "47.21",
+     "93",
+     "43.29"
+    ]
+   },
+   {
+    "code": "45.40",
+    "ru": "Торговля мотоциклами, их деталями, узлами и принадлежностями; техническое обслуживание и ремонт мотоциклов",
+    "en": "Sale, maintenance and repair of motorcycles and related parts and accessories",
+    "examples": [
+     "14.13",
+     "33.15",
+     "27.20",
+     "16.10",
+     "14.2"
+    ]
+   },
+   {
+    "code": "93.11",
+    "ru": "Деятельность спортивных объектов",
+    "en": "Operation of sports facilities",
+    "examples": [
+     "78.1",
+     "66.2",
+     "90.04",
+     "81.22",
+     "84.1"
+    ]
+   },
+   {
+    "code": "22.2",
+    "ru": "Производство изделий из пластмасс",
+    "en": "Manufacture of plastics products",
+    "examples": [
+     "30.30",
+     "28.3",
+     "62",
+     "27.31",
+     "13.99"
+    ]
+   },
+   {
+    "code": "16.29",
+    "ru": "Производство прочих деревянных изделий; производство изделий из пробки, соломки и материалов для плетения",
+    "en": "Manufacture of other products of wood; manufacture of articles of cork, straw and plaiting materials",
+    "examples": [
+     "28.9",
+     "98",
+     "25.73",
+     "14.1",
+     "78"
+    ]
+   },
+   {
+    "code": "42.1",
+    "ru": "Строительство автомобильных и железных дорог",
+    "en": "Construction of roads and railways",
+    "examples": [
+     "35",
+     "79",
+     "33.1",
+     "14.13",
+     "22.22"
+    ]
+   },
+   {
+    "code": "25.2",
+    "ru": "Производство металлических цистерн, резервуаров и прочих емкостей",
+    "en": "Manufacture of tanks, reservoirs and containers of metal",
+    "examples": [
+     "65.12",
+     "58.1",
+     "91.04",
+     "23.1",
+     "22.2"
+    ]
+   },
+   {
+    "code": "26.11",
+    "ru": "Производство элементов электронной аппаратуры",
+    "en": "Manufacture of electronic components",
+    "examples": [
+     "22.2",
+     "10.83",
+     "23.49",
+     "10.71",
+     "16.10"
+    ]
+   },
+   {
+    "code": "10.3",
+    "ru": "Переработка и консервирование фруктов и овощей",
+    "en": "Processing and preserving of fruit and vegetables",
+    "examples": [
+     "35.11",
+     "23.52",
+     "90.04",
+     "35.1",
+     "24.51"
+    ]
+   },
+   {
+    "code": "13.2",
+    "ru": "Производство текстильных тканей",
+    "en": "Weaving of textiles",
+    "examples": [
+     "80.30",
+     "22.2",
+     "91.0",
+     "28.23",
+     "52.22"
+    ]
+   },
+   {
+    "code": "13.92",
+    "ru": "Производство готовых текстильных изделий, кроме одежды",
+    "en": "Manufacture of made-up textile articles, except apparel",
+    "examples": [
+     "68.3",
+     "87.30",
+     "77.40",
+     "87.2",
+     "59.14"
+    ]
+   },
+   {
+    "code": "95.2",
+    "ru": "Ремонт предметов личного потребления и хозяйственно-бытового назначения",
+    "en": "Repair of personal and household goods",
+    "examples": [
+     "47.21",
+     "82.99",
+     "81.1",
+     "69.1",
+     "55.90"
+    ]
+   },
+   {
+    "code": "81.3",
+    "ru": "Предоставление услуг по благоустройству ландшафта",
+    "en": "Landscape service activities",
+    "examples": [
+     "45.40",
+     "14.14",
+     "10.73",
+     "14.12",
+     "19.1"
+    ]
+   },
+   {
+    "code": "80",
+    "ru": "Деятельность по обеспечению безопасности и проведению расследований",
+    "en": "Security and investigation activities",
+    "examples": [
+     "28.3",
+     "66.29",
+     "13.93",
+     "24.32",
+     "78"
+    ]
+   },
+   {
+    "code": "66.2",
+    "ru": "Деятельность вспомогательная в сфере страхования и пенсионного обеспечения",
+    "en": "Activities auxiliary to insurance and pension funding",
+    "examples": [
+     "25.73",
+     "28.23",
+     "45.32",
+     "49.42",
+     "23.42"
+    ]
+   },
+   {
+    "code": "15",
+    "ru": "Производство кожи и изделий из кожи",
+    "en": "Manufacture of leather and related products",
+    "examples": [
+     "14.12",
+     "98",
+     "05.10",
+     "90.03",
+     "10.86"
+    ]
+   },
+   {
+    "code": "17.22",
+    "ru": "Производство бумажных изделий хозяйственно-бытового и санитарно-гигиенического назначения",
+    "en": "Manufacture of household and sanitary goods and of toilet requisites",
+    "examples": [
+     "68.2",
+     "14.14",
+     "11",
+     "25.50",
+     "87.3"
+    ]
+   },
+   {
+    "code": "17.23",
+    "ru": "Производство бумажных канцелярских принадлежностей",
+    "en": "Manufacture of paper stationery",
+    "examples": [
+     "26.11",
+     "74.9",
+     "68.3",
+     "45.19",
+     "14.39"
+    ]
+   },
+   {
+    "code": "49.4",
+    "ru": "Деятельность автомобильного грузового транспорта и услуги по перевозкам",
+    "en": "Freight transport by road and removal services",
+    "examples": [
+     "10.11",
+     "88.1",
+     "46.7",
+     "14.39",
+     "46.1"
+    ]
+   },
+   {
+    "code": "10.71",
+    "ru": "Производство хлеба и мучных кондитерских изделий, тортов и пирожных недлительного хранения",
+    "en": "Manufacture of bread; manufacture of fresh pastry goods and cakes",
+    "examples": [
+     "90.04",
+     "87.30",
+     "28.99",
+     "32.20",
+     "47.43"
+    ]
+   },
+   {
+    "code": "91",
+    "ru": "Деятельность библиотек, архивов, музеев и прочих объектов культуры",
+    "en": "Libraries, archives, museums and other cultural activities",
+    "examples": [
+     "10.7",
+     "49.39",
+     "71.20",
+     "25.2",
+     "43.31"
+    ]
+   },
+   {
+    "code": "88",
+    "ru": "Предоставление социальных услуг без обеспечения проживания",
+    "en": "Social work activities without accommodation",
+    "examples": [
+     "18.11",
+     "14.2",
+     "87.30",
+     "24.4",
+     "91.0"
+    ]
+   },
+   {
+    "code": "27.5",
+    "ru": "Производство бытовых приборов",
+    "en": "Manufacture of domestic appliances",
+    "examples": [
+     "30.99",
+     "46.69",
+     "10.86",
+     "10",
+     "84.1"
+    ]
+   },
+   {
+    "code": "24.4",
+    "ru": "Производство основных драгоценных металлов и прочих цветных металлов, производство ядерного топлива",
+    "en": "Manufacture of basic precious and other non-ferrous metals",
+    "examples": [
+     "81.1",
+     "78",
+     "10.11",
+     "72",
+     "26.11"
+    ]
+   },
+   {
+    "code": "13.20",
+    "ru": "Производство текстильных тканей",
+    "en": "Weaving of textiles",
+    "examples": [
+     "28.99",
+     "49.42",
+     "18",
+     "61.20",
+     "33.12"
+    ]
+   },
+   {
+    "code": "23.49",
+    "ru": "Производство прочих керамических изделий",
+    "en": "Manufacture of other ceramic products",
+    "examples": [
+     "33.1",
+     "80.1",
+     "49.3",
+     "87.2",
+     "42"
+    ]
+   },
+   {
+    "code": "98.1",
+    "ru": "Деятельность недифференцированная частных домашних хозяйств по производству товаров для собственного потребления",
+    "en": "Undifferentiated goods-producing activities of private households for own use",
+    "examples": [
+     "23.42",
+     "79.9",
+     "46.43",
+     "11.05",
+     "14.39"
+    ]
+   },
+   {
+    "code": "45.31",
+    "ru": "Торговля оптовая автомобильными деталями, узлами и принадлежностями",
+    "en": "Wholesale trade of motor vehicle parts and accessories",
+    "examples": [
+     "25.99",
+     "28.23",
+     "35",
+     "02.30",
+     "81.22"
+    ]
+   },
+   {
+    "code": "82.30",
+    "ru": "Деятельность по организации конференций и выставок",
+    "en": "Organisation of conventions and trade shows",
+    "examples": [
+     "30",
+     "10.6",
+     "88.1",
+     "90.0",
+     "90.04"
+    ]
+   },
+   {
+    "code": "19",
+    "ru": "Производство кокса и нефтепродуктов",
+    "en": "Manufacture of coke and refined petroleum products",
+    "examples": [
+     "46.7",
+     "49.39",
+     "81.10",
+     "47.61",
+     "13.99"
+    ]
+   },
+   {
+    "code": "65.30",
+    "ru": "Деятельность негосударственных пенсионных фондов",
+    "en": "Pension funding",
+    "examples": [
+     "49.39",
+     "33.19",
+     "66",
+     "30",
+     "02.3"
+    ]
+   },
+   {
+    "code": "14",
+    "ru": "Производство одежды",
+    "en": "Manufacture of wearing apparel",
+    "examples": [
+     "19.1",
+     "01.4",
+     "08.93",
+     "56",
+     "05.10"
+    ]
+   },
+   {
+    "code": "13.99",
+    "ru": "Производство прочих текстильных изделий, не включенных в другие группировки",
+    "en": "Manufacture of other textiles n.e.c.",
+    "examples": [
+     "30.99",
+     "91.0",
+     "43.31",
+     "45.31",
+     "46.76"
+    ]
+   },
+   {
+    "code": "46.49",
+    "ru": "Торговля оптовая прочими бытовыми товарами",
+    "en": "Wholesale of other household goods",
+    "examples": [
+     "33.15",
+     "84.1",
+     "20.3",
+     "73.11",
+     "82.20"
+    ]
+   },
+   {
+    "code": "93.13",
+    "ru": "Деятельность фитнес-центров",
+    "en": "Fitness facilities",
+    "examples": [
+     "97.0",
+     "96.04",
+     "65.12",
+     "47.26",
+     "58.29"
+    ]
+   },
+   {
+    "code": "47.61",
+    "ru": "Торговля розничная книгами в специализированных магазинах",
+    "en": "Retail sale of books in specialised stores",
+    "examples": [
+     "81.1",
+     "45.19",
+     "11",
+     "01.23",
+     "15"
+    ]
+   },
+   {
+    "code": "46.5",
+    "ru": "Торговля оптовая информационным и коммуникационным оборудованием",
+    "en": "Wholesale of information and communication equipment",
+    "examples": [
+     "24.54",
+     "08.11",
+     "14",
+     "10.62",
+     "81"
+    ]
+   },
+   {
+    "code": "14.1",
+    "ru": "Производство одежды, кроме одежды из меха",
+    "en": "Manufacture of wearing apparel, except fur apparel",
+    "examples": [
+     "46.49",
+     "82.30",
+     "20.52",
+     "08",
+     "25.61"
+    ]
+   },
+   {
+    "code": "90.03",
+    "ru": "Деятельность в области художественного творчества",
+    "en": "Artistic creation",
+    "examples": [
+     "97.00",
+     "19.1",
+     "41",
+     "14.12",
+     "13.99"
+    ]
+   },
+   {
+    "code": "98",
+    "ru": "Деятельность недифференцированная частных домашних хозяйств по производству товаров и предоставлению услуг для собственного потребления",
+    "en": "Undifferentiated goods- and services-producing activities of private households for own use",
+    "examples": [
+     "18.14",
+     "81.1",
+     "20.52",
+     "10.39",
+     "84.1"
+    ]
+   },
+   {
+    "code": "96.04",
+    "ru": "Деятельность физкультурно- оздоровительная",
+    "en": "Physical well-being activities",
+    "examples": [
+     "10",
+     "91",
+     "90.0",
+     "05.10",
+     "95.2"
+    ]
+   },
+   {
+    "code": "80.30",
+    "ru": "Деятельность по расследованию",
+    "en": "Investigation activities",
+    "examples": [
+     "97.00",
+     "25.99",
+     "17.22",
+     "66.2",
+     "49.3"
+    ]
+   },
+   {
+    "code": "31.02",
+    "ru": "Производство кухонной мебели",
+    "en": "Manufacture of kitchen furniture",
+    "examples": [
+     "94.11",
+     "24.31",
+     "35",
+     "10.83",
+     "28.14"
+    ]
+   },
+   {
+    "code": "81.22",
+    "ru": "Деятельность по чистке и уборке жилых зданий и нежилых помещений прочая",
+    "en": "Other building and industrial cleaning activities",
+    "examples": [
+     "46.22",
+     "97.0",
+     "98.1",
+     "11.05",
+     "58.12"
+    ]
+   },
+   {
+    "code": "43.31",
+    "ru": "Производство штукатурных работ",
+    "en": "Plastering",
+    "examples": [
+     "46.9",
+     "86.1",
+     "46.1",
+     "23.42",
+     "10.39"
+    ]
+   },
+   {
+    "code": "43.29",
+    "ru": "Производство прочих строительно-монтажных работ",
+    "en": "Other construction installation",
+    "examples": [
+     "98",
+     "87.2",
+     "91.0",
+     "28.9",
+     "23.12"
+    ]
+   },
+   {
+    "code": "62",
+    "ru": "Разработка компьютерного программного обеспечения, консультационные услуги в данной области и другие сопутствующие услуги",
+    "en": "Computer programming, consultancy and related activities",
+    "examples": [
+     "81.3",
+     "05.10",
+     "56",
+     "87.9",
+     "14.14"
+    ]
+   },
+   {
+    "code": "10.13",
+    "ru": "Производство продукции из мяса убойных животных и мяса птицы",
+    "en": "Production of meat and poultry meat products",
+    "examples": [
+     "69.1",
+     "43.31",
+     "73.11",
+     "97.0",
+     "94.9"
+    ]
+   },
+   {
+    "code": "78",
+    "ru": "Деятельность по трудоустройству и подбору персонала",
+    "en": "Employment activities",
+    "examples": [
+     "30.30",
+     "90.01",
+     "46.1",
+     "10",
+     "26.11"
+    ]
+   },
+   {
+    "code": "24.54",
+    "ru": "Литье прочих цветных металлов",
+    "en": "Casting of other non-ferrous metals",
+    "examples": [
+     "01.43",
+     "46.5",
+     "25.73",
+     "97.00",
+     "68.2"
+    ]
+   },
+   {
+    "code": "14.19",
+    "ru": "Производство прочей одежды и аксессуаров одежды",
+    "en": "Manufacture of other wearing apparel and accessories",
+    "examples": [
+     "82.30",
+     "08.93",
+     "13.2",
+     "63.9",
+     "80"
+    ]
+   },
+   {
+    "code": "73.11",
+    "ru": "Деятельность рекламных агентств",
+    "en": "Advertising agencies",
+    "examples": [
+     "46.66",
+     "96.01",
+     "80",
+     "59.14",
+     "27.31"
+    ]
+   },
+   {
+    "code": "16.1",
+    "ru": "Распиловка и строгание древесины",
+    "en": "Sawmilling and planing of wood",
+    "examples": [
+     "24.51",
+     "91",
+     "25.99",
+     "25.73",
+     "84.24"
+    ]
+   },
+   {
+    "code": "78.2",
+    "ru": "Деятельность агентств по временному трудоустройству",
+    "en": "Temporary employment agency activities",
+    "examples": [
+     "38.11",
+     "33.19",
+     "55",
+     "84.24",
+     "28.3"
+    ]
+   },
+   {
+    "code": "52.22",
+    "ru": "Деятельность вспомогательная, связанная с водным транспортом",
+    "en": "Service activities incidental to water transportation",
+    "examples": [
+     "27.5",
+     "80.3",
+     "64.3",
+     "18.14",
+     "81.3"
+    ]
+   },
+   {
+    "code": "18.14",
+    "ru": "Деятельность брошюровочно- переплетная и отделочная и сопутствующие услуги",
+    "en": "Binding and related services",
+    "examples": [
+     "35.11",
+     "42.1",
+     "33.15",
+     "61.20",
+     "64.3"
+    ]
+   },
+   {
+    "code": "68.10",
+    "ru": "Покупка и продажа собственного недвижимого имущества",
+    "en": "Buying and selling of own real estate",
+    "examples": [
+     "38.11",
+     "46.69",
+     "94.92",
+     "30.3",
+     "02.3"
+    ]
+   },
+   {
+    "code": "21.20",
+    "ru": "Производство лекарственных препаратов и материалов, применяемых в медицинских целях",
+    "en": "Manufacture of pharmaceutical preparations",
+    "examples": [
+     "93.29",
+     "81.22",
+     "43.29",
+     "91.0",
+     "69.10"
+    ]
+   },
+   {
+    "code": "30.4",
+    "ru": "Производство военных боевых машин",
+    "en": "Manufacture of military fighting vehicles",
+    "examples": [
+     "16.10",
+     "47.26",
+     "35.13",
+     "24.4",
+     "68.2"
+    ]
+   },
+   {
+    "code": "10.62",
+    "ru": "Производство крахмала и крахмалосодержащих продуктов",
+    "en": "Manufacture of starches and starch products",
+    "examples": [
+     "30.3",
+     "35.1",
+     "27.31",
+     "47.26",
+     "82.30"
+    ]
+   },
+   {
+    "code": "33.1",
+    "ru": "Ремонт и монтаж металлических изделий, машин и оборудования",
+    "en": "Repair of fabricated metal products, machinery and equipment",
+    "examples": [
+     "30.3",
+     "45.19",
+     "65.30",
+     "35.11",
+     "13.99"
+    ]
+   },
+   {
+    "code": "46.62",
+    "ru": "Торговля оптовая станками",
+    "en": "Wholesale of machine tools",
+    "examples": [
+     "28.9",
+     "10.62",
+     "49.39",
+     "22.22",
+     "84.24"
+    ]
+   },
+   {
+    "code": "23.42",
+    "ru": "Производство керамических санитарно-технических изделий",
+    "en": "Manufacture of ceramic sanitary fixtures",
+    "examples": [
+     "38.2",
+     "87.3",
+     "87.2",
+     "10.3",
+     "50.40"
+    ]
+   },
+   {
+    "code": "38.2",
+    "ru": "Обработка и утилизация отходов",
+    "en": "Waste treatment and disposal",
+    "examples": [
+     "45.31",
+     "87.30",
+     "72",
+     "46.7",
+     "58.12"
+    ]
+   },
+   {
+    "code": "26.52",
+    "ru": "Производство часов",
+    "en": "Manufacture of watches and clocks",
+    "examples": [
+     "52.10",
+     "94.92",
+     "69.1",
+     "10.73",
+     "78.2"
+    ]
+   },
+   {
+    "code": "82.20",
+    "ru": "Деятельность центров обработки телефонных вызовов",
+    "en": "Activities of call centres",
+    "examples": [
+     "84.11",
+     "26.7",
+     "23.19",
+     "14.19",
+     "24.32"
+    ]
+   },
+   {
+    "code": "90.0",
+    "ru": "Деятельность творческая, деятельность в области искусства и организации развлечений",
+    "en": "Creative, arts and entertainment activities",
+    "examples": [
+     "08.93",
+     "13.20",
+     "24.32",
+     "78.1",
+     "66.30"
+    ]
+   },
+   {
+    "code": "84.1",
+    "ru": "Деятельность органов государственного управления и местного самоуправления по вопросам общего и социально-экономического характера",
+    "en": "Administration of the State and the economic and social policy of the community",
+    "examples": [
+     "30.4",
+     "30",
+     "50.40",
+     "35.11",
+     "71.20"
+    ]
+   },
+   {
+    "code": "33.19",
+    "ru": "Ремонт прочего оборудования",
+    "en": "Repair of other equipment",
+    "examples": [
+     "49.39",
+     "43.3",
+     "63.11",
+     "64.3",
+     "90.03"
+    ]
+   },
+   {
+    "code": "28.15",
+    "ru": "Производство подшипников, зубчатых передач, элементов механических передач и приводов",
+    "en": "Manufacture of bearings, gears, gearing and driving elements",
+    "examples": [
+     "97.0",
+     "59.14",
+     "15",
+     "23.42",
+     "47.21"
+    ]
+   },
+   {
+    "code": "42",
+    "ru": "Строительство инженерных сооружений",
+    "en": "Civil engineering",
+    "examples": [
+     "77.40",
+     "30",
+     "47.64",
+     "01.2",
+     "68"
+    ]
+   },
+   {
+    "code": "10.73",
+    "ru": "Производство макаронных изделий кускуса и аналогичных мучных изделий",
+    "en": "Manufacture of macaroni, noodles, couscous and similar farinaceous products",
+    "examples": [
+     "79",
+     "88.91",
+     "23.19",
+     "01.2",
+     "33.1"
+    ]
+   },
+   {
+    "code": "17.24",
+    "ru": "Производство обоев",
+    "en": "Manufacture of wallpaper",
+    "examples": [
+     "13.92",
+     "81.10",
+     "87.9",
+     "26.11",
+     "25.2"
+    ]
+   },
+   {
+    "code": "28.49",
+    "ru": "Производство прочих станков",
+    "en": "Manufacture of other machine tools",
+    "examples": [
+     "23.43",
+     "24.31",
+     "26.11",
+     "61.20",
+     "01.11"
+    ]
+   },
+   {
+    "code": "28.14",
+    "ru": "Производство арматуры трубопроводной (арматуры)",
+    "en": "Manufacture of other taps and valves",
+    "examples": [
+     "14.1",
+     "01.11",
+     "30.4",
+     "20.20",
+     "46.69"
+    ]
+   },
+   {
+    "code": "62.02",
+    "ru": "Деятельность консультативная и работы в области компьютерных технологий",
+    "en": "Computer consultancy activities",
+    "examples": [
+     "14.19",
+     "65.30",
+     "47.26",
+     "18",
+     "01.28"
+    ]
+   },
+   {
+    "code": "05.10",
+    "ru": "Добыча и обогащение угля и антрацита",
+    "en": "Mining of hard coal",
+    "examples": [
+     "62",
+     "61.20",
+     "18.1",
+     "17.23",
+     "47.21"
+    ]
+   },
+   {
+    "code": "84.24",
+    "ru": "Деятельность по обеспечению общественного порядка и безопасности",
+    "en": "Public order and safety activities",
+    "examples": [
+     "81.1",
+     "10.86",
+     "22.23",
+     "35.3",
+     "80.1"
+    ]
+   },
+   {
+    "code": "87.3",
+    "ru": "Деятельность по уходу за престарелыми и инвалидами с обеспечением проживания",
+    "en": "Residential care activities for the elderly and disabled",
+    "examples": [
+     "27.32",
+     "90.0",
+     "08.11",
+     "35.11",
+     "17.24"
+    ]
+   },
+   {
+    "code": "02.3",
+    "ru": "Сбор и заготовка пищевых лесных ресурсов, недревесных лесных ресурсов и лекарственных растений",
+    "en": "Gathering of wild growing non-wood products",
+    "examples": [
+     "93.13",
+     "97.0",
+     "28.3",
+     "68.10",
+     "64.99"
+    ]
+   },
+   {
+    "code": "93.29",
+    "ru": "Деятельность зрелищно-развлекательная прочая",
+    "en": "Other amusement and recreation activities",
+    "examples": [
+     "28.99",
+     "07.2",
+     "23.52",
+     "69.10",
+     "94.92"
+    ]
+   },
+   {
+    "code": "69.1",
+    "ru": "Деятельность в области права",
+    "en": "Legal activities",
+    "examples": [
+     "01.1",
+     "90.03",
+     "50",
+     "14.12",
+     "35.12"
+    ]
+   },
+   {
+    "code": "91.04",
+    "ru": "Деятельность ботанических садов, зоопарков, государственных природных заповедников и национальных парков",
+    "en": "Botanical and zoological gardens and nature reserves activities",
+    "examples": [
+     "97.00",
+     "33.19",
+     "01.11",
+     "43.29",
+     "10.7"
+    ]
+   },
+   {
+    "code": "08",
+    "ru": "Добыча прочих полезных ископаемых",
+    "en": "Other mining and quarrying",
+    "examples": [
+     "55.90",
+     "41",
+     "87.2",
+     "35.11",
+     "52.22"
+    ]
+   },
+   {
+    "code": "43.32",
+    "ru": "Работы столярные и плотничные",
+    "en": "Joinery installation",
+    "examples": [
+     "46.1",
+     "49.42",
+     "64.99",
+     "91.0",
+     "77.40"
+    ]
+   },
+   {
+    "code": "18",
+    "ru": "Деятельность полиграфическая и копирование носителей информации",
+    "en": "Printing and reproduction of recorded media",
+    "examples": [
+     "79.9",
+     "96.01",
+     "80",
+     "24.54",
+     "82.30"
+    ]
+   },
+   {
+    "code": "79",
+    "ru": "Деятельность туристических агентств и прочих организаций, предоставляющих услуги в сфере туризма",
+    "en": "Travel agency, tour operator and other reservation service and related activities",
+    "examples": [
+     "56.2",
+     "97.00",
+     "45.20",
+     "43.31",
+     "88.1"
+    ]
+   },
+   {
+    "code": "49.39",
+    "ru": "Деятельность прочего сухопутного пассажирского транспорта, не включенная в другие группировки",
+    "en": "Other passenger land transport n.e.c.",
+    "examples": [
+     "46.62",
+     "78.2",
+     "63.9",
+     "91",
+     "47.64"
+    ]
+   },
+   {
+    "code": "28.99",
+    "ru": "Производство прочих машин и оборудования специального назначения, не включенных в другие группировки",
+    "en": "Manufacture of other special-purpose machinery n.e.c.",
+    "examples": [
+     "24.31",
+     "23.42",
+     "31.02",
+     "93.29",
+     "11"
+    ]
+   },
+   {
+    "code": "14.2",
+    "ru": "Производство меховых изделий",
+    "en": "Manufacture of articles of fur",
+    "examples": [
+     "62.02",
+     "65.12",
+     "93",
+     "81",
+     "22.22"
+    ]
+   },
+   {
+    "code": "06.1",
+    "ru": "Добыча нефти и нефтяного (попутного) газа",
+    "en": "Extraction of crude petroleum",
+    "examples": [
+     "93.13",
+     "65.30",
+     "43.29",
+     "14.1",
+     "78.1"
+    ]
+   },
+   {
+    "code": "14.13",
+    "ru": "Производство прочей верхней одежды",
+    "en": "Manufacture of other outerwear",
+    "examples": [
+     "01.11",
+     "35.12",
+     "43.31",
+     "84.1",
+     "33.12"
+    ]
+   },
+   {
+    "code": "14.12",
+    "ru": "Производство спецодежды",
+    "en": "Manufacture of workwear",
+    "examples": [
+     "25.2",
+     "10.7",
+     "58.1",
+     "46.69",
+     "31.02"
+    ]
+   },
+   {
+    "code": "10.7",
+    "ru": "Производство хлебобулочных и мучных кондитерских изделий",
+    "en": "Manufacture of bakery and farinaceous products",
+    "examples": [
+     "26.11",
+     "38.2",
+     "84.11",
+     "11.05",
+     "28.14"
+    ]
+   },
+   {
+    "code": "25.61",
+    "ru": "Обработка металлов и нанесение покрытий на металлы",
+    "en": "Treatment and coating of metals",
+    "examples": [
+     "10.3",
+     "17.24",
+     "74.9",
+     "78.2",
+     "66.29"
+    ]
+   },
+   {
+    "code": "87.9",
+    "ru": "Деятельность по уходу с обеспечением проживания прочая",
+    "en": "Other residential care activities",
+    "examples": [
+     "50.40",
+     "81.1",
+     "31.02",
+     "01.11",
+     "77.40"
+    ]
+   },
+   {
+    "code": "46.22",
+    "ru": "Торговля оптовая цветами и растениями",
+    "en": "Wholesale of flowers and plants",
+    "examples": [
+     "14.39",
+     "43.13",
+     "10.86",
+     "41",
+     "58.12"
+    ]
+   },
+   {
+    "code": "25.99",
+    "ru": "Производство прочих готовых металлических изделий, не включенных в другие группировки",
+    "en": "Manufacture of other fabricated metal products n.e.c.",
+    "examples": [
+     "91",
+     "46.66",
+     "46.9",
+     "07.2",
+     "46.7"
+    ]
+   },
+   {
+    "code": "28.23",
+    "ru": "Производство офисной техники и оборудования (кроме компьютеров и периферийного оборудования)",
+    "en": "Manufacture of office machinery and equipment (except computers and peripheral equipment)",
+    "examples": [
+     "30.30",
+     "46.69",
+     "97.0",
+     "69.10",
+     "68"
+    ]
+   },
+   {
+    "code": "27.20",
+    "ru": "Производство электрических аккумуляторов и аккумуляторных батарей",
+    "en": "Manufacture of batteries and accumulators",
+    "examples": [
+     "14.39",
+     "64.3",
+     "91.0",
+     "18",
+     "13.99"
+    ]
+   }
+  ],
+  "country": [
+   {
+    "code": "LU",
+    "ru": "Люксембург",
+    "en": "Luxembourg",
+    "examples": [
+     "BG",
+     "SK",
+     "ID",
+     "MX",
+     "HU"
+    ]
+   },
+   {
+    "code": "BR",
+    "ru": "Бразилия",
+    "en": "Brazil",
+    "examples": [
+     "SA",
+     "BE",
+     "NL",
+     "JP",
+     "SK"
+    ]
+   },
+   {
+    "code": "MT",
+    "ru": "Мальта",
+    "en": "Malta",
+    "examples": [
+     "LU",
+     "DE",
+     "CY",
+     "KR",
+     "LV"
+    ]
+   },
+   {
+    "code": "SA",
+    "ru": "Саудовская Аравия",
+    "en": "Saudi Arabia",
+    "examples": [
+     "IT",
+     "LV",
+     "BE",
+     "RO",
+     "AU"
+    ]
+   },
+   {
+    "code": "PT",
+    "ru": "Португалия",
+    "en": "Portugal",
+    "examples": [
+     "BE",
+     "HR",
+     "FI",
+     "CA",
+     "KR"
+    ]
+   },
+   {
+    "code": "GR",
+    "ru": "Греция",
+    "en": "Greece",
+    "examples": [
+     "IN",
+     "ES",
+     "EE",
+     "PT",
+     "SE"
+    ]
+   },
+   {
+    "code": "IN",
+    "ru": "Индия",
+    "en": "India",
+    "examples": [
+     "US",
+     "LU",
+     "LT",
+     "ZA",
+     "SI"
+    ]
+   },
+   {
+    "code": "ES",
+    "ru": "Испания",
+    "en": "Spain",
+    "examples": [
+     "LT",
+     "GB",
+     "AR",
+     "SI",
+     "MT"
+    ]
+   },
+   {
+    "code": "SI",
+    "ru": "Словения",
+    "en": "Slovenia",
+    "examples": [
+     "EE",
+     "LV",
+     "LT",
+     "PL",
+     "ZA"
+    ]
+   },
+   {
+    "code": "US",
+    "ru": "Соединенные Штаты",
+    "en": "United States",
+    "examples": [
+     "LV",
+     "SI",
+     "KR",
+     "SK",
+     "CN"
+    ]
+   },
+   {
+    "code": "HU",
+    "ru": "Венгрия",
+    "en": "Hungary",
+    "examples": [
+     "LU",
+     "CZ",
+     "ES",
+     "EE",
+     "DE"
+    ]
+   },
+   {
+    "code": "LT",
+    "ru": "Литва",
+    "en": "Lithuania",
+    "examples": [
+     "ZA",
+     "BE",
+     "FR",
+     "DK",
+     "NL"
+    ]
+   },
+   {
+    "code": "RU",
+    "ru": "Россия",
+    "en": "Russia",
+    "examples": [
+     "RO",
+     "HU",
+     "US",
+     "CZ",
+     "ZA"
+    ]
+   },
+   {
+    "code": "GB",
+    "ru": "Великобритания",
+    "en": "United Kingdom",
+    "examples": [
+     "CY",
+     "FR",
+     "DK",
+     "ZA",
+     "JP"
+    ]
+   },
+   {
+    "code": "CY",
+    "ru": "Кипр",
+    "en": "Cyprus",
+    "examples": [
+     "BG",
+     "FI",
+     "HR",
+     "GB",
+     "MX"
+    ]
+   },
+   {
+    "code": "IE",
+    "ru": "Ирландия",
+    "en": "Ireland",
+    "examples": [
+     "SI",
+     "HU",
+     "ZA",
+     "FI",
+     "LU"
+    ]
+   },
+   {
+    "code": "AU",
+    "ru": "Австралия",
+    "en": "Australia",
+    "examples": [
+     "BE",
+     "SK",
+     "LT",
+     "US",
+     "FI"
+    ]
+   },
+   {
+    "code": "BG",
+    "ru": "Болгария",
+    "en": "Bulgaria",
+    "examples": [
+     "PT",
+     "LU",
+     "ID",
+     "RU",
+     "IN"
+    ]
+   },
+   {
+    "code": "DE",
+    "ru": "Германия",
+    "en": "Germany",
+    "examples": [
+     "IT",
+     "HR",
+     "MX",
+     "IN",
+     "SA"
+    ]
+   },
+   {
+    "code": "CZ",
+    "ru": "Чехия",
+    "en": "Czechia",
+    "examples": [
+     "FR",
+     "HR",
+     "JP",
+     "HU",
+     "PT"
+    ]
+   },
+   {
+    "code": "ID",
+    "ru": "Индонезия",
+    "en": "Indonesia",
+    "examples": [
+     "TR",
+     "PL",
+     "KR",
+     "CY",
+     "LU"
+    ]
+   },
+   {
+    "code": "BE",
+    "ru": "Бельгия",
+    "en": "Belgium",
+    "examples": [
+     "RU",
+     "BG",
+     "DE",
+     "EE",
+     "AT"
+    ]
+   },
+   {
+    "code": "MX",
+    "ru": "Мексика",
+    "en": "Mexico",
+    "examples": [
+     "CZ",
+     "DK",
+     "FR",
+     "CN",
+     "AU"
+    ]
+   },
+   {
+    "code": "TR",
+    "ru": "Турция",
+    "en": "Türkiye",
+    "examples": [
+     "KR",
+     "IT",
+     "RO",
+     "RU",
+     "PT"
+    ]
+   },
+   {
+    "code": "DK",
+    "ru": "Дания",
+    "en": "Denmark",
+    "examples": [
+     "AT",
+     "US",
+     "IN",
+     "GB",
+     "BG"
+    ]
+   },
+   {
+    "code": "SE",
+    "ru": "Швеция",
+    "en": "Sweden",
+    "examples": [
+     "LT",
+     "AU",
+     "NL",
+     "IN",
+     "SI"
+    ]
+   },
+   {
+    "code": "CN",
+    "ru": "Китай",
+    "en": "China",
+    "examples": [
+     "ZA",
+     "AT",
+     "RO",
+     "DK",
+     "BE"
+    ]
+   },
+   {
+    "code": "SK",
+    "ru": "Словакия",
+    "en": "Slovakia",
+    "examples": [
+     "NL",
+     "AT",
+     "JP",
+     "BG",
+     "FR"
+    ]
+   },
+   {
+    "code": "EE",
+    "ru": "Эстония",
+    "en": "Estonia",
+    "examples": [
+     "FI",
+     "GB",
+     "HU",
+     "LU",
+     "CY"
+    ]
+   },
+   {
+    "code": "AR",
+    "ru": "Аргентина",
+    "en": "Argentina",
+    "examples": [
+     "GB",
+     "GR",
+     "FR",
+     "US",
+     "HU"
+    ]
+   },
+   {
+    "code": "HR",
+    "ru": "Хорватия",
+    "en": "Croatia",
+    "examples": [
+     "FI",
+     "LU",
+     "ID",
+     "PT",
+     "SA"
+    ]
+   },
+   {
+    "code": "FI",
+    "ru": "Финляндия",
+    "en": "Finland",
+    "examples": [
+     "SI",
+     "CA",
+     "EE",
+     "SK",
+     "HR"
+    ]
+   },
+   {
+    "code": "LV",
+    "ru": "Латвия",
+    "en": "Latvia",
+    "examples": [
+     "ID",
+     "CZ",
+     "CA",
+     "ES",
+     "IE"
+    ]
+   },
+   {
+    "code": "CA",
+    "ru": "Канада",
+    "en": "Canada",
+    "examples": [
+     "KR",
+     "SE",
+     "DK",
+     "HR",
+     "MX"
+    ]
+   },
+   {
+    "code": "ZA",
+    "ru": "Южно-Африканская Республика",
+    "en": "South Africa",
+    "examples": [
+     "CZ",
+     "CA",
+     "ID",
+     "GR",
+     "JP"
+    ]
+   },
+   {
+    "code": "IT",
+    "ru": "Италия",
+    "en": "Italy",
+    "examples": [
+     "GB",
+     "HU",
+     "PL",
+     "BG",
+     "US"
+    ]
+   },
+   {
+    "code": "KR",
+    "ru": "Республика Корея",
+    "en": "South Korea",
+    "examples": [
+     "SK",
+     "IT",
+     "EE",
+     "FI",
+     "AU"
+    ]
+   },
+   {
+    "code": "NL",
+    "ru": "Нидерланды",
+    "en": "Netherlands",
+    "examples": [
+     "ES",
+     "IT",
+     "SK",
+     "RO",
+     "MX"
+    ]
+   },
+   {
+    "code": "AT",
+    "ru": "Австрия",
+    "en": "Austria",
+    "examples": [
+     "LT",
+     "BR",
+     "TR",
+     "AR",
+     "MX"
+    ]
+   },
+   {
+    "code": "JP",
+    "ru": "Япония",
+    "en": "Japan",
+    "examples": [
+     "SK",
+     "GB",
+     "FR",
+     "IT",
+     "RU"
+    ]
+   },
+   {
+    "code": "FR",
+    "ru": "Франция",
+    "en": "France",
+    "examples": [
+     "DK",
+     "TR",
+     "LT",
+     "LU",
+     "RU"
+    ]
+   },
+   {
+    "code": "PL",
+    "ru": "Польша",
+    "en": "Poland",
+    "examples": [
+     "EE",
+     "TR",
+     "CA",
+     "RU",
+     "LU"
+    ]
+   },
+   {
+    "code": "RO",
+    "ru": "Румыния",
+    "en": "Romania",
+    "examples": [
+     "NL",
+     "CZ",
+     "BE",
+     "IN",
+     "TR"
+    ]
+   }
+  ]
+ }
+}
