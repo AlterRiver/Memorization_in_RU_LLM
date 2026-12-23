@@ -6,8 +6,11 @@ data/mirror/mirror_items.json (src/build_mirror.py), Russian and English
 alternating, so an interrupted run holds both languages in equal number.
 
 The answer is the text up to the first line break. Generation stops there, or
-at the length of the true name in this model's tokens plus SLACK, whichever is
-earlier. Scoring (`score`) is the similarity used for close names in the paper:
+once the text holds LIMIT characters, whichever is earlier. The limit exceeds
+the longest official name of both classifications in both languages (231), and
+it is counted in characters, so that it is the same for every tokenizer: a
+limit in tokens would cut Russian names shorter in the models whose tokenizers
+split Russian words into more pieces. Scoring (`score`) is the similarity used for close names in the paper:
 one minus the normalized edit distance, after lower-casing; an answer is close
 from CLOSE, exact at equality.
 
@@ -32,7 +35,7 @@ from build_mirror import LANGUAGES, prompts  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ITEMS = os.path.join(ROOT, "data", "mirror", "mirror_items.json")
 CLOSE = 0.6
-SLACK = 16
+LIMIT = 240
 
 
 def plain(name):
@@ -104,8 +107,8 @@ def load(args):
     return llm, revision
 
 
-def ask(llm, prompt, budget):
-    """Greedy continuation up to the first line break; (answer, raw text, tokens in)."""
+def ask(llm, prompt):
+    """Greedy continuation up to the first line break or LIMIT characters; (answer, raw text, tokens in)."""
     import torch
     from transformers import StoppingCriteria, StoppingCriteriaList
     from hf_llm import encode_prompt
@@ -115,11 +118,12 @@ def ask(llm, prompt, budget):
 
     class LineBreak(StoppingCriteria):
         def __call__(self, input_ids, scores, **kwargs):
-            done = "\n" in llm._decode(input_ids[0][start:])
+            text = llm._decode(input_ids[0][start:])
+            done = "\n" in text or len(text) >= LIMIT
             return torch.full((input_ids.shape[0],), done, device=input_ids.device, dtype=torch.bool)
 
     with torch.no_grad():
-        out = llm.model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=budget,
+        out = llm.model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=2 * LIMIT,
                                  do_sample=False, temperature=None, top_p=None, top_k=None,
                                  pad_token_id=llm.tokenizer.pad_token_id or llm.tokenizer.eos_token_id,
                                  stopping_criteria=StoppingCriteriaList([LineBreak()]), **llm._logits_kwargs)
@@ -132,7 +136,10 @@ def finished(out_dir, model, items_sha):
     done = {}
     for path in sorted(glob.glob(os.path.join(out_dir, f"calls_mirror_{model.replace('/', '_')}_*.jsonl"))):
         for line in open(path, encoding="utf-8"):
-            c = json.loads(line)
+            try:
+                c = json.loads(line)
+            except json.JSONDecodeError:    # the last line of a killed session
+                continue
             if c["items_sha256"] == items_sha:
                 done[c["system"], c["language"], c["code"]] = c
     return done
@@ -200,12 +207,11 @@ def main():
                 break
             t0 = time.time()
             truth = item[language]
-            budget = len(llm.tokenizer(truth, add_special_tokens=False)["input_ids"]) + SLACK
-            answer, text, n_in = ask(llm, prompt, budget)
+            answer, text, n_in = ask(llm, prompt)
             call = {"model": args.model, "revision_loaded": llm.loaded_revision, "items_sha256": items_sha,
                     "system": system, "language": language, "code": item["code"], "prompt": prompt, "truth": truth,
                     "answer": answer, "response": text, "similarity": round(score(answer, truth), 4),
-                    "n_input_tokens": n_in, "max_tokens": budget, "seconds": round(time.time() - t0, 2)}
+                    "n_input_tokens": n_in, "max_characters": LIMIT, "cut": "\n" not in text and len(text) >= LIMIT, "seconds": round(time.time() - t0, 2)}
             calls.append(call)
             log.write(json.dumps(call, ensure_ascii=False) + "\n")
             log.flush()
