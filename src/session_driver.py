@@ -79,6 +79,8 @@ def load_session(path=SESSION_FILE):
 
     help_text = subprocess.run([sys.executable, os.path.join(ROOT, "src", "run_hf_gate.py"), "--help"],
                                capture_output=True, text=True, cwd=ROOT).stdout
+    for script in sorted({run["script"] for run in runs if run.get("script")}):
+        assert os.path.exists(os.path.join(ROOT, script)), f"{script} is not in the checkout"
     missing = [f for f in session["requires"]["flags"] if f not in help_text]
     assert not missing, (f"the checkout does not support {missing}; it is behind the "
                          "session definition")
@@ -156,14 +158,49 @@ def check_hardware(session):
         assert status == 0, ("4-bit loading is not working in this image; see the output "
                              "above. Continuing would either exhaust the card or measure "
                              "the model in an unrecorded precision.")
+    drop_closed_models(session)
+
+
+def drop_closed_models(session):
+    """Take out the runs of a gated model this account cannot download, and say so now.
+
+    A gated repository answers 401 or 403 until its licence is accepted on the
+    model page. Without this check the refusal would appear hours later, in the
+    log of one run."""
+    lock = json.load(open(os.path.join(ROOT, "models.lock"), encoding="utf-8"))["models"]
+    gated = [m for m in dict.fromkeys(run["model"] for run in session["runs"])
+             if lock.get(m, {}).get("gated")]
+    if not gated:
+        return
+    if not os.environ.get("HF_TOKEN"):
+        try:
+            from kaggle_secrets import UserSecretsClient
+            os.environ["HF_TOKEN"] = UserSecretsClient().get_secret("HF_TOKEN")
+        except Exception:  # noqa: BLE001 — not on Kaggle, or no secret attached
+            print("[access] no HF_TOKEN", flush=True)
+    from huggingface_hub import hf_hub_download
+    for model in gated:
+        try:
+            hf_hub_download(model, "config.json", revision=lock[model]["revision"],
+                            token=os.environ.get("HF_TOKEN"))
+            print(f"[access] {model}: open to this account", flush=True)
+        except Exception as e:  # noqa: BLE001 — whatever the reason, it cannot be run
+            session["runs"] = [run for run in session["runs"] if run["model"] != model]
+            print("!" * 78 + f"\n[access] {model} CANNOT BE DOWNLOADED ({type(e).__name__}). Its runs are "
+                  f"left out.\n[access] Accept the licence at https://huggingface.co/{model} with the "
+                  "account of HF_TOKEN\n[access] and start the session again, or let the other models "
+                  "run without it.\n" + "!" * 78, flush=True)
 
 
 # ------------------------------------------------------------------------ run
 
+def _result_files():
+    return {path for pattern in ("gateA_*.json", "mirror_*.json", "calls_*.jsonl")
+            for path in glob.glob(os.path.join(ROOT, "results", pattern))}
+
+
 def _produced(before):
-    now = set(glob.glob(os.path.join(ROOT, "results", "gateA_*.json"))) | \
-        set(glob.glob(os.path.join(ROOT, "results", "calls_*.jsonl")))
-    return sorted(now - before)
+    return sorted(_result_files() - before)
 
 
 def collect(session, before):
@@ -242,6 +279,10 @@ def finish_scoring(job, until_hours):
 
 
 def command(session, run):
+    if run.get("script"):       # a runner of its own; it takes the model and its own flags
+        return (f"{sys.executable} -u {run['script']} --model {run['model']}"
+                + (" --load-in-4bit" if session["load_in_4bit"] else "")
+                + (" " + run["extra"] if run.get("extra") else ""))
     return (f"{sys.executable} -u src/run_hf_gate.py --model {run['model']} "
             f"--group {session['dataset_group']} --variant {session['variant']} "
             f"--language {session['prompt_language']} "
@@ -258,7 +299,7 @@ def _tail(path, default="starting"):
         return default
 
 
-def _run_in_parallel(session, runs, gpus, before, poll_seconds=120):
+def _run_in_parallel(session, runs, gpus, before, poll_seconds=15, report_seconds=120):
     """One run per GPU, several at a time.
 
     Each model is placed entirely on one card, which is what makes its precision
@@ -267,7 +308,7 @@ def _run_in_parallel(session, runs, gpus, before, poll_seconds=120):
     file per run, because two interleaved streams are unreadable, and the tail of
     each is printed while they work.
     """
-    pending, active, done = list(enumerate(runs)), {}, []
+    pending, active, done, reported = list(enumerate(runs)), {}, [], time.time()
     while pending or active:
         for gpu in gpus:
             if gpu not in active and pending:
@@ -282,10 +323,13 @@ def _run_in_parallel(session, runs, gpus, before, poll_seconds=120):
                                "run": run, "gpu": gpu, "started": time.time()}
                 print(f"[gpu {gpu}] started {run['model']}  -> {os.path.basename(path)}", flush=True)
         time.sleep(poll_seconds)
+        report = time.time() - reported >= report_seconds
+        reported = time.time() if report else reported
         for gpu, job in list(active.items()):
             minutes = (time.time() - job["started"]) / 60
             if job["process"].poll() is None:
-                print(f"[gpu {gpu}] {minutes:5.0f} min  {_tail(job['log'])}", flush=True)
+                if report:
+                    print(f"[gpu {gpu}] {minutes:5.0f} min  {_tail(job['log'])}", flush=True)
                 continue
             job["handle"].close()
             job["status"] = job["process"].returncode
@@ -331,8 +375,7 @@ def run(session):
     """
     import torch
 
-    before = set(glob.glob(os.path.join(ROOT, "results", "gateA_*.json"))) | \
-        set(glob.glob(os.path.join(ROOT, "results", "calls_*.jsonl")))
+    before = _result_files()
     session["_before"] = before
     for stale in glob.glob(os.path.join(ROOT, "run*_gpu*.log")):  # a checkout reused
         os.remove(stale)
@@ -396,6 +439,13 @@ def summarize(session):
 
     for path in [p for p in produced if p.endswith(".json")]:
         outcome = json.load(open(path, encoding="utf-8"))
+        if os.path.basename(path).startswith("mirror_"):
+            print(f"\n{outcome['model']}  [mirror]  {outcome['queries_answered']}/{outcome['queries_planned']} "
+                  f"answered" + (f", stopped by: {outcome['stopped_by']}" if outcome["stopped_by"] else ""))
+            for system, cells in outcome["results"].items():
+                print(f"   {system:9s} " + "  ".join(
+                    f"{lang}: close {c['close']}/{c['n']}, exact {c['exact']}" for lang, c in cells.items()))
+            continue
         template = (outcome.get("chat_template") or {}).get("system_position")
         header = [r for r in outcome["results"] if r.get("test") == "header"]
         passed = [r["dataset_key"] for r in header if r.get("verdict") == "pass"]

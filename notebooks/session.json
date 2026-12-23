@@ -1,15 +1,166 @@
 {
  "_what": "The runs this GPU session performs. The notebook reads this file from the repository checkout, so the experiment is defined in version control rather than in a notebook copy.",
  "_rule": "To change what runs: edit this file, commit, push. The notebook needs no changes.",
- "session_id": "none-gpu-work-complete",
- "purpose": "No session. The study's GPU work is complete (LOG.md, 2026-12-21: session G2b was the last; AMENDMENT_10 §3 requires no further run). Running the notebook now loads no model and measures nothing.",
- "dataset_group": "canon",
- "datasets": [],
- "parallel": false,
+ "session_id": "2026-12-23-block-D-D2-base-models-and-mirror",
+ "purpose": "Session D2 (amendments/AMENDMENT_14_BASE_MODELS_AND_MIRROR.md). Part A: three multilingual base checkpoints and ruGPT-3.5-13B on the ICD-10 rows and the OKVED 2 names from codes. Part B: the mirror set, the same 500 codes with official names in Russian and English, on all fourteen models. About 9-10 h expected; whatever does not start is resumed by the same file.",
+ "dataset_group": "canon,ru_exposure",
+ "datasets": [
+  "iris",
+  "mkb10_v2",
+  "okved2"
+ ],
+ "attached_input": "The Kaggle dataset with the ru_exposure CSVs, as in sessions Y1-G3. Secrets GITHUB_TOKEN and HF_TOKEN. The licence of meta-llama/Llama-3.1-8B must be accepted by the account of HF_TOKEN. The notebook is unchanged: no re-import.",
+ "variant": "raw",
+ "prompt_language": "en",
+ "load_in_4bit": true,
+ "parallel": true,
+ "seed": 42,
+ "scale": 1.0,
+ "disk": "one float16 copy at a time (ruGPT 26 GB, GigaChat 41 GB), deleted as soon as its model is on the card; the other checkpoints (15-25 GB) are freed after their last run.",
  "requires": {
-  "flags": [],
-  "plans": [],
-  "note": "nothing to verify: no runs"
+  "flags": [
+   "--prompting",
+   "--protocol",
+   "--resume",
+   "--group",
+   "--only-cells",
+   "--trust-remote-code",
+   "--convert-fp16",
+   "--stop-after-hours",
+   "--finish-by-hours",
+   "--stop-if-malformed",
+   "--free-weights-after"
+  ],
+  "plans": [
+   "exposure_1",
+   "exposure_2"
+  ],
+  "note": "verified against the checkout before any weights are downloaded"
  },
- "runs": []
+ "runs": [
+  {
+   "model": "mistralai/Mistral-Nemo-Base-2407",
+   "extra": "--plan exposure_1 --only-cells iris.csv:row,mkb10_v2.csv:row --group canon,ru_exposure --protocol reference --prompting completion --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume",
+   "why": "Part A: iris anchor and the ICD-10 rows (far names)"
+  },
+  {
+   "model": "Qwen/Qwen2.5-7B",
+   "extra": "--plan exposure_1 --only-cells iris.csv:row,mkb10_v2.csv:row --group canon,ru_exposure --protocol reference --prompting completion --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume",
+   "why": "Part A: iris anchor and the ICD-10 rows (far names)"
+  },
+  {
+   "model": "Qwen/Qwen2.5-7B",
+   "extra": "--plan exposure_2 --only-cells iris.csv:row,okved2.csv:feature --group canon,ru_exposure --protocol reference --prompting completion --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume",
+   "why": "Part A: iris anchor and OKVED 2 names from codes"
+  },
+  {
+   "model": "mistralai/Mistral-Nemo-Base-2407",
+   "extra": "--plan exposure_2 --only-cells iris.csv:row,okved2.csv:feature --group canon,ru_exposure --protocol reference --prompting completion --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume",
+   "why": "Part A: iris anchor and OKVED 2 names from codes"
+  },
+  {
+   "model": "ai-forever/ruGPT-3.5-13B",
+   "extra": "--plan exposure_1 --only-cells iris.csv:row,mkb10_v2.csv:row --group canon,ru_exposure --protocol reference --prompting completion --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume --convert-fp16",
+   "why": "Part A: iris anchor and the ICD-10 rows (far names)"
+  },
+  {
+   "model": "meta-llama/Llama-3.1-8B",
+   "extra": "--plan exposure_1 --only-cells iris.csv:row,mkb10_v2.csv:row --group canon,ru_exposure --protocol reference --prompting completion --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume",
+   "why": "Part A: iris anchor and the ICD-10 rows (far names)"
+  },
+  {
+   "model": "meta-llama/Llama-3.1-8B",
+   "extra": "--plan exposure_2 --only-cells iris.csv:row,okved2.csv:feature --group canon,ru_exposure --protocol reference --prompting completion --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume",
+   "why": "Part A: iris anchor and OKVED 2 names from codes"
+  },
+  {
+   "model": "ai-forever/ruGPT-3.5-13B",
+   "extra": "--plan exposure_2 --only-cells iris.csv:row,okved2.csv:feature --group canon,ru_exposure --protocol reference --prompting completion --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume --convert-fp16",
+   "why": "Part A: iris anchor and OKVED 2 names from codes"
+  },
+  {
+   "model": "Qwen/Qwen2.5-7B",
+   "script": "src/run_mirror.py",
+   "extra": "--stop-after-hours 11.2 --start-before-hours 10.7 --resume --free-weights-after",
+   "why": "Part B: the mirror set"
+  },
+  {
+   "model": "mistralai/Mistral-Nemo-Base-2407",
+   "script": "src/run_mirror.py",
+   "extra": "--stop-after-hours 11.2 --start-before-hours 10.7 --resume --free-weights-after",
+   "why": "Part B: the mirror set"
+  },
+  {
+   "model": "yandex/YandexGPT-5-Lite-8B-pretrain",
+   "script": "src/run_mirror.py",
+   "extra": "--stop-after-hours 11.2 --start-before-hours 10.7 --resume --free-weights-after",
+   "why": "Part B: the mirror set"
+  },
+  {
+   "model": "meta-llama/Llama-3.1-8B",
+   "script": "src/run_mirror.py",
+   "extra": "--stop-after-hours 11.2 --start-before-hours 10.7 --resume --free-weights-after",
+   "why": "Part B: the mirror set"
+  },
+  {
+   "model": "ai-forever/ruGPT-3.5-13B",
+   "script": "src/run_mirror.py",
+   "extra": "--stop-after-hours 11.2 --start-before-hours 10.7 --resume --convert-fp16",
+   "why": "Part B: the mirror set"
+  },
+  {
+   "model": "ai-sage/GigaChat-20B-A3B-base",
+   "script": "src/run_mirror.py",
+   "extra": "--stop-after-hours 11.2 --start-before-hours 10.7 --resume --trust-remote-code --convert-fp16",
+   "why": "Part B: the mirror set"
+  },
+  {
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "script": "src/run_mirror.py",
+   "extra": "--stop-after-hours 11.2 --start-before-hours 10.7 --resume --free-weights-after",
+   "why": "Part B: the mirror set"
+  },
+  {
+   "model": "mistralai/Mistral-Nemo-Instruct-2407",
+   "script": "src/run_mirror.py",
+   "extra": "--stop-after-hours 11.2 --start-before-hours 10.7 --resume --free-weights-after",
+   "why": "Part B: the mirror set"
+  },
+  {
+   "model": "yandex/YandexGPT-5-Lite-8B-instruct",
+   "script": "src/run_mirror.py",
+   "extra": "--stop-after-hours 11.2 --start-before-hours 10.7 --resume --free-weights-after",
+   "why": "Part B: the mirror set"
+  },
+  {
+   "model": "meta-llama/Llama-3.1-8B-Instruct",
+   "script": "src/run_mirror.py",
+   "extra": "--stop-after-hours 11.2 --start-before-hours 10.7 --resume --free-weights-after",
+   "why": "Part B: the mirror set"
+  },
+  {
+   "model": "ai-sage/GigaChat-20B-A3B-instruct",
+   "script": "src/run_mirror.py",
+   "extra": "--stop-after-hours 11.2 --start-before-hours 10.7 --resume --trust-remote-code --convert-fp16",
+   "why": "Part B: the mirror set"
+  },
+  {
+   "model": "t-tech/T-lite-it-1.0",
+   "script": "src/run_mirror.py",
+   "extra": "--stop-after-hours 11.2 --start-before-hours 10.7 --resume --free-weights-after",
+   "why": "Part B: the mirror set"
+  },
+  {
+   "model": "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24",
+   "script": "src/run_mirror.py",
+   "extra": "--stop-after-hours 11.2 --start-before-hours 10.7 --resume --free-weights-after",
+   "why": "Part B: the mirror set"
+  },
+  {
+   "model": "RefalMachine/ruadapt_qwen2.5_7B_ext_u48_instruct",
+   "script": "src/run_mirror.py",
+   "extra": "--stop-after-hours 11.2 --start-before-hours 10.7 --resume --free-weights-after",
+   "why": "Part B: the mirror set"
+  }
+ ]
 }
