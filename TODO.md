@@ -4,14 +4,20 @@ Coarse-grained task list. Each block is meant to be picked up in its own session
 read the linked artefacts, do the block, tick the boxes, commit. Detailed decisions
 live in the documents referenced from each block, not here.
 
-Status: **week 8 of the plan** — block A closed. Block B has the full four-test
-battery on the Mistral-Nemo ↔ Vikhr-Nemo pair in the completion probe; the two
-Qwen pairs and the Llama control are still to run. Block C session C1 has run
-on that pair (2026-09-08): anchor fired, fresh control at zero, and the one
-Russian dataset that fires (govdomains) does so through rows that are
-near-duplicates of their own prompt — the near-duplicate half of §5's baseline
-has to be operationalised in an amendment before any H2 verdict is stated. H4a
-and H3 were re-scoped by `AMENDMENT_6` before any Russian dataset was measured.
+Status, 2026-12-23: H1, H1b, H2, and H2e are measured; H3 and H4 are withdrawn.
+The paper is at v0.11 (`paper.md`). One session is queued, D2
+(`AMENDMENT_14`); its result decides how section 5.3 reads.
+
+Next:
+
+- [ ] D2 on Kaggle; before a second session, take finished runs out of
+      `notebooks/session.json` (Part A reloads a model before it checks for them)
+- [ ] Score D2: `src/content_measures.py`, `src/mirror_names.py`, `src/mirror_analysis.py`
+- [ ] Rewrite section 5.3, abstract, and conclusion by the tables of Amendment 14
+- [ ] Choose the journal; cut or reshape the text for it; add DOIs
+- [ ] AI-use statement in the form the journal asks for
+- [ ] Review round on the final text
+- [ ] LICENSE, redacted public copy (`src/redact_logs.py`), novelty re-check
 
 ---
 
