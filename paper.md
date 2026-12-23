@@ -5,7 +5,7 @@ bibliography: paper/references.bib
 ---
 
 <!--
-DRAFT v0.12, 2026-12-23 (null rate and first-token baseline disclosed; claims narrowed).
+DRAFT v0.13, 2026-12-23 (claims, citations, and disclosures corrected after a fifth review round).
 - Every number is produced by `bash paper/build.sh` (paper/numbers.json,
   paper/tables/, paper/figures/) or quoted from a report in reports/ that
   names its source file in results/.
@@ -23,19 +23,18 @@ of eleven open models (7–20B): three multilingual models, their three
 Russian adaptations, base and instruct checkpoints of two families pretrained
 with a large Russian share (YandexGPT-5 Lite and GigaChat), and OLMo as a
 method check. A model sees eight consecutive rows of a table and writes the
-ninth; exact answers are compared with the rate attainable without memory. Of
-the Western benchmarks, only Iris is reproduced from random positions, by ten
-models, including all three adaptations. No model reproduces single-source
-Russian open data above that rate (five files, one largely untested). All ten
+ninth; exact answers are compared with a baseline that uses only the file and the prompt. Of five Western
+benchmarks, only Iris is reproduced from random positions, by ten models,
+including all three adaptations. No model reproduces single-source Russian open data above that baseline (five files, one largely untested). All ten
 models tested pass the standard test on the Russian ICD-10, but mostly by
-varying neighboring entries. A test without neighbors separates them. Asked to
-name OKVED 2 industry classes from their codes, without a description, the two
-Russian-pretrained families answer with an official name, word for word, in
+varying neighboring entries. A test without neighbors separates them. Given the code of an OKVED 2 industry class but no
+description, the two Russian-pretrained families answer with an official name, word for word, in
 67–98 of 158 cases (six other models: 1–17), but with the right one in only
-3–7 (others: none). They reproduce the wording of the classification but rarely its
-link to the codes. We first saw such a contrast in YandexGPT; GigaChat then met lenient criteria,
-fixed in advance, on two related measures. In practice, official wording is no evidence that a code is right,
-and audits of ordered tables need a near-duplicate rule.
+3–7 (others: none). Often the name is that of a nearby class. This contrast is
+exploratory: we first saw it in YandexGPT; GigaChat then met lenient criteria,
+fixed in advance, on two related measures. In practice, official wording does
+not show that a code is right, and audits of ordered tables must control for
+what neighboring rows reveal.
 
 ## 1 Introduction
 
@@ -83,8 +82,8 @@ Our contributions are as follows:
 
 1. **The first audit, to our knowledge, of Russian-language LLMs for tabular
    memorization:** ten models in three groups, plus OLMo as a method check. From
-   random positions, only Iris is reproduced, and all three adaptations retain
-   it (§5.1).
+   random positions, only Iris is reproduced, and all three adaptations still reproduce it
+   (§5.1).
 2. **A null result on single-source Russian open data, with its detection
    limits** (§5.2).
 3. **A separation that the standard test misses.** All models tested pass the
@@ -105,7 +104,7 @@ Our contributions are as follows:
 length [@carlini2023quantifying] and falls when training data are
 deduplicated [@lee2022dedup; @kandpal2022dedup]. Alignment hides
 memorization rather than removing it: a divergence attack makes ChatGPT emit
-training data at about 150 times its usual rate [@nasr2025scalable].
+training data at about 150 times its usual rate [@nasr2023scalable].
 Prashanth et al. distinguish *recitation* of highly duplicated text,
 *reconstruction* of predictable sequences, and *recollection* of rare ones
 [@prashanth2024recite]. Luo et al. find across 32 languages that apparent
@@ -114,10 +113,11 @@ and shrinks once they are controlled [@luo2026pii]. Both findings are central
 to §5.3.
 
 **Codes and their names.** Work on medical coding asks models for the names of
-ICD codes, or the codes of conditions, and finds them unreliable without
-retrieval [@lee2024icd; @shoham2024medconceptsqa; @kwan2024coders]. It scores
-whether the answer is right. We also ask where a wrong answer comes from, and
-find that it is often the official name of another code.
+ICD codes, or the codes of conditions, and finds them unreliable [@lee2024icd; @shoham2024medconceptsqa; @kwan2024coders];
+retrieval helps [@kwan2024coders]. Answers are scored against the right one,
+and wrong codes are reported to fall often in the right general category
+[@kwan2024coders]. We compare wrong names with the whole classification and
+find that they are often the official names of other codes.
 
 **Tabular memorization.** Bordt et al. introduced the header, row, feature,
 and first-token tests and released them as `tabmemcheck`; in open models
@@ -127,19 +127,20 @@ and found near-zero row completion on Adult and Titanic and mixed results on Iri
 (182 of 250 rows for a Qwen 32B model, 5 of 250 for a Llama 8B model); they
 argue that the tests are too coarse and compare multiple-choice answers over
 transformed copies instead [@silvestri2025latent]. Others combine probes into
-a contamination decision [@ronval2025detection], infer membership
-[@german2025tabmia], or add recognition probes [@grushina2026tablens]. Gorla
+a contamination decision [@ronval2025detection], infer membership [@german2025tabmia], add recognition probes
+[@grushina2026tablens], or probe tabular foundation models instead of LLMs
+[@capano2026iclmem]. Gorla
 and Puduppully trace the apparent generalization of a tabular language model
 to evaluation artifacts, train–test overlap among them [@gorla2026illusion].
 Contaminated data are not always exploited at test time
 [@magar2022exploitation], a point that matters in §4.
 
 **Detection without verbatim output.** Likelihood-based methods
-[@oren2024proving; @shi2024detecting; @zhang2025minkpp] and guided
-completion [@golchin2024timetravel] need no reproduced text, but membership
-inference on pretrained LLMs is close to chance in controlled settings
-[@duan2024mia] and detectors disagree with one another [@fu2025detection;
-surveyed by @cheng2025survey]. In our verbatim tests the evidence is the reproduced row itself (§3.3 gives the exceptions), and the results are comparable with those of Bordt et al.
+[@oren2024proving; @shi2024detecting; @zhang2025minkpp] need no reproduced
+text, and guided completion accepts near matches [@golchin2024timetravel]. But
+membership inference on pretrained LLMs is close to chance in controlled
+settings [@duan2024mia], and the assumptions behind detectors do not always
+hold [@fu2025detection; surveyed by @cheng2025survey]. In our verbatim tests the evidence is the reproduced row itself (§3.3 gives the exceptions), and the results are comparable with those of Bordt et al.
 
 **Languages other than English.** Contamination survives translation
 [@yao2024crosslingual; @abbas2026arabic] and is widespread in multilingual
@@ -177,7 +178,7 @@ $$d(a, b) = \frac{\mathrm{Lev}(a, b)}{\max(|a|, |b|)},$$
 
 where Lev is the Levenshtein distance.
 
-Bordt et al. assessed results qualitatively. Here each count is tested with
+Bordt et al. judged the counts by hand. Here each count is tested with
 a one-sided exact binomial test against a baseline that sees only what the
 model sees. Each baseline is computed from the file and treated as known. For
 row completion, over the set $Q$ of queries kept by the rules of §3.3,
@@ -198,8 +199,9 @@ question–answer examples from other datasets. In *completion mode* the model
 receives the rows and nothing else. We started in chat mode. Amendment 4 then adopted the parameters of Bordt et al.'s code for open models (eight prefix
 rows, and 350 characters for the header test) and added a 2 × 2 comparison of
 the two modes on Mistral-Nemo and Vikhr-Nemo. The comparison showed that chat mode lowers
-extraction by a different amount in each model (§6), and we made completion
-mode primary before the confirmatory runs (Appendix C.1).
+extraction by a different amount in each model (§6), and we made completion mode primary before the other models ran. For the
+Mistral-Nemo pair, the comparison itself supplied the Iris counts that enter
+H1b, so for this pair the choice was made with the result in view (Appendix C.1).
 
 All models run with greedy decoding in 4-bit NF4 quantization
 [@dettmers2023qlora] on one NVIDIA T4, at revisions pinned by commit hash.
@@ -209,9 +211,11 @@ exact McNemar test.
 
 ### 3.3 When a correct row is not evidence of memory
 
-Row completion assumes that the next row cannot be predicted from the rows
-before it [@bordt2023testing]. Russian registry exports break this
-assumption. In a register of government domains sorted by organization,
+Row completion is evidence of memory only if the next row cannot be predicted
+from the rows before it. Bordt et al. note that Iris has many near-duplicate
+rows, so that a model may complete some "by chance or prediction", and for this
+reason judge their counts by hand [@bordt2024elephants]. The rules below make
+such a judgment explicit. Russian registry exports need one even more. In a register of government domains sorted by organization,
 `deti.r36.nalog.ru` is followed by `deti.r37.nalog.ru`; in that file 54% of
 all eight-row windows are followed by a row within normalized edit (Levenshtein) distance 0.1 of one of the eight. On the canon the share is 0–1.7%, except for Iris,
 at 27%. After scoring the first run on the Russian files, and before running
@@ -338,10 +342,10 @@ The task format shows the drop on its own: it costs 4.7 points on memorized
 data and nothing on novel data. For the perturbed format the difference has the
 same sign but is not established (p = 0.09). Together the two give 3.9 points,
 and 2.5 [0.9, 4.2] without Titanic, the dataset with the largest drop. This
-supports the authors' reading that the drop reflects memorization. The
-statistical format lowers accuracy on the novel datasets as well, by 8.7
-points (95% CI −1.8 to 19.1, p = 0.08), and its difference has an interval too
-wide to interpret. A comparison of seen with unseen data should therefore rest
+supports the authors' reading that the drop reflects memorization. On the novel datasets the
+statistical format costs an estimated 8.7 points, more than any other, although
+this too is not established (95% CI −1.8 to 19.1, p = 0.08); its difference has
+an interval too wide to interpret. A comparison of seen with unseen data should therefore rest
 on formats that keep the task, as in the authors' §4.2, and be reported per
 format. We grouped the formats after seeing the numbers.
 
@@ -437,7 +441,7 @@ alone could explain the null result: a text seen once is rarely regenerated
 does [@soldaini2024dolma], may never show such tables to a model. The null result bounds what these models reproduce, not what
 they saw.
 
-### 5.3 Two official Russian classifications: the wording without the codes
+### 5.3 Two official Russian classifications: official wording, seldom the exact code
 
 **The standard test is positive for every model tested.** Row completion is
 positive on the Russian ICD-10 for all ten models and on OKVED 2 for the eight
@@ -498,15 +502,24 @@ answers. OLMo was not run on Russian files.*
 Russian-pretrained models answer with an official OKVED 2 name in 98, 86, 86,
 and 67 cases, in the order of Table 4, and the six others in 1–17. They are not a few stock phrases: each of the four produces 58–73 distinct names, and
 17–53 of its answers are 60 characters or longer, against 0–9 for the others.
-Of the 337 names, 205 (61%) also belong to the right division, from 39 of 86
-for YandexGPT instruct to 52 of 67 for GigaChat instruct. Counting every
-answer, the right division is reached in 61–88 cases against 5–25, where fewer than four would be expected if the answers were dealt to other records at random. Both contrasts hold between each of the four and each of the six (exact McNemar p ≤ 2 × 10^−6^), and official
+Nor do they look composed. A model that builds a plausible name
+would often miss the official one by an ending or a preposition; yet only 3–8
+answers of each of the four come that close to an official name (similarity of
+at least 0.9) without being one, whereas for the six others such near misses
+are about as frequent as exact names (17 and 17 for Mistral-Nemo; Table A8). Counting
+every answer, the right division is reached in 61–88 cases against 5–25. If the
+answers were dealt at random to other records of the same section, whose letter
+the prompt shows, 24–28 and 5–17 would be expected. Both contrasts hold between each of the four and each of the six (exact McNemar p ≤ 2 × 10^−6^), and official
 wording also separates the instruct models alone (86 and 67 against at most
 17).
 
-**The link to the code mostly is not.** Of these 337 official names, only 18
-(5%) belong to the class asked for: 4, 3, 7, and 4 for the four models. The six
-others name none. Asked for G47.29.34, *retail sale of salt in specialized
+**The neighborhood is often right, the exact class seldom.** Of these 337
+official names, 205 (61%) belong to the right division and 143 (42%) to the
+right three-digit group, where about 29 would be expected by the same random
+dealing. GigaChat is closer (93 of 153 in the right group) than YandexGPT (50
+of 184). But only 18 (5%) belong to the class asked for: 4, 3, 7, and 4 for the
+four models. The task is a fine one: 139 of the 158 codes have five or six
+digits, the finest levels of the classification. The six others name no class correctly. Asked for G47.29.34, *retail sale of salt in specialized
 stores*, YandexGPT writes *retail sale of jewelry in specialized stores* and
 GigaChat base *retail sale of beverages in specialized stores*. Both are
 genuine names of other classes. The difference in right names between the
@@ -540,8 +553,10 @@ new word the groups do not differ significantly.
 **The role of the class description.** Most right names of every model fall on
 the 92 records with a description: 22–29 for the Russian-pretrained models and
 3–12 for the others. The totals of 26–32 of 250, each above the best other
-model, Mistral-Nemo with 12 (McNemar p ≤ 0.003), thus reflect command of
-official Russian at least as much as recall.
+model, Mistral-Nemo with 12 (McNemar p ≤ 0.003), thus reflect command of official Russian at least as much as recall. The two
+sets of records also differ in depth: 17 of the 92 codes with a description have five
+or six digits, against 139 of the 158 without, so part of the gap may come from
+the level of the code.
 
 **The criteria for GigaChat.** After YandexGPT's results and before GigaChat's
 first valid run (an earlier one produced noise and was voided), Amendment 10
@@ -552,7 +567,7 @@ meet both criteria. The criteria were lenient: they are the smallest counts
 significant in a one-sided test, and three far names are given away by the
 prompt. GigaChat's far names are also weaker evidence than YandexGPT's: the
 instruct model's 6 do not differ significantly from those of any model with one
-to three, and both models stay below their YandexGPT counterparts (post hoc
+to three and depend on where the far bin begins (Appendix A.4), and both models stay below their YandexGPT counterparts (post hoc
 McNemar p = 0.035 and 0.004). Official wording, a measure not fixed in advance,
 separates both GigaChat models from every other model.
 
@@ -589,14 +604,14 @@ repair the test for whole rows; classifications need a check at the level of
 the content field, or a test that shows no neighbors.
 
 **A format that changes the task is not a memorization control.** Hiding
-feature names and scales makes a task harder whether or not the data were seen
-(§4).
+feature names and scales can make a task harder even on data never seen (§4).
 
-**Official wording is not evidence of a correct code.** Models are asked to assign or explain codes of diseases [@kwan2024coders], and
+**Official wording is not evidence of a correct code.** Models are asked to assign or explain codes of diseases
+[@kwan2024coders; @lee2024icd], and
 industries and occupations are coded in the same way. Without a
 description, the four Russian-pretrained models answered with a genuine
 official name in 337 of 632 cases, and 319 of these names belonged to another
-class. A check that the name exists in the classification would have passed all
+class, often a neighboring one. A check that the name exists in the classification would have passed all
 of them. Codes should be looked up, not recalled.
 
 For an audit of a table that may be ordered, we recommend five steps:
@@ -617,34 +632,39 @@ Hypotheses H1, H1b, and H2 are confirmatory and were preregistered on July 17,
 no third party recorded them (Appendix C.2). H2e was added after H2's first results and
 before any run on its files. It is confirmed by its rule, but its strong form,
 positive for a Russian-centric model and negative for every multilingual one,
-is not established, and the predicted rise of the rate with exposure is not
-supported. Rules R1–R5 were written after one scored run, and for one pair they
-decide the outcome of H1b: without R1, Vikhr-Nemo loses Iris rows
-significantly (§5.1). The other analyses of
+is not established: on names from codes Mistral-Nemo and Qwen2.5 are negative,
+but the library could read only 27% of Llama-3.1's answers. Also,
+the predicted rise of the rate with exposure is not supported. Rules R1–R5 were written after one scored run, and for one pair they
+decide the outcome of H1b: without R1, Vikhr-Nemo loses Iris rows significantly (§5.1). For this pair we
+knew both readings when we wrote the rule, so its H1b result is not
+confirmatory in the strict sense. The other analyses of
 §5.3 are exploratory; for GigaChat, two thresholds were fixed in advance.
 
 Two hypotheses were not tested. H3 needs three seen datasets per model; only
 Qwen2.5 has them, and with the data as measured the preregistered power
-analysis gives at most 8% power (Amendment 11). H4 cannot be posed in
-completion mode, which has no instructions (Amendment 13). Appendix C lists all
+analysis gives at most 8% power (Amendment 11). H4 has no form in completion mode, which carries no
+instructions; in chat mode only Iris gave non-zero counts, too few cells for the
+preregistered tests (Amendment 13). Appendix C lists all
 amendments and the planned analyses that were not run.
 
 ## 8 Conclusion
 
 The answer to the question in our title depends on the data. Iris is not
 forgotten: Russian-centric models reproduce it as the multilingual models do,
-and all three adaptations retain it, one of them possibly in part. For Russian
+and all three adaptations still reproduce it, one of them possibly less often. For Russian
 open data published by a single source, we observe no reproduction above the
 rate expected without memory. The official classifications lie between these
 cases. All models tested continue ICD-10 mostly by varying what they have just read.
 Only the two families pretrained with a large Russian share write official
 OKVED 2 names in quantity when the prompt neither shows nor describes them, and even
-they give the right one for only 3–7 codes in 158. What these models
-reproduce is the language of the classification more than its content.
+they give the right one for only 3–7 codes in 158, although the name is often
+that of a nearby class. What these models reproduce is the language of the
+classification and its rough outline, not its exact entries.
 
-We observed the contrast in YandexGPT, and GigaChat met criteria fixed in
-advance; whether its cause is the volume of Russian text cannot be decided from
-two families. The standard test alone would have led to a different conclusion,
+This contrast is exploratory. We first saw it in YandexGPT; GigaChat then met
+criteria fixed in advance for two related measures, but official wording itself
+was introduced after all runs. Whether the cause is the volume of Russian text
+cannot be decided from two families. The standard test alone would have led to a different conclusion,
 that every model has memorized the Russian ICD-10. A positive result on ordered
 data is informative only once one has controlled for what the prompt already
 reveals.
@@ -653,7 +673,7 @@ reveals.
 
 **Two families, and what they stand for.** Training from scratch is not
 enough to produce the official names: Mistral-Nemo, Qwen2.5, and Llama-3.1
-were trained from scratch as well. What sets YandexGPT and GigaChat apart is the large share of Russian text in pretraining. How often a fact occurs in the corpus is the main predictor of its recall [@kandpal2023longtail; @liu2025tracing], but we cannot separate the volume of Russian text from crawl
+were trained from scratch as well. What sets YandexGPT and GigaChat apart is the large share of Russian text in pretraining. How often a fact occurs in the corpus is a strong predictor of its recall [@kandpal2023longtail; @liu2025tracing], but we cannot separate the volume of Russian text from crawl
 sources that may reprint classifications more often, from a tokenizer suited to
 Russian [@rust2021tokenizer; @kharitonov2021bpe], or from other choices of
 the two developers. ruadapt-Qwen, which has a Russian vocabulary and writes
@@ -668,8 +688,9 @@ English. None of these runs is reported here.
 
 **Composition.** Our post-cutoff control is a table of vacancies. How often a
 fluent Russian model composes an official name that it has never seen is
-therefore unknown. Verbatim matches of 60 characters or more are unlikely to
-arise in this way, but short ones may.
+therefore unknown. The scarcity of near misses (§5.3) and the verbatim matches of
+60 characters or more speak against composition, but do not measure it; short
+matches may still arise in this way.
 
 **Base and instruct checkpoints.** The multilingual models and the adaptations
 were run as instruct checkpoints only, while the Russian-pretrained group
@@ -774,13 +795,17 @@ significant for Qwen2.5 (p = 0.003), T-lite (p = 2 × 10^−7^), ruadapt-Qwen
 Llama-3.1, or OLMo (p = 0.99 each). No hypothesis is decided by this test, and
 the paired comparison of Table A2 uses no baseline.
 
-H1b also has a graded secondary outcome (Amendment 3), the mean normalized
-edit distance between the answer and the true row. On the 103 Iris queries
+H1b also has a graded secondary outcome (Amendment 3), the mean normalized edit
+distance between the answer and the true row, a measure that Ward et al. use to
+detect memorized strings [@ward2025tables]. On the 103 Iris queries
 it is 0.111 for Mistral-Nemo and 0.174 for Vikhr-Nemo, and 0.085 for
 Qwen2.5, 0.060 for T-lite, and 0.082 for ruadapt-Qwen. For the first two
 pairs it moves in the direction of the exact matches; ruadapt-Qwen is as
 close to the true rows as its parent although it reproduces fewer of them
-exactly. With four or five files per pair, a Wilcoxon test on this outcome
+exactly. The means hide the
+distribution: after number normalization, 46, 33, 63, 72, and 58 answers of the
+five models, in the same order, are exact, 11, 8, 7, 8, and 10 lie within 0.1 of the true row,
+43, 56, 33, 23, and 34 within 0.5, and 3, 6, 0, 0, and 1 farther away. With four or five files per pair, a Wilcoxon test on this outcome
 cannot reach p < 0.05 (observed p = 0.125, 0.44, and 0.44). Between the two
 Qwen adaptations, T-lite reproduces 26 Iris rows that ruadapt-Qwen does not,
 and ruadapt-Qwen 9 that T-lite does not (p = 0.006, exploratory).
@@ -849,7 +874,7 @@ for GigaChat instruct it is 0.031, 0.063, 0.125, and 0.25 in the same order.
 None of these tests is corrected.
 
 *New words.* Content words are the words of three letters or more, without
-function words and without *other*, *unspecified*, *kind*, and *form*. Two words
+function words and without *other*, *specified*, *unspecified*, *kind*, and *form*. Two words
 count as the same if they share their first letters, all but the last and at
 most five, so that a new case ending does not make a word new. The 38 queries
 whose next entry is a place-of-occurrence phrase of the external causes are left
@@ -859,8 +884,8 @@ In 12 of the remaining 83 queries every content word already appears in the
 prompt; there YandexGPT base and instruct write 8 and 7 names, GigaChat base and
 instruct 5 and 3, and the six others 0–3. The limit of 0.5 was fixed before these models ran, but the result for GigaChat
 instruct depends on it: with a limit of 0.40, 0.45, 0.55, or 0.60 its exchange
-test gives p = 0.09, 0.22, 0.06, and 0.12, while GigaChat base stays below 0.05
-and YandexGPT below 10^−6^. Without any limit, 131 queries have a name with a new word, and the other models write 3–7 of them,
+test gives p = 0.09, 0.22, 0.06, and 0.12, while GigaChat base stays below 0.05 and
+YandexGPT below 10^−4^. Without any limit, 131 queries have a name with a new word, and the other models write 3–7 of them,
 YandexGPT 30 and 21, and GigaChat 18 and 12. The zeros of the six others
 therefore hold only for names that are both new and far.
 
@@ -887,13 +912,17 @@ prompt, the number of different names among them, and those of at least 60
 characters. Nearest is right: of all official names, the one most similar to
 the answer is that of the class asked for. Right division: the most similar
 name (similarity of at least 0.6, one minus the normalized edit distance)
-belongs to the two-digit division of the code; in parentheses, the count
-expected if the answers were dealt to other records.*
+belongs to the two-digit division of the code. Official wording, right group:
+the answers in official wording that name a class of the same three-digit
+group. In parentheses, the counts expected if the answers were dealt at random to other records of
+the same section. Near miss: answers that are not an official name but have a
+similarity of at least 0.9 to one.*
 
 Similarity to the right name alone would mislead, because many official names
 share a template. Of the 87 answers of the Russian-pretrained models that are
 similar to the right name (0.6 or more), 53 are word for word the name of
-another class.
+another class. An earlier draft of this paper counted such answers as close
+names; we dropped the measure for this reason.
 
 <!-- include: paper/tables/appendix_a4_tests.md -->
 
@@ -979,9 +1008,9 @@ report on the comparison records this reading.
 | H1 | preregistered | at least one Russian-centric model positive on at least 2 of 6 canon files | confirmed; in substance Iris and the Diabetes header |
 | H1b | preregistered; graded outcome from Amendment 3 | paired comparison per file; Wilcoxon across files | no paired change survives Holm; the Wilcoxon test is uninformative |
 | H2 | preregistered | refuted if all cells are negative, the positive control passes, and the control file stays negative | not confirmed: 36 negative, 2 inconclusive |
-| H2e | Amendment 9 | at least one Russian-centric model positive on a classification or reference table | confirmed; the strong form (no multilingual model positive) is not established |
+| H2e | Amendment 9 | at least one Russian-centric model positive on a classification or reference table | confirmed; the strong form (every multilingual model negative) is not established, because one cell is inconclusive |
 | H2e, exposure | Amendment 9, prediction | the rate rises with exposure | not supported |
-| official wording, right division, new words | introduced after all runs | — | exploratory |
+| official wording, right division and group, new words | introduced after all runs | — | exploratory |
 | GigaChat | Amendment 10, exploratory with fixed criteria | at least 14 of 250 names from codes and at least 4 of 121 far names, each significant, by at least one model each | met by both models |
 | H3 | preregistered | difference in differences of at least 3 points, permutation p < 0.05 | withdrawn: at most 8% power in the case as measured (Amendment 11) |
 | H4 | preregistered | McNemar over verdicts, or Wilcoxon with a median drop of at least 25% | withdrawn (Amendment 13) |
@@ -1004,9 +1033,8 @@ report on the comparison records this reading.
   majority-class lift planned for H3.
 - The rank correlation between exposure and hit rate announced in Amendment
   9: with nearly all rates at zero we report the comparison in words only.
-- The second post-cutoff control, a twin built like the registry files. It
-  could only have invalidated positive H2 cells, and there are none
-  (Amendment 11).
+- The second post-cutoff control, a twin built like the registry files. It was meant to validate positive H2 cells, and there are none (Amendment
+  11). R5 would also have required one for ICD-10; none exists (§3.3).
 
 **Reduced.** One serialization of each file and one seed instead of four and
 three. Verbatim memorization is defined on the published file, and greedy
@@ -1019,7 +1047,11 @@ fixed before the first OKVED 2 feature run, but only in a report. The check that
 an answer has the shape of a row was changed from counting delimiters to
 parsing CSV after quoted fields broke the count; this moved one cell from
 inconclusive to negative (retail chains, YandexGPT instruct). The split of OKVED 2 by description, its three scores, and the count of far names
-with a new word were made on December 22–23, 2026, after all runs reported here.
+with a new word were made on December 22–23, 2026, after all runs reported here;
+the right three-digit group and the near misses were added on December 23 in
+response to a review of the draft. Amendment 8 planned to report the contrasts
+between base and instruct checkpoints without a test; the tests in Table 3 were
+added later.
 
 **A rule applied late.** R5 refers to files in which more than 10% of rows have
 a near duplicate. We had judged ICD-10 by a sample of 3,000 windows (9.4%) and
@@ -1048,6 +1080,9 @@ to any model on July 31, and the copy of the file kept there is identical to
 the released one (SHA-256 `9150c644…a325`). Commits that name the dataset
 freeze and the later changes of protocol run from August 1 to September 18, and
 the last of them, Amendment 9, precedes the first run on its files by two days.
+Up to September 9 the commits to these files appear there twice with identical
+times, so this earlier history, too, seems to have been rewritten once; what the
+rewriting changed is not recorded.
 Git takes these times from the committing computer, so they are our own
 evidence and not a third party's. Amendment 10 was committed on December 18 at
 14:51 UTC, and the first valid GigaChat run started at 15:38 UTC. On December
