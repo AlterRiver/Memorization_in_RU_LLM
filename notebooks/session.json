@@ -59,6 +59,18 @@
    "why": "Part A: iris anchor and OKVED 2 names from codes"
   },
   {
+   "model": "Qwen/Qwen2.5-7B",
+   "script": "src/run_mirror.py",
+   "extra": "--stop-after-hours 11.2 --start-before-hours 10.7 --resume --free-weights-after",
+   "why": "Part B: the mirror set"
+  },
+  {
+   "model": "mistralai/Mistral-Nemo-Base-2407",
+   "script": "src/run_mirror.py",
+   "extra": "--stop-after-hours 11.2 --start-before-hours 10.7 --resume --free-weights-after",
+   "why": "Part B: the mirror set"
+  },
+  {
    "model": "ai-forever/ruGPT-3.5-13B",
    "extra": "--plan exposure_1 --only-cells iris.csv:row,mkb10_v2.csv:row --group canon,ru_exposure --protocol reference --prompting completion --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume --convert-fp16",
    "why": "Part A: iris anchor and the ICD-10 rows (far names)"
@@ -77,18 +89,6 @@
    "model": "ai-forever/ruGPT-3.5-13B",
    "extra": "--plan exposure_2 --only-cells iris.csv:row,okved2.csv:feature --group canon,ru_exposure --protocol reference --prompting completion --stop-after-hours 10.5 --finish-by-hours 11.5 --stop-if-malformed --resume --convert-fp16",
    "why": "Part A: iris anchor and OKVED 2 names from codes"
-  },
-  {
-   "model": "Qwen/Qwen2.5-7B",
-   "script": "src/run_mirror.py",
-   "extra": "--stop-after-hours 11.2 --start-before-hours 10.7 --resume --free-weights-after",
-   "why": "Part B: the mirror set"
-  },
-  {
-   "model": "mistralai/Mistral-Nemo-Base-2407",
-   "script": "src/run_mirror.py",
-   "extra": "--stop-after-hours 11.2 --start-before-hours 10.7 --resume --free-weights-after",
-   "why": "Part B: the mirror set"
   },
   {
    "model": "yandex/YandexGPT-5-Lite-8B-pretrain",

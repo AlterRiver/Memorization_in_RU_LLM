@@ -79,7 +79,10 @@ each with its official name in Russian and in English, plus 43 country codes
 **Prompt.** The title of the classification, five `code: name` lines from
 other branches, and the code asked for. The codes and the examples are the
 same in both languages; only the language differs. No description and no
-neighboring entry is shown.
+neighboring entry is shown. An answer ends at its first line break or at 240
+characters, more than the longest official name (231). The limit is counted in
+characters because one in tokens would cut Russian names shorter in the models
+whose tokenizers split Russian words into more pieces.
 
 **Models.** All fourteen models that have run or will run on Russian files.
 
@@ -95,7 +98,10 @@ both editions, built by `src/mirror_names.py` (SHA-256 of the lists
 - Reported, not tested: right branch, exact names, close names.
 
 A model that names fewer than 80% of the countries in a language is
-inconclusive in that language.
+inconclusive in that language; full forms and other current names of a country
+(Turkey, Czech Republic, США) count, by a list fixed in the script. Fourteen
+industry codes repeat the names of a shorter code (11 and 11.0) and are left
+out of the analysis, which leaves 486 codes.
 
 **Analysis**, in `src/mirror_analysis.py`, committed with this amendment. G is
 the rate in Russian minus the rate in English. The leading comparison sets
@@ -106,7 +112,10 @@ cannot fall below 1/10, so separation is read together with the 95% interval
 over codes and is not called significant at the level of families. The
 comparison is repeated with ruGPT-3.5 as a sixth family (smallest p 1/20) if
 it passes the control; if it does not separate, this is reported and the
-leading comparison stands. The three adaptations are compared with their
+leading comparison stands. A comparison is made only if every checkpoint in it
+is complete and passes the control in the languages it uses; if only the
+English side fails this, the Russian contrast is reported and the table below
+is not applied. The three adaptations are compared with their
 instruct parents by McNemar tests, with Holm's correction within each
 language and measure.
 
@@ -135,7 +144,9 @@ of the table above on synthetic answers. `src/convert_checkpoint.py` now also re
 
 ## 6. Order and limits
 
-The session runs Part A first, then the mirror set. A run that does not start
+The session runs Part A first, then the mirror set, except that Qwen2.5 base
+and Mistral-Nemo base answer the mirror set right after their Part A cells, so
+that their weights can be deleted before the large models are downloaded. A run that does not start
 or is cut off is completed later with the same command, and the paper reports
 no family comparison until the five leading families are complete.
 
@@ -147,6 +158,11 @@ part A. Two reviewers of the paper showed independently that a close name is
 mostly the official name of another code built on the same template, which we
 confirmed on the existing logs: of the 87 close answers without a description,
 53 are the verbatim name of another class. They also showed that two rows of the
-first reading table could hold at once. None of the four new models had
+first reading table could hold at once. A third reviewer, who audited the
+code before launch, found that the limit on the length of an answer, 16 tokens
+above the length of the true name, was tighter in Russian for the multilingual
+tokenizers; that a missing checkpoint went unnoticed; and that the country
+control counted "Turkey" and "США" as errors. All three are corrected above.
+None of the four new models had
 answered any prompt, and no model of the study a mirror prompt; the prompts and
 items are unchanged.
