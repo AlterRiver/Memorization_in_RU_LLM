@@ -1,6 +1,7 @@
 body { font-family: "Charter", "Georgia", "Times New Roman", serif; font-size: 10.5pt; line-height: 1.45; max-width: 46em; margin: 0 auto; color: #191919; }
 h1.title { font-size: 17pt; line-height: 1.25; margin-bottom: 0.2em; }
 p.author { color: #555; font-style: italic; }
+h2, h3 { break-after: avoid; }
 h2 { font-size: 13pt; margin-top: 1.6em; border-bottom: 1px solid #ddd; padding-bottom: 0.15em; }
 h3 { font-size: 11pt; margin-top: 1.2em; }
 table { border-collapse: collapse; margin: 0.8em auto; font-size: 9pt; }
@@ -16,3 +17,6 @@ blockquote { color: #333; border-left: 3px solid #ccc; margin-left: 0; padding-l
 @page { size: A4; margin: 20mm 18mm; }
 h2[id^="appendix"] ~ table { font-size: 7.5pt; }
 h2[id^="appendix"] ~ table th, h2[id^="appendix"] ~ table td { padding: 2px 4px; }
+tr { break-inside: avoid; }
+h2:not([id^="appendix"]) ~ table { break-inside: avoid; }
+h2[id^="appendix"] ~ table { break-inside: auto; }
