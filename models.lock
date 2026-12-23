@@ -131,6 +131,48 @@
       "gated": false,
       "pinned_utc": "2026-09-09",
       "used_for": "method check on the canon only (2,048-token context); corpus lookup (AMENDMENT_8 E2)"
+    },
+    "mistralai/Mistral-Nemo-Base-2407": {
+      "revision": "a4477a2f977929a969745b69bbd62e03043551a5",
+      "role": "multilingual, base checkpoint of Mistral-Nemo-Instruct-2407",
+      "pairs_with": [
+        "mistralai/Mistral-Nemo-Instruct-2407"
+      ],
+      "license": "apache-2.0",
+      "gated": false,
+      "pinned_utc": "2026-12-23",
+      "used_for": "AMENDMENT_14"
+    },
+    "Qwen/Qwen2.5-7B": {
+      "revision": "d149729398750b98c0af14eb82c78cfe92750796",
+      "role": "multilingual, base checkpoint of Qwen2.5-7B-Instruct; T-lite and ruadapt were initialized from it",
+      "pairs_with": [
+        "Qwen/Qwen2.5-7B-Instruct"
+      ],
+      "license": "apache-2.0",
+      "gated": false,
+      "pinned_utc": "2026-12-23",
+      "used_for": "AMENDMENT_14"
+    },
+    "meta-llama/Llama-3.1-8B": {
+      "revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+      "role": "multilingual, base checkpoint of Llama-3.1-8B-Instruct",
+      "pairs_with": [
+        "meta-llama/Llama-3.1-8B-Instruct"
+      ],
+      "license": "llama3.1",
+      "gated": "manual",
+      "pinned_utc": "2026-12-23",
+      "used_for": "AMENDMENT_14"
+    },
+    "ai-forever/ruGPT-3.5-13B": {
+      "revision": "64b115374b8f086ef13ccb8ba4f49d8076a53324",
+      "role": "Russian-pretrained, a third family; same developer as GigaChat (Sber), GPT-2 architecture, 2,048-token context, published as float32 .bin",
+      "pairs_with": [],
+      "license": "mit",
+      "gated": false,
+      "pinned_utc": "2026-12-23",
+      "used_for": "AMENDMENT_14"
     }
   },
   "_amendments": "Five models added 2026-09-09 by AMENDMENT_8; the six of 2026-08-10 are unchanged. GigaChat loading recorded 2026-12-13 (custom_code, weights_dtype, loading), rotary restore added 2026-12-18; revisions unchanged."

@@ -97,6 +97,10 @@ FAMILY = {
     "meta-llama/Llama-3.1-8B-Instruct": "nemo-12b",
     "ai-sage/GigaChat-20B-A3B-base": "gigachat-moe",
     "ai-sage/GigaChat-20B-A3B-instruct": "gigachat-moe",
+    # base checkpoints of AMENDMENT_14: the architecture of their instruct pairs
+    "mistralai/Mistral-Nemo-Base-2407": "nemo-12b",
+    "Qwen/Qwen2.5-7B": "qwen-7b",
+    "meta-llama/Llama-3.1-8B": "nemo-12b",
 }
 # a model never measured is priced as the slowest family measured, and the
 # output says so; its first session corrects the figure
