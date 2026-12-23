@@ -5,7 +5,7 @@ bibliography: paper/references.bib
 ---
 
 <!--
-DRAFT v0.13, 2026-12-23 (claims, citations, and disclosures corrected after a fifth review round).
+DRAFT v0.14, 2026-12-23 (claims, citations, and disclosures corrected after a fifth review round).
 - Every number is produced by `bash paper/build.sh` (paper/numbers.json,
   paper/tables/, paper/figures/) or quoted from a report in reports/ that
   names its source file in results/.
@@ -163,7 +163,9 @@ memorized.
 
 We use the four tests of Bordt et al. as implemented in `tabmemcheck` 0.1.6
 [@tabmemcheck]. In the *header test* the model continues the first rows of a
-file and passes if it reproduces at least one complete following row. In *row completion* (the *row test*) it sees eight consecutive rows from a random position and
+file, cut at four places; it passes if its best answer, the one that follows the
+file longest, contains at least one complete later row (Appendix C.2 compares
+other readings of this rule). In *row completion* (the *row test*) it sees eight consecutive rows from a random position and
 writes the ninth; we count exact matches. In *feature completion* (the *feature test*) it sees a
 record without one designated high-entropy field and supplies that field.
 The *first-token test* scores only the first token of the next row. One
@@ -416,7 +418,7 @@ of a site that the prompt lists, reproduced by three. Under R2 the smallest raw
 p is 0.73, but the null rate of 2.3% on this file is generous: it comes from
 180 windows in which copying or incrementing the last row succeeds, and R1
 drops all of them. Computed on the kept windows, the rate is 0.09%, and two
-matches give p = 0.005, or 0.18 after the Holm correction. The verdict is the
+matches give p = 0.005, or 0.17 after the Holm correction. The verdict is the
 same. Values that only the file could supply, such as identifiers,
 coordinates, and cadastral numbers, are nearly absent as well: none of 999
 in the city reference, none of 493 in the land plots, and one or two of 394
@@ -425,7 +427,7 @@ post-cutoff control stays at 0 of 207 for all nine models tested.
 
 **Detection limits.** On three files a true rate of 1.2–1.7% would have
 been detected with probability 0.8, or 1.7–2.7% at the strictest step of the
-Holm correction; on the federal-domain register, 7.0% and 10.1% (2.7% and 3.9% with the lower null rate). The fifth file, the retail chains, remains largely untested: its rows average 1,300 characters, Mistral-Nemo and Vikhr-Nemo ran out of GPU memory on them, and only the YandexGPT pair completed the test (negative
+Holm correction; on the federal-domain register, 7.0% and 10.1% (2.7% and 3.8% with the lower null rate). The fifth file, the retail chains, remains largely untested: its rows average 1,300 characters, Mistral-Nemo and Vikhr-Nemo ran out of GPU memory on them, and only the YandexGPT pair completed the test (negative
 for the instruct model, inconclusive for the base). GigaChat enters H2
 through its base model alone, as Amendment 10 set out.
 
@@ -466,8 +468,9 @@ identifiers even when the names nearly coincide.
 need answers that the neighboring entries do not suggest. *Names from codes* is
 feature completion on OKVED 2: the model sees a record without its name, after
 five complete records from elsewhere in the file, and must write the official
-name. A lookup baseline that returns the name of the most similar other record
-scores 3.4%. For 92 of the 250 records the prompt also contains the official
+name. A lookup baseline, the nearest other record on the encoded remaining
+fields, scores 3.4%; it is computed from the whole file, which the model does
+not see, and it depends on how similarity is measured (Appendix A.4). For 92 of the 250 records the prompt also contains the official
 description of the class, from which a fluent model can compose the name. In
 the other 158, only the code and administrative fields are given, and we score
 these answers in three ways:
@@ -484,7 +487,9 @@ more from every name in the prompt.
 
 Names from codes belongs to the H2e family, declared before any run on these
 files; after the correction over all 136 cells it is positive for the four
-Russian-pretrained models and for none of the six others (Table A5). The other
+Russian-pretrained models and for none of the six others (Table A5). Against a
+lookup by code alone it would be positive for none. We therefore rest the
+conclusions on comparisons between models, which use no baseline. The other
 measures are exploratory. We singled out the contrast between the groups after
 YandexGPT had run, and introduced the three scores for records without a
 description after all runs.
@@ -588,11 +593,12 @@ dataset, which we had predicted to be positive for every model.
 
 ## 6 Recommendations
 
-**Prompting mode can change which model reproduces more.** We asked the
-Mistral-Nemo pair for the same 142 Iris rows in both modes. In chat mode,
+**Prompting mode can change which model reproduces more.** We asked the Mistral-Nemo pair for 142 Iris rows in each mode, 141 of them the
+same. In chat mode,
 Mistral-Nemo reproduces 13 and Vikhr-Nemo 19 (p = 0.29); in completion mode, 51
 and 32 (p = 0.003). The gap between the two models thus changes by 18 points
-when the mode changes (95% CI [7, 28], p = 0.001). Chat mode adds a system
+when the mode changes (95% CI [7, 28], p = 0.001, with the two modes treated as
+independent samples). Chat mode adds a system
 prompt, five examples from other datasets, and each model's own template.
 Although this is one pair and one file, it shows that an audit conducted
 through a chat interface can measure the interface together with memorization.
@@ -641,7 +647,8 @@ confirmatory in the strict sense. The other analyses of
 §5.3 are exploratory; for GigaChat, two thresholds were fixed in advance.
 
 Two hypotheses were not tested. H3 needs three seen datasets per model; only
-Qwen2.5 has them, and with the data as measured the preregistered power
+Qwen2.5 has them, one of the three by a header pass that the strict reading of
+the rule would not count, and with the data as measured the preregistered power
 analysis gives at most 8% power (Amendment 11). H4 has no form in completion mode, which carries no
 instructions; in chat mode only Iris gave non-zero counts, too few cells for the
 preregistered tests (Amendment 13). Appendix C lists all
@@ -905,7 +912,7 @@ pretraining groups differ.
 *Table A8. Names from codes in OKVED 2, split by whether the prompt shows the
 official description of the class. Right name, library: names matched under the
 library's reading, which skips answers that start with a blank line or omit the
-field's name (unread). The other columns score the first line of every answer
+field's name (unread); the last column uses this reading too. The other columns score the first line of every answer
 against the 2,702 official names of the file. Official wording, distinct, and
 60+ characters: answers that are word for word an official name absent from the
 prompt, the number of different names among them, and those of at least 60
@@ -931,12 +938,25 @@ gives the p-value of the exchange test, the same after Holm's correction over
 the 24 tests of the table, and the largest of the six uncorrected exact McNemar
 p-values.*
 
+*The lookup baseline of names from codes.* The value of 3.4% comes from one
+nearest neighbor on the encoded remaining columns, cross-validated in five folds, and was fixed before
+the first run. Other definitions give more, partly because 159 of the 2,986 records share their
+name with one of their own subclasses: 5.6% for the record with the smallest edit distance over all remaining
+fields, 9.4% for the longest common prefix of the code, and 12.3% for the
+smallest edit distance between codes. At 5.6%,
+three of the four models remain positive after the Holm correction (GigaChat
+instruct does not); at 9.4% or 12.3%, none does. Such a lookup reads the whole file, so
+these are not rates that a model without memory could reach from a prompt of five records. But
+they show that a count of 26–32 of 250 is not large in itself. What the baseline
+cannot explain is the difference between models that received the same prompts.
+
 *The measures with the files exchanged.* On names from codes in ICD-10,
 YandexGPT instruct names 10 of 250, GigaChat base and instruct 3 each, and
 the six others none; the library could read none of YandexGPT base's answers.
 On far names in OKVED 2, YandexGPT writes 9 and 10 of 116 and the six others
 2–6 (Table A7; exchange test p = 0.09 and 0.03). With a new word the counts are 6
-and 7 of 104 against 2–4 (p = 0.33 and 0.11); of the 16 such names that the six
+and 7 of 104 against 2–4 (p = 0.33 and 0.11; here the far bin has 115 queries,
+because one name lies at 0.49 or 0.50 depending on how its row is parsed); of the 16 such names that the six
 others write, 11 consist of words that stand elsewhere in the prompt, for
 example in the descriptions of neighboring classes. GigaChat did not run that row
 test.
@@ -1041,6 +1061,14 @@ three. Verbatim memorization is defined on the published file, and greedy
 decoding at pinned revisions proved deterministic: the ten row-completion
 cells of the Mistral-Nemo pair on the canon, repeated four days later, gave
 identical counts.
+
+**The rule of the header test.** The preregistration asked for a verbatim
+continuation of at least one full *next* row, in the best of four splits. We
+counted any complete later row in the best split, the criterion we had written when reproducing
+Bordt et al. Under the strict wording one pass is lost: Qwen2.5 on Adult.
+If every split counted instead of the best one, four passes would be added:
+Titanic for Mistral-Nemo, Qwen2.5, and T-lite, and the Russian ICD-10 for YandexGPT base.
+All eleven passes on Iris and all four on Diabetes hold under each reading, and so does H1.
 
 **Added without an amendment.** The lookup baseline of names from codes was
 fixed before the first OKVED 2 feature run, but only in a report. The check that
